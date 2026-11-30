@@ -1,0 +1,15 @@
+python 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+executable C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral\.venv\Scripts\python.exe
+platform Windows-10-10.0.26200-SP0
+simglucose 0.2.11
+pkg C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral\.venv\Lib\site-packages\simglucose
+params files ['Quest.csv', 'pump_params.csv', 'sensor_params.csv', 'vpatient_params.csv']
+n patients 30
+['adolescent#001', 'adolescent#002', 'adolescent#003', 'adolescent#004', 'adolescent#005', 'adolescent#006', 'adolescent#007', 'adolescent#008', 'adolescent#009', 'adolescent#010', 'adult#001', 'adult#002', 'adult#003', 'adult#004', 'adult#005', 'adult#006', 'adult#007', 'adult#008', 'adult#009', 'adult#010', 'child#001', 'child#002', 'child#003', 'child#004', 'child#005', 'child#006', 'child#007', 'child#008', 'child#009', 'child#010']
+controller file exists True
+simglucose.envs exports ['T1DSimEnv', 'T1DSimGymnaisumEnv', 'simglucose_gym_env']
+gymnasium 0.29.1
+registered simglucose ids []
+T1DSimEnv __init__ (self, patient_name=None, custom_scenario=None, reward_fun=None, seed=None)
+T1DSimEnv reset (self)
+T1DSimEnv step (self, action)
