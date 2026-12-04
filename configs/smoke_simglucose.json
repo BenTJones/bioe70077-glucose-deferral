@@ -1,0 +1,9 @@
+{
+    "experiment_id": "EXP-0",
+    "patient_name": "adult#001",
+    "seed": 42,
+    "horizon_minutes": 1440,
+    "policy": "zero_action",
+    "output_dir": "results/raw/EXP-0/smoke"
+}
+
