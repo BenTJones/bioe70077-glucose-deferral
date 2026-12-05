@@ -663,12 +663,6 @@ configurations or policies.
 Functional regression and cross-environment trajectory
 equivalence checks passed.
 
-### Status
-
-Functional simulator regression test passed.
-
----
-
 ## LOG-0008 | 2026-12-05 | First PPO Training Diagnostic
 
 **Experiment:** EXP-R preparation.
