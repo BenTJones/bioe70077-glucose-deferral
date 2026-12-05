@@ -98,3 +98,78 @@ def train_seed(config,seed,run_dir,checkpoint_dir,common):
         f"{model.num_timesteps} actual steps"
     )
     
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", required=True)
+    args = parser.parse_args()
+
+    config_path = root / args.config
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+
+    if git_out("status", "--porcelain"):
+        raise RuntimeError("Commit project changes before training")
+
+    revision = git_out(
+        "-C", "scratch/rl-baselines3-zoo",
+        "rev-parse", "HEAD"
+    )
+
+    if revision != config["zoo_revision"]:
+        raise RuntimeError("Unexpected Zoo revision")
+
+    if git_out(
+        "-C", "scratch/rl-baselines3-zoo",
+        "status", "--porcelain"
+    ):
+        raise RuntimeError("Upstream Zoo source is modified")
+
+    hyperparams_path = root / config["hyperparams_file"]
+
+    run_id = datetime.now(timezone.utc).strftime(
+        "%Y%m%dT%H%M%S%fZ"
+    )
+
+    run_dir = root / config["output_dir"] / run_id
+    checkpoint_dir = root / config["checkpoint_dir"] / run_id
+
+    run_dir.mkdir(parents=True, exist_ok=False)
+    checkpoint_dir.mkdir(parents=True, exist_ok=False)
+
+    write_json(run_dir / "config.json", config)
+
+    common = {
+        "run_id": run_id,
+        "git_commit": git_out("rev-parse", "HEAD"),
+        "zoo_revision": revision,
+        "config_sha256": sha256(config_path),
+        "hyperparams_sha256": sha256(hyperparams_path),
+        "requirements_sha256": sha256(
+            root / "requirements-lock.txt"
+        ),
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "processor": platform.processor(),
+        "versions": {
+            name: metadata.version(name)
+            for name in [
+                "stable-baselines3",
+                "rl_zoo3",
+                "gymnasium",
+                "torch",
+                "numpy"
+            ]
+        }
+    }
+    write_json(run_dir / "metadata.json", common)
+
+    for seed in config["training_seeds"]:
+        train_seed(
+            config, seed, run_dir, checkpoint_dir, common
+        )
+
+    print("\nEXP-R training complete")
+    print("Results:", run_dir)
+
+
+if __name__ == "__main__":
+    main()
