@@ -25,7 +25,7 @@ def eval_policy(config,model = None):
                 if model is None:
                     action = env.action_space.sample()
                 else:
-                    action,_ = model.predict(obs,determinstic = config['deterministic_evaluation'])
+                    action,_ = model.predict(obs,deterministic = config['deterministic_evaluation'])
                 obs, reward, terminated, truncated, _ = env.step(action)
                 ep_return += float(reward)
                 steps +=1
@@ -47,7 +47,7 @@ def eval_policy(config,model = None):
     return pd.DataFrame(rows)
 
 def summarise(label,data,runtime):
-    returns = data['episode_returns'].to_numpy()
+    returns = data['episode_return'].to_numpy()
     return {
         "policy": label,
         "mean_return": float(np.mean(returns)),

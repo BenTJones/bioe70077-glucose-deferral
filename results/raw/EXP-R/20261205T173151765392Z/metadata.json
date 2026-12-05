@@ -1,0 +1,18 @@
+{
+  "run_id": "20261205T173151765392Z",
+  "git_commit": "196ecea4a659e0ac6bcec19750df14de404ad832",
+  "zoo_revision": "e06914e9835b8f3233b18d59943b1464b89ddb90",
+  "config_sha256": "c54ce9a2377a6effc7e047c1ef395366ac797d955ec4879c95f53019948b79a6",
+  "hyperparams_sha256": "377f2a65a1ca440f292abc9c39a784a928e19085e61d38440f34686ca2cc1ea8",
+  "requirements_sha256": "9f665921d20f1e83e6eb183f72c5c4f2c1491577d9d59919e7d6b1dd10bc1cd5",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "versions": {
+    "stable-baselines3": "2.3.2",
+    "rl_zoo3": "2.3.0",
+    "gymnasium": "0.29.1",
+    "torch": "2.3.1+cpu",
+    "numpy": "1.26.4"
+  }
+}
