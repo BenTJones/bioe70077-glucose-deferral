@@ -1,0 +1,23 @@
+{
+    "experiment_id": "EXP-R",
+    "environment": "Pendulum-v1",
+    "algorithm": "ppo",
+    "zoo_revision": "e06914e9835b8f3233b18d59943b1464b89ddb90",
+    "training_seeds": [101, 201, 301],
+    "training_timesteps": 100000,
+    "evaluation_seed_start": 10000,
+    "evaluation_episodes": 750,
+    "random_policy_seed_start": 20000,
+    "deterministic_evaluation": true,
+    "device": "cpu",
+    "num_threads": 2,
+    "vec_env": "dummy",
+    "hyperparams_file": "scratch/rl-baselines3-zoo/hyperparams/ppo.yml",
+    "output_dir": "results/raw/EXP-R",
+    "checkpoint_dir": "results/checkpoints/EXP-R",
+    "reference": {
+        "mean_return": -172.225,
+        "episode_sd": 104.159,
+        "evaluation_episodes": 750
+    }
+}

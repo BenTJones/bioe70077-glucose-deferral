@@ -779,6 +779,125 @@ PPO software diagnostic passed.
 
 Formal EXP-R benchmark reproduction remains [PENDING].
 
+### Zoo dependency conflict and resolution
+
+The initial constrained Zoo installation failed with
+`ResolutionImpossible`.
+
+**Cause**
+- Existing constraint: python-dateutil==4.0.0.
+- Transitive dependency typepy[datetime] requires
+  python-dateutil >=2.8.0,<3.0.0.
+- No version satisfies both requirements.
+
+**Resolution**
+- Changed the python-dateutil constraint in
+  `constraints-zoo.txt` to 2.9.0.post0.
+- Zoo installation subsequently succeeded.
+- Post-installation dependency check passed.
+
+**Verified runtime versions**
+
+| Component | Version |
+|---|---|
+| RL Baselines3 Zoo | 2.3.0 |
+| Stable-Baselines3 | 2.3.2 |
+| python-dateutil | 2.9.0.post0 |
+
+Imports of Zoo, SB3 and SimGlucose passed.
+
+The targeted dependency downgrade was necessary to satisfy
+Zoo's transitive dependency requirements.
+
+### Post-Zoo simulator regression test
+
+**Experiment:** EXP-0.
+
+Repeated the existing smoke-test configuration following Zoo
+installation and the python-dateutil downgrade.
+
+| Metric | Result |
+|---|---|
+| Patient | adult#001 |
+| Seed | 42 |
+| Completed steps | 480 |
+| Simulated duration | 1440 minutes |
+| Terminated | False |
+| Truncated | False |
+| Horizon reached | True |
+| Rollout 1 runtime | 5.1870900 s |
+| Rollout 2 runtime | 5.2113812 s |
+| Mean runtime | 5.1992 s |
+| First-rollout throughput | 92.5374 steps/s |
+| Deterministic replay | True |
+
+**Raw evidence:**
+
+`results/raw/EXP-0/smoke/20261205T012149331405Z/`
+
+**Interpretation**
+- Simulator execution remains functional following Zoo installation.
+- Both same-seed rollouts completed the planned 24-hour horizon.
+- Within-run deterministic replay passed.
+- Runtime differences between installation stages cannot be
+  causally attributed to dependency changes because computational
+  conditions were not controlled.
+
+### Final trajectory and dependency verification
+
+Compared the original and post-Zoo simulator trajectories using
+pandas DataFrame.equals().
+
+| Metric | Result |
+|---|---|
+| Identical recorded trajectories | True |
+| Original dimensions | (480, 13) |
+| Post-Zoo dimensions | (480, 13) |
+
+The Zoo installation and python-dateutil downgrade did not alter
+the recorded simulator trajectory for the tested patient, seed
+and fixed action sequence.
+
+### Final dependency lock
+
+Exported the complete experimental environment using:
+
+    python -m pip freeze --all > requirements-lock.txt
+
+Post-installation dependency check:
+
+    No broken requirements found.
+
+Verified final package versions:
+
+- Gymnasium 0.29.1
+- Stable-Baselines3 2.3.2
+- RL Baselines3 Zoo 2.3.0
+- SB3-Contrib 2.3.0
+- PyTorch 2.3.1+cpu
+- setuptools 65.5.0
+- python-dateutil 2.9.0.post0
+
+Pinned upstream revisions:
+
+- SimGlucose: a6f6777586c860457a2a1e6cce6d0bd3fd33d1cc
+- RL Baselines3 Zoo: e06914e9835b8f3233b18d59943b1464b89ddb90
+
+The pre-Zoo dependency snapshot is retained in
+`requirements-pre-zoo-lock.txt`.
+
+**Status:** dependency installation, runtime verification,
+functional regression and cross-environment trajectory
+equivalence checks passed.
+
+EXP-0 simulator installation milestone complete.
+EXP-0 remains open for controller development and PPO pilot.
+
+Formal EXP-R training remains pending.
+
+**Status:** Zoo installation and basic runtime verification passed.
+Formal EXP-R training remains pending.
+
 ---
 
 ## Current Experimental Environment
