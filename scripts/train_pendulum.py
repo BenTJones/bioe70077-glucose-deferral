@@ -102,7 +102,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
-
     config_path = root / args.config
     config = json.loads(config_path.read_text(encoding="utf-8"))
 
@@ -119,16 +118,12 @@ def main():
 
     if git_out(
         "-C", "scratch/rl-baselines3-zoo",
-        "status", "--porcelain"
-    ):
+        "status", "--porcelain"):
         raise RuntimeError("Upstream Zoo source is modified")
 
     hyperparams_path = root / config["hyperparams_file"]
 
-    run_id = datetime.now(timezone.utc).strftime(
-        "%Y%m%dT%H%M%S%fZ"
-    )
-
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_dir = root / config["output_dir"] / run_id
     checkpoint_dir = root / config["checkpoint_dir"] / run_id
 
@@ -136,7 +131,6 @@ def main():
     checkpoint_dir.mkdir(parents=True, exist_ok=False)
 
     write_json(run_dir / "config.json", config)
-
     common = {
         "run_id": run_id,
         "git_commit": git_out("rev-parse", "HEAD"),
