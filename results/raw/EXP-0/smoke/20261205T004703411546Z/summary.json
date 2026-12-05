@@ -1,0 +1,13 @@
+{
+  "patient": "adult#001",
+  "seed": 42,
+  "steps": 480,
+  "elapsed_minutes": 1440.0,
+  "terminated": false,
+  "truncated": false,
+  "horizon_reached": true,
+  "runtime_seconds_1": 5.751323400007095,
+  "runtime_seconds_2": 5.535482299979776,
+  "steps_per_second": 83.45905222429465,
+  "Deterministic_Check": true
+}
