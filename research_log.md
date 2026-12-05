@@ -896,7 +896,263 @@ EXP-0 remains open for controller development and PPO pilot.
 Formal EXP-R training remains pending.
 
 **Status:** Zoo installation and basic runtime verification passed.
-Formal EXP-R training remains pending.
+
+
+## LOG-0010 | 2026-12-05 | EXP-R: PPO Benchmark Reproduction
+
+**Experiment:** EXP-R.
+
+**Status:** Training and evaluation complete.
+Final evidence archival and figure generation pending.
+
+### Objective
+
+Reproduce the documented RL Baselines3 Zoo PPO performance
+on Pendulum-v1 and establish a working continuous-control
+baseline before extending PPO to SimGlucose.
+
+### Inherited implementation
+
+- Stable-Baselines3 2.3.2.
+- RL Baselines3 Zoo 2.3.0.
+- Gymnasium 0.29.1.
+- PyTorch 2.3.1+cpu.
+- Zoo revision: `e06914e9835b8f3233b18d59943b1464b89ddb90`.
+- Official Pendulum-v1 PPO hyperparameters retained.
+- Upstream PPO and Zoo implementations unmodified.
+
+### Project implementation
+
+- `configs/exp_r_pendulum.json`
+- `scripts/train_pendulum.py`
+- `scripts/evaluate_pendulum.py`
+- `protocol.md`
+
+The project-specific scripts orchestrate independent training,
+record experiment metadata, verify model integrity and perform
+controlled evaluation.
+
+### Experimental design
+
+| Parameter | Setting |
+|---|---|
+| Environment | Pendulum-v1 |
+| Training seeds | 101, 201, 301 |
+| Independent training runs | 3 |
+| Requested training steps per model | 100000 |
+| Training environments per model | 4 |
+| Rollout length per environment | 1024 |
+| Device | CPU |
+| PyTorch threads | 2 |
+| Hyperparameter optimisation | None |
+| Model selection | Final trained model |
+| Evaluation episodes per policy | 750 |
+| Evaluation steps per policy | 150000 |
+| Evaluation initial-condition seeds | 10000-10749 |
+| Random-policy action seeds | 20000-20749 |
+| PPO evaluation | Deterministic |
+| Comparator | Uniform random actions |
+| Primary metric | Undiscounted episode return |
+
+Evaluation initial conditions were matched across all policies.
+Evaluation seeds were separate from training seed assignments.
+
+### Training results
+
+All three independent training runs were reported as completed.
+
+Each PPO rollout contained 4096 transitions. Completing 25
+rollout buffers results in 102400 actual training transitions.
+
+| Metric | Seed 101 | Seed 201 | Seed 301 |
+|---|---:|---:|---:|
+| Actual training steps | [VERIFY] | 102400 | 102400 |
+| Final logged training return | [VERIFY] | -193 | -182 |
+| Final logged explained variance | [VERIFY] | 0.999 | 1.000 |
+| Final logged value loss | [VERIFY] | 0.156 | 0.068 |
+| Final logged FPS | [VERIFY] | 1298 | 1384 |
+| Reported elapsed time (s) | [VERIFY] | 78 | 73 |
+
+Training returns improved substantially during the observed runs.
+
+These are rounded training statistics, not independent evaluation
+results. Exact training runtimes and model metadata are recorded
+in the seed-specific training summaries.
+
+### Evaluation debugging
+
+The initial evaluation attempt completed random-policy rollout
+collection but failed during summary calculation.
+
+Error:
+
+    KeyError: 'episode_returns'
+
+Cause: inconsistent DataFrame column naming.
+
+A second implementation error was identified during inspection:
+the PPO prediction keyword `determinstic` was misspelled.
+
+Corrections:
+- Changed `episode_returns` to `episode_return`.
+- Changed `determinstic` to `deterministic`.
+- Re-evaluated the trained models without retraining.
+
+These corrections did not alter the intended experimental
+configuration, training budget or evaluation seed bank.
+
+Failed evaluation evidence retained: [VERIFY archive path].
+Evaluator correction commit: [VERIFY].
+
+### Final evaluation results
+
+| Policy | Mean return | Episode SD | Episodes |
+|---|---:|---:|---:|
+| Published Zoo reference | -172.225 | 104.159 | 750 |
+| Random baseline | -1221.496 | 280.766 | 750 |
+| PPO seed 101 | -172.982 | 113.164 | 750 |
+| PPO seed 201 | -184.393 | 141.093 | 750 |
+| PPO seed 301 | -172.675 | 109.537 | 750 |
+
+All evaluated policies completed 150000 evaluation transitions
+across 750 episodes.
+
+Total evaluation budget:
+- PPO evaluation episodes: 2250.
+- Random evaluation episodes: 750.
+- Total evaluation episodes: 3000.
+- Total evaluation transitions: 600000.
+
+### Evaluation runtime
+
+| Policy | Runtime (s) |
+|---|---:|
+| Random baseline | 5.7013 |
+| PPO seed 101 | 28.2663 |
+| PPO seed 201 | 28.8589 |
+| PPO seed 301 | 29.3225 |
+
+### Aggregate results
+
+| Metric | Value |
+|---|---:|
+| Independent PPO training runs | 3 |
+| Mean return across training seeds | -176.683517 |
+| Between-training-seed sample SD | 6.678204 |
+| Published reference mean | -172.225 |
+| Published reference episode SD | 104.159 |
+| Signed difference from reference | -4.458517 |
+| Absolute difference from reference | 4.458517 |
+| Relative reference cost discrepancy | 2.59% |
+| Mean return improvement over random | 1044.812271 |
+| Mean episode cost reduction vs random | 85.54% |
+
+### Paired comparison against random actions
+
+| PPO training seed | Mean return improvement |
+|---|---:|
+| 101 | 1048.514 |
+| 201 | 1037.103 |
+| 301 | 1048.820 |
+
+Positive differences indicate improved performance relative
+to random actions under matched initial conditions.
+
+### Statistical methodology
+
+Episode-level standard deviations were calculated using
+NumPy std with ddof=0, matching the Zoo benchmark procedure.
+
+The between-training-seed standard deviation was calculated
+using ddof=1 across the three independent policy means.
+
+The 2250 PPO evaluation episodes are not 2250 independent
+training replicates. There are three independent trained
+policies evaluated using a shared initial-condition seed bank.
+
+### Interpretation
+
+All three independently trained PPO policies substantially
+outperformed the random-action baseline.
+
+The mean reproduced return was -176.684, compared with
+the documented Zoo reference of -172.225.
+
+The absolute discrepancy was 4.459 return units, corresponding
+to approximately 2.59% of the reference magnitude.
+
+The observed results support a successful descriptive
+reproduction of the documented PPO configuration.
+
+This establishes an effective continuous-control PPO baseline
+and supports subsequent application to SimGlucose.
+
+### Limitations
+
+- Only three independent training seeds were used.
+- The published reference describes one trained model.
+- Published episode-level SD cannot be directly compared with
+  our between-training-seed SD.
+- Historical training-model provenance and exact original
+  dependency versions remain incompletely established.
+- The evaluation seed protocol differs from the original
+  Zoo benchmark.
+- No formal statistical equivalence margin was predefined.
+- Agreement with the reference is therefore descriptive,
+  not proof of statistical equivalence.
+- Pendulum performance does not establish effective glucose
+  control or physiological safety.
+- No original glucose-control contribution has yet been
+  evaluated.
+
+### Raw evidence
+
+Run ID: `20261205T173151765392Z`.
+
+Training and evaluation evidence:
+
+`results/raw/EXP-R/20261205T173151765392Z/`
+
+Trained models:
+
+`results/checkpoints/EXP-R/20261205T173151765392Z/`
+
+Evaluation files:
+
+- `evaluation/random_baseline.csv`
+- `evaluation/ppo_seed_101.csv`
+- `evaluation/ppo_seed_201.csv`
+- `evaluation/ppo_seed_301.csv`
+- `evaluation/policy_summary.csv`
+- `evaluation/aggregate_summary.json`
+
+Additional evidence:
+- Seed-specific training logs.
+- Seed-specific training summaries.
+- Run configuration and metadata.
+- Model SHA-256 hashes.
+
+### Outstanding archival tasks
+
+- [ ] Verify all seed-specific training summaries.
+- [ ] Archive Zoo monitor CSVs and resolved configurations.
+- [ ] Record exact evaluation implementation commit.
+- [ ] Review public logs for personal filesystem information.
+- [ ] Generate complete training and evaluation figures.
+- [ ] Commit raw results and analysis.
+- [ ] Include trained checkpoints in supplementary materials.
+
+### Conclusion
+
+EXP-R successfully reproduced the documented continuous-control
+performance of the inherited PPO configuration in a descriptive
+sense.
+
+No further Pendulum hyperparameter tuning or training is required
+unless an implementation or reproducibility issue is identified.
+
+Next: implement and verify the multi-patient SimGlucose environment
+and common controller action interface.
 
 ---
 

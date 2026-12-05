@@ -1,0 +1,8 @@
+{
+  "independent_training_runs": 3,
+  "mean_across_training_seeds": -176.6835168285218,
+  "between_seed_sd": 6.678204417450687,
+  "published_reference_mean": -172.225,
+  "published_reference_episode_sd": 104.159,
+  "mean_difference_vs_reference": -4.458516828521795
+}
