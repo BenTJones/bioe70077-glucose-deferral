@@ -272,11 +272,120 @@ Run directory: `results/raw/EXP-R/20261205T173151765392Z/`. Contains `config.jso
 
 Model directory: `results/checkpoints/EXP-R/20261205T173151765392Z/` (ignored by Git). Retain model hashes and provide marker-accessible links for large checkpoints rather than including them in the supplementary ZIP.
 
-- [ ] Verify all three training summaries, seed 101 statistics, exact runtimes and equal actual training budgets.
-- [ ] Record evaluator commit; confirm failed attempt preserved and archive original logs privately if needed.
-- [ ] Copy Zoo monitor CSVs and resolved configurations to raw evidence; review public metadata for personal paths.
-- [ ] Verify summary statistics from raw evaluation CSVs; generate scripted training/evaluation figures and tables.
-- [ ] Commit and push raw evidence, analysis scripts and updated log; verify accessibility of required checkpoint links.
+### Final training provenance
+
+Training implementation commit:
+`196ecea4a659e0ac6bcec19750df14de404ad832`
+
+Evaluation correction commit: `e378ed6`.
+
+Evaluation results commit: `200757a`.
+
+| Seed | Actual training steps | Training runtime (s) | Final logged training return |
+|---|---:|---:|---:|
+| 101 | 102400 | 80.497571 | -216 |
+| 201 | 102400 | 88.842411 | -193 |
+| 301 | 102400 | 83.425599 | -182 |
+
+Total training interactions: 307200.
+Total recorded subprocess runtime: 252.765581 s.
+
+All three training runs completed successfully and used
+identical interaction budgets.
+
+The recorded subprocess runtimes include training process
+startup and model saving. They exclude independent evaluation
+and subsequent model verification.
+
+Final logged training returns are rounded rolling training
+statistics and are distinct from held-out evaluation returns.
+
+
+### Independent analysis and verification
+
+Analysis script: `scripts/analyse_pendulum.py`.
+
+Run ID: `20261205T173151765392Z`.
+
+The analysis independently verified:
+
+- Saved model SHA-256 hashes.
+- Equal training budgets across all three policies.
+- Matched evaluation initial observations.
+- Episode-level means and standard deviations.
+- Paired return differences relative to random actions.
+- Agreement with the original evaluation summaries.
+
+All 12 Zoo monitor CSVs and the corresponding resolved
+training configurations and arguments were archived.
+
+The initial analysis encountered an AttributeError because
+json.load() was used to parse a string. Replacing it with
+json.loads() resolved the monitor-header parsing error.
+
+No experimental data, model parameters or evaluation
+conditions were changed.
+
+### Verified aggregate results
+
+| Metric | Value |
+|---|---:|
+| Independent PPO training runs | 3 |
+| Total training transitions | 307200 |
+| Total training subprocess runtime (s) | 252.765581 |
+| Mean evaluation return | -176.683517 |
+| Between-seed sample SD | 6.678204 |
+| Zoo reference mean | -172.225 |
+| Signed reference discrepancy | -4.458517 |
+| Relative reference discrepancy (%) | 2.588774 |
+| Mean improvement over random | 1044.812271 |
+| Mean cumulative cost reduction (%) | 85.535479 |
+
+### Figures
+
+Generated reproducibly using the archived experimental records:
+
+- `analysis/exp_r_learning_curves.pdf`
+- `analysis/exp_r_learning_curves.png`
+- `analysis/exp_r_evaluation_returns.pdf`
+- `analysis/exp_r_evaluation_returns.png`
+
+Training curves use a rolling mean over 100 completed
+episodes. All three training runs exhibited substantial
+improvement and broadly stabilised returns.
+
+Evaluation box plots demonstrate clear improvements over
+random control, while retaining visibility of occasional
+poor-performing episodes.
+
+In particular, seed 201 exhibited an extreme negative
+evaluation return despite competent average performance.
+The underlying failure mechanism was not investigated.
+
+This illustrates the limitations of relying solely on mean
+performance when evaluating learned controllers. It does
+not establish uncertainty or distribution shift as the
+cause of individual poor outcomes.
+
+### Conclusion
+
+EXP-R is scientifically complete.
+
+The inherited PPO implementation demonstrated effective
+continuous-control learning and descriptive agreement with
+the documented Zoo benchmark.
+
+No additional Pendulum training or hyperparameter tuning
+is planned.
+
+Remaining submission-related tasks:
+- Publish accessible model checkpoint links.
+- Complete final source citations.
+- Record final analysis commit.
+
+Next experiment: EXP-0 multi-patient SimGlucose adapter
+and glucose-control PPO pilot.
+
 
 ## 6. Main-study protocol decisions — not yet frozen
 
