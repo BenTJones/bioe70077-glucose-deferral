@@ -1,0 +1,46 @@
+{
+  "split_seed": 70077,
+  "development_patient": "adult#001",
+  "train": [
+    "adult#001",
+    "adult#002",
+    "adult#006",
+    "adult#007",
+    "adult#009",
+    "adult#010"
+  ],
+  "validation": [
+    "adult#004",
+    "adult#005"
+  ],
+  "test": {
+    "adult": [
+      "adult#003",
+      "adult#008"
+    ],
+    "adolescent": [
+      "adolescent#001",
+      "adolescent#002",
+      "adolescent#003",
+      "adolescent#004",
+      "adolescent#005",
+      "adolescent#006",
+      "adolescent#007",
+      "adolescent#008",
+      "adolescent#009",
+      "adolescent#010"
+    ],
+    "child": [
+      "child#001",
+      "child#002",
+      "child#003",
+      "child#004",
+      "child#005",
+      "child#006",
+      "child#007",
+      "child#008",
+      "child#009",
+      "child#010"
+    ]
+  }
+}
