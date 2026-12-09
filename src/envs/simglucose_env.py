@@ -11,6 +11,12 @@ from simglucose.actuator.pump import InsulinPump
 from simglucose.simulation.scenario_gen import RandomScenario
 from simglucose.simulation.env import T1DSimEnv
 from simglucose.controller.base import Action
+from src.envs.scenario_seeds import (
+    load_scenario_manifest,
+    sample_episode_seed,
+    validate_episode_seed,
+    derive_component_seeds
+)
 
 
 root = Path(__file__).resolve().parents[2]
@@ -24,6 +30,9 @@ class GlucoseControlEnv(gym.Env):
         manifest_path = root / config["patient_manifest"]
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         partition = config["partition"]
+        self.scenario_manifest = load_scenario_manifest(
+            config["scenario_manifest"]
+        )
 
         if partition not in ("train", "validation"):
             raise ValueError("Only development partitions are enabled")
@@ -93,16 +102,28 @@ class GlucoseControlEnv(gym.Env):
             )
 
         requested_seed = options.get("episode_seed")
-
         if requested_seed is None:
-            episode_seed = int(
-                self.np_random.integers(0, 2**32)
+            episode_seed = sample_episode_seed(
+                self.scenario_manifest,
+                self.config["partition"],
+                self.np_random
             )
         else:
+            if (
+                isinstance(requested_seed, bool)
+                or not isinstance(
+                    requested_seed, (int, np.integer)
+                )
+            ):
+                raise ValueError("Episode seed must be an integer")
+
             episode_seed = int(requested_seed)
 
-        if not 0 <= episode_seed < 2**32:
-            raise ValueError("Invalid episode seed")
+        validate_episode_seed(
+            self.scenario_manifest,
+            self.config["partition"],
+            episode_seed
+        )
 
         self.close()
         self.patient_name = patient_name

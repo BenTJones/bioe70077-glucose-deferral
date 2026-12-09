@@ -1,6 +1,7 @@
 {
     "experiment_id": "EXP-0",
     "patient_manifest": "manifests/patient_splits.json",
+    "scenario_manifest": "manifests/scenario_splits.json",
     "partition": "train",
     "sensor": "Dexcom",
     "pump": "Insulet",

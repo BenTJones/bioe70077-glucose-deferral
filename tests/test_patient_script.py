@@ -8,7 +8,6 @@ class TestPatientSplits(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         path = root / "manifests" / "patient_splits.json"
-
         cls.manifest = json.loads(
             path.read_text(encoding="utf-8")
         )

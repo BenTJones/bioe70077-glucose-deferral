@@ -20,7 +20,7 @@ class TestGlucoseControlEnv(unittest.TestCase):
         self.env = GlucoseControlEnv(self.config)
         self.options = {
             "patient_name": "adult#001",
-            "episode_seed": 42
+            "episode_seed": 100000
         }
 
     def tearDown(self):
@@ -67,7 +67,7 @@ class TestGlucoseControlEnv(unittest.TestCase):
                 seed=42,
                 options={
                     "patient_name": "child#001",
-                    "episode_seed": 42
+                    "episode_seed": 100000
                 }
             )
 

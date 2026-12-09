@@ -1,0 +1,15 @@
+{
+    "train": {
+        "seed_start": 100000,
+        "seed_stop_exclusive": 110000
+    },
+    "validation": {
+        "seed_start": 200000,
+        "seed_stop_exclusive": 200100
+    },
+    "test": {
+        "seed_start": 300000,
+        "seed_stop_exclusive": 300100
+    },
+    "excluded_diagnostic_seeds": [42]
+}
