@@ -234,7 +234,29 @@ No leakage controls or scenario boundaries were relaxed. The initial failed subt
 
 Two nonzero intervals need not represent two distinct meals. Pairing is verified for one patient/seed/action pair only, not every scenario or controller. Matching sensor seeds does not directly prove latent sensor-noise equality. Held-out environment access remains disabled; enforcement for final test evaluation must be implemented explicitly. No glucose PPO was trained.
 
-### Current EXP-0 verification and remaining work
+### EXP-0 — Inherited reference-controller integration (9 December 2026)
+
+**Objective:** Integrate the inherited SimGlucose basal-bolus controller into the project-specific native execution interface without modifying its control algorithm, and verify that the adapter preserves inherited behaviour.
+
+#### Repository provenance
+
+Previously outstanding development commits were established from the local Git history:
+
+| Commit | Milestone |
+|---|---|
+| `8632471` | Verified PPO reproduction statistics and archived training evidence |
+| `b3d3d1a` | EXP-R research log and figure links |
+| `560c061` | Patient partition generation and verification |
+| `b0f4f48` | Native SimGlucose environment adapter |
+| `2baa862` | Scenario separation, disturbance pairing and consolidated research log |
+
+Before reference-controller integration, local `main` and `origin/main` were both at `2baa862`.
+
+#### Inherited source verification
+
+Inspected the installed SimGlucose implementations of `SimObj.simulate()`, `BBController`, `T1DSimEnv.reset()` and `T1DSimEnv.step()`.
+
+The inherited simulation runner calls the controller using the observation, reward, termination flag and metadata returned by the preceding simulator transition. Reset returns zero meal information. Subsequent steps return the average meal rate over
 
 | Verification | Status |
 |---|---|

@@ -88,3 +88,73 @@ not an exact historical replication.
 - results/checkpoints/EXP-R/
 
 Results: [PENDING RUN: EXP-R].
+
+## EXP-0: SimGlucose environment and glucose-control PPO pilot
+
+### Objective
+
+Establish a reproducible simulation environment and a competent learned glucose-control baseline before conducting the main intervention-allocation experiments.
+
+### Simulator
+
+- SimGlucose 0.2.11.
+- Revision: `a6f6777586c860457a2a1e6cce6d0bd3fd33d1cc`.
+- Inherited physiological model, sensor, pump and scenario generator.
+- Project-specific Gymnasium adapter: `src/envs/simglucose_env.py`.
+- Inherited implementations remain unmodified.
+
+### Patient separation
+
+Patient assignments are defined in `manifests/patient_splits.json`.
+
+- Training: six adults.
+- Validation: two adults.
+- Held-out adult cohort: two adults.
+- Held-out adolescent cohort: ten adolescents.
+- Held-out child cohort: ten children.
+
+Held-out cohorts must not be used for training, observation normalisation fitting, hyperparameter selection, checkpoint selection or gate calibration.
+
+### Scenario separation
+
+Permitted master episode seeds are defined in `manifests/scenario_splits.json`.
+
+- Training: 100000–109999.
+- Validation: 200000–200099.
+- Test: 300000–300099.
+
+Patient, sensor and scenario component seeds are deterministically derived from the master episode seed.
+
+Development execution permits only training and validation partitions.
+
+### Reference controller
+
+Use the inherited SimGlucose `BBController` through `src/agents/reference_controller.py`.
+
+The inherited algorithm and default controller configuration remain unchanged.
+
+At each controller decision, the adapter receives:
+
+- The most recent native CGM observation.
+- Patient identity.
+- Sampling interval.
+- Meal rate returned by the preceding completed simulator interval.
+- Previous reward and termination flag, as required by the inherited controller interface.
+
+Meal information is zero immediately after reset. Future meal information is unavailable.
+
+Call the inherited controller reset at the beginning of every episode.
+
+The controller returns separate native basal and bolus components. Both are executed through the shared `GlucoseControlEnv.step_native()` interface.
+
+The reference has privileged access to patient-specific parameters and previous meal information. Comparisons against learned controllers are therefore not equal-information comparisons.
+
+Standalone and future gated reference execution must use identical controller configuration, input timing and native action execution.
+
+### Remaining pilot design decisions
+
+The final observation history, feature scaling, simulator action bounds, reward suitability, PPO training budget, checkpoint rule and pilot evaluation design remain to be established using development data only.
+
+These settings must be recorded before the corresponding training runs.
+
+Results: [PENDING RUN: EXP-0 PPO pilot].
