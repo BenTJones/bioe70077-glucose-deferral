@@ -1,0 +1,15 @@
+{
+    "experiment_id": "EXP-0",
+    "patient_manifest": "manifests/patient_splits.json",
+    "scenario_manifest": "manifests/scenario_splits.json",
+    "partition": "train",
+    "sensor": "Dexcom",
+    "pump": "Insulet",
+    "horizon_minutes": 1440,
+    "random_initial_bg": true,
+    "start_hour": 0,
+    "reward": "inherited_risk_diff",
+    "history_steps": 20,
+    "learned_action_min": 0.0,
+    "learned_action_max": 0.1
+}

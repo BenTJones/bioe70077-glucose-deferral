@@ -1,0 +1,5 @@
+{
+    "status": "failed_or_interrupted",
+    "error_type": "NameError",
+    "error": "name 'np' is not defined"
+}
