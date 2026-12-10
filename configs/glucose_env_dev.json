@@ -8,5 +8,6 @@
     "horizon_minutes": 1440,
     "random_initial_bg": true,
     "start_hour": 0,
-    "reward": "inherited_risk_diff"
+    "reward": "inherited_risk_diff",
+    "history_steps": 20
 }

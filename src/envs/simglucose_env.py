@@ -17,6 +17,7 @@ from src.envs.scenario_seeds import (
     validate_episode_seed,
     derive_component_seeds
 )
+from src.envs.observation_history import ObservationHistory
 
 
 root = Path(__file__).resolve().parents[2]
@@ -56,11 +57,11 @@ class GlucoseControlEnv(gym.Env):
             shape=(1,),
             dtype=np.float32)
 
-        self.observation_space = spaces.Box(
-            low=0.0,
-            high=1000.0,
-            shape=(1,),
-            dtype=np.float32)
+        self.history = ObservationHistory(
+        history_steps=config["history_steps"]
+        )
+
+        self.observation_space = self.history.observation_space
 
         self.sim = None
         self.patient_name = None
@@ -175,18 +176,13 @@ class GlucoseControlEnv(gym.Env):
                 "Horizon must be divisible by sample time")
 
         self.episode_finished = False
-        observation = self._observation(
-            self.last_step.observation
+
+        observation = self.history.reset(
+            self.last_step.observation.CGM
         )
 
         info = self._info(self.last_step)
         return observation, info
-
-    def _observation(self, observation):
-        return np.array(
-            [observation.CGM],
-            dtype=np.float32
-        )
 
     def _info(self, result):
         info = dict(result.info)
@@ -256,8 +252,13 @@ class GlucoseControlEnv(gym.Env):
         )
 
         self.episode_finished = terminated or truncated
-        observation = self._observation(
-            result.observation
+
+        applied_insulin_rate = float(
+            self.sim.insulin_hist[-1]
+        )
+        observation = self.history.append(
+            cgm=result.observation.CGM,
+            applied_insulin_rate=applied_insulin_rate
         )
         info = self._info(result)
 
@@ -267,9 +268,7 @@ class GlucoseControlEnv(gym.Env):
             "requested_bolus": bolus,
             "applied_basal": applied_basal,
             "applied_bolus": applied_bolus,
-            "applied_insulin_rate": float(
-                self.sim.insulin_hist[-1]
-            ),
+            "applied_insulin_rate": applied_insulin_rate,
             "horizon_reached": bool(
                 self.elapsed_minutes >= self.horizon_minutes
             )
