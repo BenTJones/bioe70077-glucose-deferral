@@ -1,0 +1,14 @@
+{
+    "experiment_id": "EXP-0",
+    "audit_id": "reference_action_distribution",
+    "environment_config": "configs/glucose_env_dev.json",
+    "episode_seeds": [
+        100000,
+        100001,
+        100002,
+        100003,
+        100004
+    ],
+    "gymnasium_seed": 42,
+    "output_directory": "results/raw/EXP-0/action_audit"
+}
