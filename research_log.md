@@ -803,3 +803,56 @@ Patient-equal aggregation, paired cohort comparisons, rate matching and statisti
 No glucose PPO training or held-out evaluation was performed during this milestone.
 
 **Next:** Establish the provisional PPO pilot configuration, implement training and evaluation scripts, and obtain learning curves and validation-only baseline comparisons.
+
+### EXP-0 — PPO pilot training infrastructure (10 December 2026)
+
+Created `configs/exp_0_glucose_pilot.json` and `scripts/train_glucose.py` for configuration-driven training using the inherited Stable-Baselines3 PPO implementation.
+
+The initial proposed pilot uses a CPU-based MLP actor and critic, each containing two hidden layers of 64 neurons, with a requested training budget of 100000 transitions.
+
+The pilot configuration deliberately retains unresolved physical learned-action bounds and initial exploration parameters.
+
+Syntax compilation, JSON validation and CLI argument registration succeeded.
+
+An attempted launch using the unresolved configuration correctly raised `ValueError: Learned action maximum unresolved` before training began.
+
+Inspected the installed PPO and ActorCriticPolicy constructor signatures and ActorCriticPolicy._build() implementation.
+
+Confirmed support for configurable actor and critic architectures, activation functions and initial Gaussian log standard deviation.
+
+The inherited orthogonal initialisation uses an actor output layer gain of 0.01, motivating explicit consideration of the physical action midpoint during pilot configuration.
+
+No inherited SB3 implementation was modified.
+
+No glucose PPO model was trained.
+
+A provisional larger main-experiment design of five independently trained ensembles, each containing five PPO members, was proposed. Final ensemble size, replication count and per-member training budget remain subject to development performance and measured computational throughput.
+
+### EXP-0 — Common rollout and validation evaluator (10 December 2026)
+
+Implemented:
+
+- `src/eval/rollout.py`
+- `scripts/evaluate_glucose.py`
+- `tests/test_rollout.py`
+
+Created a shared native-action rollout interface supporting deterministic PPO predictions, independently seeded random actions, inherited reference control and zero-action diagnostics.
+
+The common rollout implementation records completed simulator transitions and calculates outcomes using the independently verified episode metrics module.
+
+The validation evaluator loads the saved resolved training environment configuration, checks patient and scenario manifest hashes, and restricts evaluation to the validation partition.
+
+Syntax compilation and evaluator CLI registration succeeded.
+
+Targeted rollout tests: 8/8 passed in 1.467 seconds.
+
+Full regression suite: 90/90 passed in 36.124 seconds.
+
+Disturbance pairing again reproduced 480 decisions, two nonzero meal intervals and 1440 matched simulated minutes.
+
+The full training-to-validation pipeline has not yet been executed with a trained PPO checkpoint.
+
+No glucose PPO training or held-out evaluation has been performed.
+
+Next: resolve pilot action and exploration configuration, execute the first PPO training run and assess validation performance.
+
