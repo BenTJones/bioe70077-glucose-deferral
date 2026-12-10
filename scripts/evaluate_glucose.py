@@ -70,9 +70,17 @@ def derive_random_seed(
         sequence.generate_state(1)[0]
     )
 
-def build_controller(name, model, random_seed):
+def build_controller(
+    name,
+    model,
+    initial_model,
+    random_seed
+):
     if name == "ppo":
         return PPOController(model)
+
+    if name == "initial_ppo":
+        return PPOController(initial_model)
 
     if name == "random":
         return RandomController(random_seed)
@@ -158,6 +166,11 @@ def main():
         device="cpu"
     )
 
+    initial_model = PPO.load(
+        str(run_dir / "initial_model.zip"),
+        device="cpu"
+    )
+
     evaluation_id = datetime.now(
         timezone.utc
     ).strftime("%Y%m%dT%H%M%S%fZ")
@@ -201,6 +214,9 @@ def main():
                 ).strip()
             ),
             "checkpoint_sha256": sha256(model_path),
+            "initial_checkpoint_sha256": sha256(
+                run_dir / "initial_model.zip"
+            ),
             "validation_config": validation
         }
     )
@@ -246,6 +262,7 @@ def main():
                     controller = build_controller(
                         controller_name,
                         model,
+                        initial_model,
                         random_seed
                     )
 

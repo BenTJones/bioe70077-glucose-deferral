@@ -856,3 +856,69 @@ No glucose PPO training or held-out evaluation has been performed.
 
 Next: resolve pilot action and exploration configuration, execute the first PPO training run and assess validation performance.
 
+### Proposed main-experiment ensemble configuration
+
+The original three-member ensemble design has been provisionally expanded to five independently trained PPO members per ensemble, with five independent ensemble replicates.
+
+This gives a target of 25 independently trained PPO models.
+
+The rationale is to improve the resolution of ensemble action disagreement while retaining independent replication across training initialisations.
+
+All members will use the same frozen observation representation, action transformation, reward definition, PPO hyperparameters and training transition budget.
+
+Within each replicate, the ensemble-only, disagreement-guided, random-deferral and observable-risk-deferral systems will reuse identical trained policy checkpoints.
+
+The final ensemble configuration and training budget remain subject to development-only learning competence and computational feasibility.
+
+No ensemble members will be selected or excluded based on held-out performance.
+
+### EXP-0 — First glucose PPO development pilot
+
+#### Experimental objective
+
+Assess whether inherited SB3 PPO can learn competent simulated glucose regulation using the project-specific causal observation history and normalised continuous action interface.
+
+The pilot is a development experiment and is not included in the final independent ensemble results.
+
+#### Configuration
+
+Configuration: `configs/exp_0_glucose_pilot.json`.
+
+Training script: `scripts/train_glucose.py`.
+
+Evaluation script: `scripts/evaluate_glucose.py`.
+
+Training uses the six training adults and permitted training scenario master seeds.
+
+Requested training budget: 100000 transitions.
+
+Training seed: 101.
+
+CPU execution with one PyTorch thread.
+
+Separate actor and critic networks with two hidden layers of 64 neurons and Tanh activation.
+
+Learning rate 0.0003, gamma 0.99, GAE lambda 0.95, rollout length 2048, batch size 64, ten optimisation epochs and PPO clipping parameter 0.2.
+
+Initial Gaussian log standard deviation: -1.0.
+
+The selected physical action bounds are recorded in the experiment configuration and constitute provisional simulator-specific development hyperparameters.
+
+Validation compares trained PPO, initial PPO, random actions, inherited reference control and zero-action diagnostics across both validation adults and ten predetermined validation scenarios per patient.
+
+No held-out patient or scenario outcomes will be accessed.
+
+#### Planned outputs
+
+- Initial and final PPO checkpoints.
+- Intermediate checkpoints.
+- Training episode records and learning curves.
+- Resolved configuration and run provenance.
+- Actual transition budget and runtime.
+- Common validation episode outcomes.
+
+#### Results
+
+[PENDING RUN: EXP-0]
+
+Training competence, validation performance and measured computational throughput remain unknown.

@@ -4,7 +4,7 @@
     "environment_config": "configs/glucose_env_dev.json",
     "environment_overrides": {
         "learned_action_min": 0.0,
-        "learned_action_max": null
+        "learned_action_max": 0.1
     },
     "training": {
         "seed": 101,
@@ -27,7 +27,7 @@
             "actor_layers": [64, 64],
             "critic_layers": [64, 64],
             "activation": "tanh",
-            "log_std_init": null
+            "log_std_init": -1.0
         }
     },
     "validation": {
@@ -48,6 +48,7 @@
         "random_policy_seed": 9101,
         "controllers": [
             "ppo",
+            "initial_ppo",
             "random",
             "reference",
             "zero"

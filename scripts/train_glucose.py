@@ -155,8 +155,41 @@ def collect_provenance(
         "packages": packages.splitlines()
     }
 
+def inspect_initial_policy(model, env, seed):
+    observation, _ = env.reset(seed=seed)
+
+    obs_tensor, _ = model.policy.obs_to_tensor(
+        observation
+    )
+
+    with torch.no_grad():
+        distribution = model.policy.get_distribution(
+            obs_tensor
+        ).distribution
+
+        mean = distribution.mean.cpu().numpy()
+        std = distribution.stddev.cpu().numpy()
+
+    action, _ = model.predict(
+        observation,
+        deterministic=True
+    )
+
+    summary = {
+        "normalised_mean": float(mean.item()),
+        "normalised_std": float(std.item()),
+        "deterministic_action": float(
+            np.asarray(action).item()
+        )
+    }
+
+    print("\nInitial policy diagnostics")
+    print(json.dumps(summary, indent=4))
+
+    return summary
 
 def main():
+    
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
@@ -250,6 +283,17 @@ def main():
         model = build_model(
             env,
             training
+        )
+        
+        initial_diagnostics = inspect_initial_policy(
+            model,
+            env.unwrapped,
+            training["seed"]
+        )
+
+        save_json(
+            output / "initial_policy.json",
+            initial_diagnostics
         )
 
         model.set_logger(
