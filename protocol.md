@@ -207,3 +207,43 @@ The actual applied insulin rate, after inherited pump processing, is recorded in
 The temporary development bounds of 0–30 U/min are retained solely for interface verification. Pilot-specific bounds and exploration parameters must be documented before PPO training.
 
 No patient-specific scaling based on privileged physiological parameters is applied to learned actions.
+
+### Episode-level evaluation metrics
+
+All controllers are evaluated using the common `compute_episode_metrics()` implementation in `src/eval/metrics.py`.
+
+Glucose outcomes use simulated BG recorded over completed sampling intervals. The initial reset measurement is excluded. Diagnostic BG is unavailable to learned policy inputs.
+
+The primary episode-level outcome is observed time below range (TBR), defined as the percentage of recorded completed intervals with BG below 70 mg/dL.
+
+Supporting glucose outcomes include:
+
+- TBR below 54 mg/dL.
+- TIR between 70 and 180 mg/dL inclusive.
+- TAR above 180 mg/dL.
+- TAR above 250 mg/dL.
+- Mean, standard deviation and coefficient of variation of observed BG.
+
+Additional outcomes include cumulative reward, applied insulin exposure, episode completion and physiological termination.
+
+For an episode containing N completed intervals out of H planned intervals, observed glucose-range percentages use N as their denominator.
+
+For each glucose-range category containing L observed intervals, full-horizon sensitivity bounds are calculated as:
+
+Lower bound = 100 × L / H.
+
+Upper bound = 100 × (L + H − N) / H.
+
+These bounds describe extreme assumptions about missing intervals and do not constitute reconstructed trajectories or statistical confidence intervals.
+
+Episode completion and termination status must accompany observed glucose-range metrics.
+
+Total applied insulin exposure is calculated by summing applied simulator rates multiplied by their sampling interval.
+
+For gated systems, realised deferral frequency is calculated as the percentage of executed eligible decisions selecting the reference controller. Reference selection and actual action change are recorded separately.
+
+All decisions are initially assumed eligible for deferral. Any subsequent eligibility restrictions require explicit accounting.
+
+Within-episode glucose standard deviation uses ddof=0. Ensemble action disagreement uses ddof=1.
+
+Patient-level aggregation, paired comparisons, cohort weighting and statistical inference will be specified separately before held-out evaluation.

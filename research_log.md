@@ -731,3 +731,75 @@ No glucose PPO training or held-out evaluation has been performed.
 
 **Next:** Implement glucose outcome metrics, including early-termination accounting and missing-time sensitivity, and establish the config-driven PPO pilot.
 
+### EXP-0 — Independent episode-level outcome metrics (10 December 2026)
+
+#### Objective
+
+Implement a controller-independent evaluation module that converts recorded simulator trajectories into consistent episode-level outcomes for subsequent PPO, reference-controller and deferral-system comparisons.
+
+#### Implementation
+
+New project-specific files:
+
+- `src/eval/metrics.py`
+- `tests/test_metrics.py`
+
+Implemented `compute_episode_metrics()` as an independent numerical function accepting completed-interval simulated BG, rewards, applied insulin rates, sampling interval, planned horizon, termination flags and optional deferral indicators.
+
+Implemented the following outcomes:
+
+- TBR below 70 and 54 mg/dL.
+- TIR between 70 and 180 mg/dL inclusive.
+- TAR above 180 and 250 mg/dL.
+- Mean, population standard deviation, coefficient of variation, minimum, maximum and final BG.
+- Cumulative and mean step reward.
+- Total applied insulin exposure and mean/maximum applied rates.
+- Episode completion, physiological termination and missing duration.
+- Extreme-case full-horizon sensitivity bounds for glucose-range metrics.
+- Optional realised deferral frequency and changed-action accounting.
+
+The implementation uses observed completed intervals as the denominator for standard glucose-range metrics. Missing-time sensitivity bounds use the planned episode horizon as their denominator.
+
+Applied insulin exposure is calculated by integrating recorded rates over the sampling intervals.
+
+Optional intervention metrics distinguish an observed zero deferral rate from unavailable or inapplicable intervention information.
+
+Input validation rejects malformed trajectories, nonfinite values, inconsistent durations, invalid termination flags and misaligned intervention indicators.
+
+#### Verification
+
+Syntax compilation succeeded.
+
+Targeted command:
+
+`python -m unittest discover -s tests -p "test_metrics.py" -v`
+
+Targeted suite: 21/21 tests passed in 0.018 seconds.
+
+Full regression command:
+
+`python -m unittest discover -s tests -v`
+
+Full regression suite: 82/82 tests passed in 42.870 seconds.
+
+All 61 previous tests remained successful.
+
+The disturbance-pairing regression again reproduced 480 paired decisions, two nonzero meal intervals and 1440 matched simulated minutes.
+
+#### Interpretation and limitations
+
+The tests establish numerical correctness against synthetic trajectory fixtures, including threshold boundaries, early termination, complete-horizon equivalence of sensitivity bounds, insulin exposure and intervention accounting.
+
+These are software verification results, not controller-performance results.
+
+The metric implementation has not yet been exercised by the complete controller evaluation pipeline.
+
+Glucose-range outcomes are based on recorded interval-averaged simulator BG rather than continuous within-interval measurements.
+
+Missing-time sensitivity bounds do not reconstruct unobserved glucose trajectories and are not statistical confidence intervals.
+
+Patient-equal aggregation, paired cohort comparisons, rate matching and statistical inference remain separate analysis tasks.
+
+No glucose PPO training or held-out evaluation was performed during this milestone.
+
+**Next:** Establish the provisional PPO pilot configuration, implement training and evaluation scripts, and obtain learning curves and validation-only baseline comparisons.
