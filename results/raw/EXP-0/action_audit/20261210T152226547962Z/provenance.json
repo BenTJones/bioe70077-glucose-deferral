@@ -1,0 +1,33 @@
+{
+    "git_commit": "63aa687ccc231cd2a408613260cd2ee793478976",
+    "git_status": "M protocol.md\n M research_log.md\n?? results/raw/EXP-0/action_audit/\n?? \"tory_steps\\357\\200\\242q\"",
+    "audit_config_sha256": "ded72b2a9c1cf32065532b99a9d562a1c18485450df4ad2f0562fd54b11f48c5",
+    "environment_config_sha256": "12be4a33d6a1ccdb7e8fdfba4cf5e2627056b00a907f440183f4d0c8609d7dd6",
+    "audit_config": {
+        "experiment_id": "EXP-0",
+        "audit_id": "reference_action_distribution",
+        "environment_config": "configs/glucose_env_dev.json",
+        "episode_seeds": [
+            100000,
+            100001,
+            100002,
+            100003,
+            100004
+        ],
+        "gymnasium_seed": 42,
+        "output_directory": "results/raw/EXP-0/action_audit"
+    },
+    "environment_config": {
+        "experiment_id": "EXP-0",
+        "patient_manifest": "manifests/patient_splits.json",
+        "scenario_manifest": "manifests/scenario_splits.json",
+        "partition": "train",
+        "sensor": "Dexcom",
+        "pump": "Insulet",
+        "horizon_minutes": 1440,
+        "random_initial_bg": true,
+        "start_hour": 0,
+        "reward": "inherited_risk_diff",
+        "history_steps": 20
+    }
+}

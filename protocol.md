@@ -158,3 +158,52 @@ The final observation history, feature scaling, simulator action bounds, reward 
 These settings must be recorded before the corresponding training runs.
 
 Results: [PENDING RUN: EXP-0 PPO pilot].
+
+### Learned observation representation
+
+The glucose-control problem is treated as a partially observable Markov decision process. The learned controller receives a fixed history of observable signals rather than the simulator's latent physiological state.
+
+The initial development representation uses 20 completed controller intervals, corresponding to 60 minutes at a three-minute sampling interval.
+
+The observation is a 61-dimensional float32 vector containing:
+
+1. 21 CGM measurements, including the current measurement.
+2. 20 previously applied total insulin rates.
+3. 20 binary indicators identifying valid historical intervals.
+
+Features are ordered newest first within each group.
+
+CGM measurements are divided by 100. Insulin rates are transformed using the natural logarithm of one plus the rate divided by a fixed numerical scale of 1 U/min.
+
+No fitted observation normalisation is used.
+
+At reset, the initial CGM is repeated to fill the glucose history. Previous-action history and validity indicators are zero-filled. Every completed transition adds the next CGM, actual applied insulin rate and a validity indicator of one. The oldest entries are discarded.
+
+The history is updated through the shared native action-execution interface, including when the reference controller acts.
+
+Patient identity, latent physiological state, diagnostic simulated BG, meal information and scenario seeds are excluded from the learned observation.
+
+The inherited reference controller continues to receive the original native CGM and its explicitly permitted context.
+
+The initial observation design remains subject to development-pilot assessment. Any revision must be documented before the main ensemble-training experiments and must not use held-out evaluation data.
+### Learned action representation
+
+The learned controller produces a scalar normalised continuous action z within [-1, 1].
+
+A shared affine transformation maps the normalised action to a requested simulator rate:
+
+u = u_min + (z + 1)(u_max − u_min)/2.
+
+Physical bounds are specified explicitly in the environment configuration and validated against the inherited pump limits.
+
+The learned action is represented as a native basal-only action before execution through the common `GlucoseControlEnv.step_native()` interface.
+
+The inherited reference controller retains its separate basal and bolus components and bypasses the learned action transformation.
+
+The affine mapping preserves ensemble averaging and proportionality between normalised action disagreement and requested physical action disagreement before inherited pump processing.
+
+The actual applied insulin rate, after inherited pump processing, is recorded in the learned observation history.
+
+The temporary development bounds of 0–30 U/min are retained solely for interface verification. Pilot-specific bounds and exploration parameters must be documented before PPO training.
+
+No patient-specific scaling based on privileged physiological parameters is applied to learned actions.

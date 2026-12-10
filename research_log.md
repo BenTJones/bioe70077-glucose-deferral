@@ -273,6 +273,97 @@ The inherited simulation runner calls the controller using the observation, rewa
 
 **EXP-0 status:** in progress. The engineering checks establish functional interfaces and limited reproducibility, not competent glucose control. Next: inspect inherited runner timing, implement reference integration, define observable history and justified action scaling, implement metrics, then execute a config-driven training/validation pilot. Keep future plans separate from completed results. Archive the latest terminal test and audit evidence, and record actual commits.
 
+### EXP-0 — Observable history representation (9 December 2026)
+
+#### Objective
+
+Replace the single-CGM learned observation with a fixed-length history of observable glucose measurements and applied insulin delivery, addressing partial observability without exposing latent simulator state to the learned controller.
+
+#### Implementation
+
+New or modified project-specific files:
+
+- `src/envs/observation_history.py`
+- `src/envs/simglucose_env.py`
+- `configs/glucose_env_dev.json`
+- `tests/test_observation_history.py`
+
+Implemented a configurable `ObservationHistory` class using fixed-length deques.
+
+The development configuration specifies `history_steps=20`, corresponding to 60 minutes at the three-minute sampling interval.
+
+The observation contains 61 float32 features:
+
+- 21 CGM measurements, including the current measurement.
+- 20 previously applied total insulin rates.
+- 20 binary history-validity indicators.
+
+All histories use newest-first ordering. CGM is divided by 100. Applied insulin rates are transformed using log1p, with rates numerically expressed in U/min. These fixed transformations require no fitted normalisation statistics.
+
+At episode reset, the initial CGM is repeated across the glucose buffer, and action history and validity indicators are zero-filled. All buffers are cleared before initialisation.
+
+History is updated once per completed simulator transition inside `GlucoseControlEnv.step_native()`. This ensures that standard learned actions and native reference actions both contribute their actual applied insulin rate to subsequent learned observations.
+
+The inherited reference controller continues to receive the original native CGM observation. No inherited physiological, controller or PPO implementation was modified.
+
+#### Verification
+
+Initial syntax compilation failed because the observation-history test file was not present at the specified path. Compilation succeeded after file creation.
+
+Targeted command:
+
+`python -m unittest discover -s tests -p "test_observation_history.py" -v`
+
+Targeted suite: 12/12 tests passed in 0.293 seconds.
+
+Full regression command:
+
+`python -m unittest discover -s tests -v`
+
+Full regression suite: 43/43 tests passed in 30.451 seconds.
+
+All 31 previous regression tests remained successful.
+
+Verified properties include reset padding, temporal alignment, sliding-window behaviour, episode history clearing, observation shape and dtype, input validation, returned-array independence and history updates following both standard and reference actions.
+
+The existing disturbance-pairing test again reported 480 paired decisions, two nonzero meal intervals and 1440 matched simulated minutes.
+
+#### SB3 compatibility
+
+Stable-Baselines3 `check_env(env, warn=True)` completed successfully.
+
+Observation space: 61-dimensional float32 Box, with lower bounds of zero, CGM upper bounds of 10, unbounded insulin-feature upper limits and validity-mask upper bounds of one.
+
+The action space remained the inherited scalar Box(0.0, 30.0, (1,), float32). The existing recommendation to use a symmetric normalised action space remained.
+
+#### Direct observation inspection
+
+Patient: `adult#001`.
+
+Master episode seed: `100000`.
+
+Gymnasium reset seed: `42`.
+
+Observed reset output:
+
+- Shape: `(61,)`.
+- Data type: `float32`.
+- CGM history: 21 repeated values of 1.4796594.
+- Insulin history: 20 zeros.
+- Validity mask: 20 zeros.
+
+This is consistent with the intended deterministic reset-padding convention.
+
+#### Interpretation and limitations
+
+The tests establish correct history-buffer mechanics and integration under the tested conditions. They do not establish observation sufficiency, optimal history duration or improved PPO learning.
+
+The 60-minute history and fixed feature transformations are provisional development design choices. Longer-term physiological effects may not be adequately represented.
+
+No observation normalisation statistics were fitted. No glucose PPO was trained or held-out evaluation performed.
+
+**Next:** Audit the inherited pump bounds, units and quantisation, establish justified simulator-specific learned action bounds, implement normalised action mapping and verify its integration.
+
 ## 5. EXP-R — PPO benchmark reproduction (5 December)
 
 ### Preparation — PPO diagnostic and pinned benchmark (5 December)
@@ -479,3 +570,164 @@ The supplied brief, Section 4, specifies mandatory requirements; the log is supp
 - Resolve final observation/action/reward specifications, pilot budget, rate matching and statistical inference before freeze. No test outcomes used for any selection.
 
 No glucose PPO, ensemble or deferral result exists yet. No clinical effectiveness or population-shift robustness claim can be made.
+
+### EXP-0 — Training-only action distribution audit (10 December 2026)
+
+#### Objective
+
+Establish the numerical operating scale of the inherited simulator and reference controller before selecting the learned action representation.
+
+#### Inherited pump audit
+
+Inspected the installed `InsulinPump` parameters and implementation and `T1DSimEnv.mini_step()`.
+
+The Insulet pump has minimum and maximum values of 0 and 30 for both native action channels and increment parameters of 0.05.
+
+The inherited implementation multiplies requested rates by 6000 before quantisation, then divides by 6000 before clipping. The effective implemented quantisation increment is approximately 8.3333e-6 U/min.
+
+Basal and bolus channels are processed separately before summation. The selected action remains constant across the internal minute-level updates comprising each controller interval.
+
+No inherited pump behaviour was modified.
+
+#### Nominal basal audit
+
+Script: `scripts/audit_action_scale.py`.
+
+Queried the inherited reference immediately after reset for all six training adults using master episode seed 100000 and Gymnasium seed 42.
+
+All six returned positive basal components and zero bolus.
+
+| Statistic | Nominal rate (U/min) |
+|---|---:|
+| Minimum | 0.0169781574 |
+| Maximum | 0.0287422287 |
+| Mean | 0.0219039313 |
+| Median | 0.0219741072 |
+
+The inherited pump maximum was approximately 1365.24 times the median nominal reference basal rate.
+
+#### Full-episode action distribution audit
+
+Commit: `63aa687`.
+
+Configuration: `configs/exp_0_action_audit.json`.
+
+Script: `scripts/audit_reference_actions.py`.
+
+Command: `python -m scripts.audit_reference_actions`.
+
+Run ID: `20261210T152226547962Z`.
+
+Design: six training adults crossed with five predetermined training scenario master seeds (100000–100004). Gymnasium reset seed 42. Inherited reference controller through the common native execution interface.
+
+All 30 episodes reached the 1440-minute horizon. No physiological terminations occurred. Total recorded decisions: 14400.
+
+Runtime: 246.9462532 seconds.
+
+Positive applied bolus occurred in 102 decisions, corresponding to approximately 0.7083% of all decisions.
+
+| Statistic | All applied total rates | Applied total rates during positive-bolus decisions |
+|---|---:|---:|
+| Count | 14400 | 102 |
+| Minimum | 0.016975 | 0.1440666667 |
+| Median | 0.022825 | 2.3083166667 |
+| Mean | 0.0397887841 | 2.5467913399 |
+| P90 | 0.0287416667 | 4.8844208333 |
+| P95 | 0.0287416667 | 5.7173075000 |
+| P99 | 0.0287416667 | 6.5483275833 |
+| Maximum | 6.5522333333 | 6.5522333333 |
+
+Rates are simulator quantities expressed in U/min.
+
+Output directory:
+
+`results/raw/EXP-0/action_audit/20261210T152226547962Z/`
+
+Recorded artifacts: `steps.csv`, `episodes.csv`, `summary.json`, `provenance.json`.
+
+#### Interpretation and limitations
+
+Routine reference actions and meal-associated actions occupy substantially different numerical scales. Overall action percentiles obscure the infrequent larger actions.
+
+The inherited maximum pump rate is not an appropriate default learned exploration bound merely because it is supported by the simulator.
+
+The observed action distribution motivates deliberate learned-action scaling but does not establish optimal PPO action bounds.
+
+The audit used training patients and training scenario seeds only. The sample is diagnostic rather than representative of the entire virtual population.
+
+Zero physiological terminations do not establish absence of hypoglycaemia, competent glucose regulation or clinical safety.
+
+Approximate measured audit throughput was 58.31 transitions per second. This is reference-controller execution throughput, not measured PPO training throughput.
+
+No PPO training or held-out evaluation was performed.
+
+### EXP-0 — Normalised action interface integration (10 December 2026)
+
+#### Objective
+
+Integrate the independently verified affine action mapper into the project-specific Gymnasium environment while preserving native reference execution and existing simulator regression properties.
+
+#### Implementation
+
+Modified:
+
+- `src/envs/simglucose_env.py`
+- `configs/glucose_env_dev.json`
+- `tests/test_action_mapping.py`
+- `tests/test_disturbance_pairing.py`
+- `tests/test_simglucose_env.py`
+- `tests/test_observation_history.py`
+
+The environment now exposes a one-dimensional normalised continuous action space over [-1, 1].
+
+The `ActionMapping` class converts normalised learned actions into native basal-only actions using configurable physical simulator bounds.
+
+Configured learned bounds are validated against inherited pump limits. Invalid normalised actions are rejected before advancing the simulator.
+
+The existing `step_native()` interface remains responsible for common simulator execution and observation-history updates.
+
+Native reference actions bypass the learned action transformation.
+
+The development configuration temporarily retains the inherited physical action bounds of 0–30 U/min for interface verification only. These are not adopted PPO pilot training bounds.
+
+Existing regression tests were updated to preserve their original physical diagnostic actions under the changed numerical representation.
+
+The disturbance-pairing test was adapted to use fixed native actions independently of learned action scaling.
+
+Minor syntax and punctuation errors encountered during implementation were corrected before successful regression testing.
+
+#### Verification
+
+Command:
+
+`python -m unittest discover -s tests -v`
+
+Full regression suite: 61/61 tests passed in 31.739 seconds.
+
+All 55 previous tests remained successful.
+
+Six additional environment-integration tests passed:
+
+- Environment action-space definition.
+- Invalid configured bounds.
+- Invalid normalised actions.
+- Mapped native execution equivalence.
+- Reference-controller bypass.
+- Zero-delivery equivalence.
+
+The disturbance-pairing regression reproduced 480 paired decisions, two nonzero meal intervals and 1440 matched simulated minutes.
+
+#### Interpretation and limitations
+
+The results establish that the normalised action interface integrates successfully with the existing environment under the tested conditions.
+
+The affine transformation preserves ensemble averaging and proportionality between normalised action disagreement and requested physical action disagreement before inherited pump processing.
+
+The environment-level execution equivalence tests currently focus on the lower endpoint. Nonzero interior-point equivalence should be tested after selection of the pilot action range.
+
+The temporary inherited physical bounds are unsuitable as an uncritical default for PPO exploration. Pilot-specific bounds and exploration parameters remain to be established.
+
+No glucose PPO training or held-out evaluation has been performed.
+
+**Next:** Implement glucose outcome metrics, including early-termination accounting and missing-time sensitivity, and establish the config-driven PPO pilot.
+

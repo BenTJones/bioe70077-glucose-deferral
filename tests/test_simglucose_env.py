@@ -45,7 +45,7 @@ class TestGlucoseControlEnv(unittest.TestCase):
             seed=42,
             options=self.options
         )
-        action = np.array([0.0], dtype=np.float32)
+        action = np.array([-1.0], dtype=np.float32)
         obs, reward, terminated, truncated, info = (
             self.env.step(action)
         )
@@ -113,7 +113,7 @@ class TestGlucoseControlEnv(unittest.TestCase):
             for _ in range(20):
                 obs, reward, terminated, truncated, info = (
                     self.env.step(
-                        np.array([0.0], dtype=np.float32)
+                        np.array([-1.0], dtype=np.float32)
                     )
                 )
 
@@ -140,7 +140,7 @@ class TestGlucoseControlEnv(unittest.TestCase):
             options=self.options
         )
 
-        action = np.array([0.0], dtype=np.float32)
+        action = np.array([-1.0], dtype=np.float32)
 
         standard = self.env.step(action)
 
@@ -202,7 +202,7 @@ class TestGlucoseControlEnv(unittest.TestCase):
                 options=self.options
             )
 
-            action = np.array([0.0], dtype=np.float32)
+            action = np.array([-1.0], dtype=np.float32)
             _, _, terminated, truncated, _ = (
                 env.step(action)
             )

@@ -182,7 +182,7 @@ class TestEnvironmentHistory(unittest.TestCase):
         )
 
         action = np.array(
-            [0.0],
+            [-1.0],
             dtype=np.float32
         )
 

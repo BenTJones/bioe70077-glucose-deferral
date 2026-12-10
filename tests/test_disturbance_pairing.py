@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 from src.envs.simglucose_env import GlucoseControlEnv
+from simglucose.controller.base import Action
 
 root = Path(__file__).resolve().parents[1]
 
@@ -37,12 +38,14 @@ class TestDisturbancePairing(unittest.TestCase):
             info_b["component_seeds"]
         )
 
-        action_a = np.array(
-            [0.0], dtype=np.float32
+        action_a = Action(
+            basal=float(np.float32(0.0)),
+            bolus=0.0
         )
 
-        action_b = np.array(
-            [0.01], dtype=np.float32
+        action_b = Action(
+            basal=float(np.float32(0.01)),
+            bolus=0.0
         )
 
         meals_a = []
@@ -51,13 +54,9 @@ class TestDisturbancePairing(unittest.TestCase):
         glucose_b = []
 
         for _ in range(480):
-            _, _, term_a, trunc_a, info_a = (
-                self.env_a.step(action_a)
-            )
+            _, _, term_a, trunc_a, info_a = self.env_a.step_native(action_a)
 
-            _, _, term_b, trunc_b, info_b = (
-                self.env_b.step(action_b)
-            )
+            _, _, term_b, trunc_b, info_b = self.env_b.step_native(action_b)
 
             self.assertEqual(
                 info_a["time"], info_b["time"]
@@ -71,6 +70,27 @@ class TestDisturbancePairing(unittest.TestCase):
 
             if term_a or trunc_a or term_b or trunc_b:
                 break
+            
+        expected_decisions = int(
+            self.env_a.horizon_minutes
+            / self.env_a.sample_time
+        )
+
+        self.assertEqual(
+            len(meals_a),
+            expected_decisions
+        )
+
+        self.assertEqual(
+            len(meals_b),
+            expected_decisions
+        )
+
+        self.assertFalse(term_a)
+        self.assertFalse(term_b)
+
+        self.assertTrue(trunc_a)
+        self.assertTrue(trunc_b)
 
         np.testing.assert_array_equal(
             meals_a, meals_b

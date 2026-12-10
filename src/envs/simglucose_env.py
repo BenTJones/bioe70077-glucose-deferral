@@ -18,6 +18,7 @@ from src.envs.scenario_seeds import (
     derive_component_seeds
 )
 from src.envs.observation_history import ObservationHistory
+from src.envs.action_mapping import ActionMapping
 
 
 root = Path(__file__).resolve().parents[2]
@@ -51,11 +52,21 @@ class GlucoseControlEnv(gym.Env):
         pump = InsulinPump.withName(config["pump"])
         self.max_basal = float(pump._params["max_basal"])
         self.max_bolus = float(pump._params["max_bolus"])
-        self.action_space = spaces.Box(
-            low=0.0,
-            high=self.max_basal,
-            shape=(1,),
-            dtype=np.float32)
+
+        self.action_mapping = ActionMapping(
+            minimum=config["learned_action_min"],
+            maximum=config["learned_action_max"]
+        )
+
+        if self.action_mapping.minimum < float(
+            pump._params["min_basal"]
+        ):
+            raise ValueError("Learned minimum below pump limit")
+
+        if self.action_mapping.maximum > self.max_basal:
+            raise ValueError("Learned maximum exceeds pump limit")
+
+        self.action_space = self.action_mapping.action_space
 
         self.history = ObservationHistory(
         history_steps=config["history_steps"]
@@ -196,20 +207,8 @@ class GlucoseControlEnv(gym.Env):
         return info
 
     def step(self, action):
-        action = np.asarray(
-            action,
-            dtype=np.float32
-        )
+        native_action = self.action_mapping.to_native(action)
 
-        if not self.action_space.contains(action):
-            raise ValueError(
-                f"Invalid PPO action: {action}"
-            )
-
-        native_action = Action(
-            basal=float(action[0]),
-            bolus=0.0
-        )
         return self.step_native(native_action)
 
     def step_native(self, action):
