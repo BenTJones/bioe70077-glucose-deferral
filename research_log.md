@@ -1623,3 +1623,49 @@ The primary research question remains whether policy disagreement provides usefu
 Final learned baseline configuration: [PENDING]
 
 No held-out evaluation performed.
+
+### EXP-0-ID — Planned within-training-population diagnostic
+
+Following the completed PPO development experiments, the original baseline competence criteria remain unmet on the two validation adults.
+
+It is currently unclear whether the observed deficiencies primarily reflect poor generalisation to unseen virtual patients or broader limitations of the learned controller.
+
+A within-training-population diagnostic is therefore planned using three existing frozen checkpoints:
+
+- Negative-risk PPO, 250000 requested transitions.
+- Negative-risk PPO, 2000000 requested transitions.
+- Corrected-reward PPO A, 250000 requested transitions.
+
+No additional model training will be performed for this diagnostic.
+
+All six training adults will be evaluated using ten shared scenario master seeds selected deterministically from the training scenario bank.
+
+The selection rule excludes every master seed appearing in the three checkpoints' completed-episode training monitor records and selects the first ten remaining seeds in ascending order.
+
+This selection uses provenance only, not glucose outcomes.
+
+The scenarios remain part of the development training bank. Absence from completed-episode monitor records does not guarantee complete scenario exposure disjointness because unfinished training episodes and diagnostic resets may not have been logged.
+
+The experiment will therefore be described as a within-training-population development diagnostic, not an independent held-out evaluation.
+
+Evaluation will use the existing deterministic PPO, initial PPO, random, reference and zero-action controller interfaces.
+
+Primary diagnostic metrics are patient-level and pooled TBR70, TBR54, TIR, TAR180, episode completion and termination frequency.
+
+Interpretation rule:
+
+- Adequate training-population performance with materially weaker validation performance would support a cross-patient generalisation limitation.
+- Poor performance on both populations would indicate broader learned-controller deficiencies without uniquely identifying their cause.
+- Training-population TBR70 of 10% or less pooled, with no individual patient exceeding 20%, will be used as a provisional competence diagnostic alongside TIR, initial-policy comparisons and episode completion.
+
+Corrected-reward Run A remains the provisional main-study configuration because it incorporates the tested termination correction and retains standard actor initialisation.
+
+No formal ensemble training will begin until the final learned-policy configuration is frozen.
+
+If the diagnostic supports broader controller deficiencies, at most one additional bounded observation-representation development round will be considered, with matched training budgets and seeds.
+
+The absolute proposed cutoff for baseline development is 15 December 2026. Any departure from the original protocol freeze date will be documented.
+
+Diagnostic results: [PENDING RUN: EXP-0-ID]
+
+No held-out patients or test scenarios will be accessed.
