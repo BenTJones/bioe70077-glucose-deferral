@@ -922,3 +922,152 @@ No held-out patient or scenario outcomes will be accessed.
 [PENDING RUN: EXP-0]
 
 Training competence, validation performance and measured computational throughput remain unknown.
+
+### EXP-0 — First glucose PPO training pilot completed
+
+Run ID: `20261210T215710814380Z`
+
+- Training seed: 101
+- Requested transitions: 100000
+- Actual transitions: 100352
+- Training runtime: 974.325958499976 seconds
+- Total runtime: 979.7983187999926 seconds
+- Measured training throughput: 102.99633210480913 transitions/s
+- Final checkpoint: `final_model.zip`
+
+The first glucose PPO training run completed successfully. The actual transition count matches the expected rounding to 49 complete PPO rollout buffers of 2048 transitions.
+
+Measured throughput was approximately 2.06 times the provisional computational planning estimate of 50 transitions/s.
+
+Training completion establishes execution feasibility but does not establish learning competence or controller effectiveness.
+
+Resolved action configuration: [VERIFY SAVED CONFIG]
+
+Validation performance: [PENDING RUN: EXP-0]
+
+Parallel training throughput: [PENDING]
+
+Next: evaluate the trained checkpoint against the predetermined validation baselines before committing resources to main ensemble training.
+
+### EXP-0 — Initial PPO validation completed
+
+Training run: `20261210T215710814380Z`
+
+Evaluation ID: `20261210T222859547285Z`
+
+Validation consisted of two adults, ten scenarios per patient and five controller conditions.
+
+- Episodes recorded: 100
+- Simulator decisions: 44836
+- Evaluation runtime: 378.52673429995775 seconds
+- Evaluation throughput: approximately 118.45 decisions/s
+
+Mean episode-level results:
+
+| Controller | TIR (%) | TBR70 (%) | TBR54 (%) | Cumulative reward |
+|---|---:|---:|---:|---:|
+| PPO | 62.3958 | 35.6562 | 29.0000 | -14.6383 |
+| Initial PPO | 62.3438 | 34.3333 | 27.0625 | -14.1345 |
+| Random | 62.4688 | 33.8021 | 26.4375 | -14.2751 |
+| Reference | 95.1979 | 0.1771 | 0.0000 | 1.6190 |
+| Zero | 24.4713 | 0.0000 | 0.0000 | -75.9126 |
+
+The trained PPO did not demonstrate convincing beneficial learning relative to its initial checkpoint or random baseline.
+
+Substantial patient-dependent performance differences were observed. PPO achieved 29.3333% TIR on adult#004 and 95.4583% on adult#005, despite similar mean applied simulator actions.
+
+All nonzero controller episodes reached the full horizon. Ten of twenty zero-action episodes terminated physiologically.
+
+The results suggest limited state-dependent policy adaptation. Insufficient training duration, action representation and reward formulation remain possible explanations.
+
+Decision: do not initiate main ensemble training. Conduct a controlled 500000-transition development run with otherwise unchanged hyperparameters.
+
+No held-out evaluation has been performed.
+
+Longer-budget pilot results: [PENDING RUN: EXP-0]
+
+### EXP-0 — Longer-budget PPO validation (11 December 2026)
+
+Training run: `20261210T224031983835Z`
+
+Evaluation ID: `20261211T000523802562Z`
+
+Requested training budget: 500000 transitions.
+
+Actual training transitions and training runtime: [VERIFY TRAINING SUMMARY]
+
+Validation:
+
+- Patients: 2
+- Episodes: 100
+- Simulator decisions: 44836
+- Runtime: 397.5764533999609 seconds
+- Evaluation throughput: approximately 112.77 decisions/s
+
+Comparison against the original 100000-transition PPO pilot:
+
+| Metric | 100k PPO | 500k PPO |
+|---|---:|---:|
+| TIR (%) | 62.3958 | 61.6354 |
+| TBR70 (%) | 35.6563 | 30.9271 |
+| TBR54 (%) | 29.0000 | 22.8125 |
+| TAR180 (%) | 1.9479 | 7.4375 |
+| Mean cumulative reward | -14.6383 | -13.2986 |
+
+Increasing the requested training budget fivefold reduced hypoglycaemic exposure but increased hyperglycaemic exposure. Overall time in range decreased by approximately 0.76 percentage points.
+
+Patient-level heterogeneity persisted. Time in range improved from 29.3333% to 38.1458% for adult#004 but deteriorated from 95.4583% to 85.1250% for adult#005.
+
+Mean applied actions remained similar between the two validation patients, suggesting limited state-dependent adaptation. This interpretation requires confirmation from step-level trajectories.
+
+Several matched episodes exhibited identical cumulative rewards despite different glucose outcomes, motivating investigation of the inherited risk-difference reward.
+
+All trained PPO validation episodes reached the full horizon.
+
+Decision: defer main ensemble training and investigate reward formulation through a controlled development-only comparison.
+
+The reward mechanism is a candidate explanation, not an established causal diagnosis.
+
+No held-out patients or scenarios were evaluated.
+
+### EXP-0 — Reward implementation verification (11 December 2026)
+
+Longer-budget training run: `20261210T224031983835Z`
+
+- Requested transitions: 500000
+- Actual transitions: 501760
+- Training seed: 101
+- Training runtime: 4729.031480900012 seconds
+- Total runtime: 4730.915803099982 seconds
+- Training throughput: 106.10206382142901 transitions/s
+- Learned action bounds: 0.0–0.1 U/min in the simulator
+- Reward: inherited_risk_diff
+
+Inspected the installed SimGlucose risk_diff implementation using Python inspect.getsource.
+
+Verified that the function calculates the difference between the risk indices of the two most recent glucose measurements, rather than averaging risk across the preceding hour.
+
+The undiscounted cumulative risk-difference objective telescopes to the difference between initial and final risk, subject to initial reward handling.
+
+This motivates investigation of a direct negative-risk objective.
+
+Proposed controlled development experiment:
+
+- Configuration: configs/exp_0_glucose_negative_risk.json
+- Requested training transitions: 100000
+- Training seed: 101
+- Reward: negative_risk
+- Reward source: observed CGM
+- All other learning-related hyperparameters retained from the initial 100000-transition pilot, subject to saved configuration verification.
+
+The inherited reward remains available and inherited SimGlucose source code is unchanged.
+
+Comparisons between reward formulations will use common glucose outcome metrics and episode completion, rather than directly comparing cumulative reward magnitudes.
+
+Premature termination is a potential confound under a cumulative negative-risk objective.
+
+Regression verification: [PENDING]
+
+Negative-risk training and validation results: [PENDING RUN: EXP-0]
+
+No held-out evaluation has been performed.

@@ -19,6 +19,7 @@ from src.envs.scenario_seeds import (
 )
 from src.envs.observation_history import ObservationHistory
 from src.envs.action_mapping import ActionMapping
+from simglucose.simulation.env import risk_index
 
 
 root = Path(__file__).resolve().parents[2]
@@ -46,7 +47,10 @@ class GlucoseControlEnv(gym.Env):
         if self.horizon_minutes <= 0:
             raise ValueError("Horizon must be positive")
 
-        if config["reward"] != "inherited_risk_diff":
+        if config["reward"] not in (
+            "inherited_risk_diff",
+            "negative_risk"
+        ):
             raise ValueError("Unsupported reward configuration")
 
         pump = InsulinPump.withName(config["pump"])
@@ -272,10 +276,19 @@ class GlucoseControlEnv(gym.Env):
                 self.elapsed_minutes >= self.horizon_minutes
             )
         })
+        
+        reward = float(result.reward)
+
+        if self.config["reward"] == "negative_risk":
+            _, _, risk = risk_index(
+                [float(result.observation.CGM)],
+                1
+            )
+            reward = -float(risk)
 
         return (
             observation,
-            float(result.reward),
+            reward,
             terminated,
             truncated,
             info

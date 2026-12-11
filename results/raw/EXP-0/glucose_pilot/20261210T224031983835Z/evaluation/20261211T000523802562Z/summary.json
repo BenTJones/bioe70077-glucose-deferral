@@ -1,0 +1,9 @@
+{
+    "evaluation_id": "20261211T000523802562Z",
+    "training_run": "20261210T224031983835Z",
+    "partition": "validation",
+    "patients": 2,
+    "episodes": 100,
+    "decisions": 44836,
+    "runtime_seconds": 397.5764533999609
+}

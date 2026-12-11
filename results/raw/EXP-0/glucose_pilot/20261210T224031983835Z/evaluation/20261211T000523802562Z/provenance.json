@@ -1,0 +1,33 @@
+{
+    "evaluation_id": "20261211T000523802562Z",
+    "training_run": "20261210T224031983835Z",
+    "training_commit": "854d8bb8af382a0645117fefd9ccd2b0fcc4a2a5",
+    "evaluation_commit": "854d8bb8af382a0645117fefd9ccd2b0fcc4a2a5",
+    "git_status": "?? results/raw/EXP-0/glucose_pilot/",
+    "checkpoint_sha256": "f42f90ecc0b8b1ff8966016586b5294e8b1bcce4ef31d0406be4d46f094cbee0",
+    "initial_checkpoint_sha256": "acedca142476ba6ee37130b1e3070a06f17840394a6570ea62f8f6b0b515d85b",
+    "validation_config": {
+        "partition": "validation",
+        "episode_seeds": [
+            200000,
+            200001,
+            200002,
+            200003,
+            200004,
+            200005,
+            200006,
+            200007,
+            200008,
+            200009
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference",
+            "zero"
+        ]
+    }
+}
