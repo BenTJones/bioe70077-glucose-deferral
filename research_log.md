@@ -1575,3 +1575,55 @@ Prioritise implementation of ensemble prediction, uncertainty-guided deferral, m
 No held-out patient or scenario evaluation has been performed.
 
 No main ensemble training has been completed.
+### EXP-0 — Corrected reward A/B configuration and training verification (11 December 2026)
+
+Inspected saved `initial_policy.json` and `experiment_config.json` files for both corrected reward development experiments.
+
+The saved experiment configurations differ only in:
+
+- `run_name`
+- `training.policy.initial_action_rate`
+- `output_directory`
+
+The learning-related configuration difference is therefore restricted to the intended actor initialisation parameter.
+
+Recorded initial policy diagnostics:
+
+| Parameter | Run A | Run B |
+|---|---:|---:|
+| Normalised mean | 0.0007625846192240715 | -0.5592374205589294 |
+| Normalised SD | 0.3678794503211975 | 0.3678794503211975 |
+| Deterministic action | 0.0007625846192240715 | -0.5592374205589294 |
+| Initial action rate | null | 0.022 |
+| Actor output bias | 0.0 | -0.5600000023841858 |
+
+The actor initialisation modification was applied successfully. Both policies retained identical initial Gaussian standard deviations.
+
+Training monitor audit:
+
+| Metric | Run A | Run B |
+|---|---:|---:|
+| Recorded completed episodes | 524 | 526 |
+| Episodes shorter than 480 decisions | 0 | 8 |
+| Short-episode frequency (%) | 0.0000 | 1.5209 |
+| Mean episode length | 480.0 | 478.6596958174905 |
+
+Run B experienced eight shortened training episodes, whereas Run A experienced none.
+
+The occurrence of premature termination under the corrected reward does not establish reward exploitation or failure of the mathematical correction.
+
+The actor initialisation experiment reduced some validation hypoglycaemia metrics relative to Run A but worsened overall TIR and increased hyperglycaemic exposure.
+
+Neither corrected reward experiment met all proposed baseline competence criteria.
+
+The baseline development experiments demonstrate that PPO can learn beneficial glucose-control behaviour relative to initial and random policies, but also reveal substantial residual regulation deficiencies and patient-dependent performance.
+
+The development competence targets remain unmet. Any decision to proceed with a weaker learned baseline must be explicitly justified and recorded as a protocol deviation rather than presented as successful satisfaction of the original criteria.
+
+The primary research question remains whether policy disagreement provides useful information for allocating reference-controller interventions at comparable deferral rates.
+
+Final learned baseline configuration: [PENDING]
+
+Module-leader discussion regarding baseline limitations and revised development gate: [PENDING]
+
+No held-out evaluation performed.
