@@ -543,7 +543,6 @@ The supplied brief, Section 4, specifies mandatory requirements; the log is supp
 
 ### Submission and integrity checklist
 
-- Confirm module-leader topic approval, exact Canvas deadline and latest brief. Brief Section 1 states Monday 11 January 2027; cover release date is inconsistent (13 January 2027). Do not publish private correspondence.
 - Paper: 6–12 pages inclusive of figures/references, two columns, 15 required elements in order: title; author/CID/repo; abstract (150–250 words); keywords (4–6); introduction with numbered contributions; related work; methodology; experimental design; results; discussion; limitations; conclusion; code/data availability; acknowledgements; references.
 - Submit `FirstName_LastName.pdf` and `FirstName_LastName_supplementary.zip`. Include code, run configs, raw results/logs, figure-generation scripts, final figures, dependency file, licence and attribution information. Link large datasets/checkpoints instead of bundling them. README must cover installation, versions, commands, seeds, hyperparameters, hardware/runtime, figure/table regeneration, limitations, attribution and contribution boundaries.
 - Keep paper out of public repository until marked. Repository link on page one must work without login from deadline until marks returned; identify matching final submission commit/tag.
@@ -559,14 +558,13 @@ The supplied brief, Section 4, specifies mandatory requirements; the log is supp
 | Target submission | 8 Jan 2027 |
 | Coursework deadline | 11 Jan 2027, exact time [VERIFY on Canvas] |
 
-**Priority:** reference integration, observation/action design, metrics and pilot. Revised targets (not completed milestones): 10 Dec reference/interface/metrics; 11–12 Dec pilot and budget decision; 13 Dec protocol freeze if defensible. If pilot is not competent, discuss reduced scope with module leader; do not force a freeze or claim successful learning. Cut optional dense sweeps, alternate observation variants and robustness extensions before core matched controls, independent repeats or reproducibility evidence.
+**Priority:** reference integration, observation/action design, metrics and pilot. Revised targets (not completed milestones): 10 Dec reference/interface/metrics; 11–12 Dec pilot and budget decision; 13 Dec protocol freeze if defensible. If pilot is not competent, do not force a freeze or claim successful learning. Cut optional dense sweeps, alternate observation variants and robustness extensions before core matched controls, independent repeats or reproducibility evidence.
 
 ## 8. Outstanding provenance and compliance
 
 - Record actual latest Git commits for analysis, patient partition, adapter and scenario work; confirm latest changes are pushed. Archive original terminal outputs for all checks and failed attempts.
 - Verify patient manifest generation seed and actual IDs, exact smoke commits, seed 101 remaining optional training-log fields and failed evaluation archive.
 - Verify exact-release licence evidence, parameter-data academic-use and redistribution terms, clean lockfile reinstall and README regeneration commands. Do not redistribute parameter CSVs separately until resolved.
-- Confirm module leader approval and Canvas deadline; complete literature review and novelty check against closest work.
 - Resolve final observation/action/reward specifications, pilot budget, rate matching and statistical inference before freeze. No test outcomes used for any selection.
 
 No glucose PPO, ensemble or deferral result exists yet. No clinical effectiveness or population-shift robustness claim can be made.
@@ -1623,7 +1621,5 @@ The development competence targets remain unmet. Any decision to proceed with a 
 The primary research question remains whether policy disagreement provides useful information for allocating reference-controller interventions at comparable deferral rates.
 
 Final learned baseline configuration: [PENDING]
-
-Module-leader discussion regarding baseline limitations and revised development gate: [PENDING]
 
 No held-out evaluation performed.

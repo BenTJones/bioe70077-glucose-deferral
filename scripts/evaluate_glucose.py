@@ -102,6 +102,12 @@ def main():
         "--run-dir",
         required=True
     )
+    
+    parser.add_argument(
+        "--diagnostic-config",
+        type=str,
+        default=None,
+    )
 
     args = parser.parse_args()
     run_dir = (root / args.run_dir).resolve()
@@ -146,14 +152,47 @@ def main():
                 f"{name} manifest changed since training"
             )
 
-    validation = experiment["validation"]
-
     if validation["partition"] != "validation":
         raise ValueError(
             "Only validation evaluation is enabled"
         )
 
-    env_config["partition"] = "validation"
+    validation = dict(experiment["validation"])
+    diagnostic_config = None
+
+    if args.diagnostic_config is not None:
+        diagnostic_path = Path(
+            args.diagnostic_config
+        ).resolve()
+
+        diagnostic_config = load_json(diagnostic_path)
+
+        if diagnostic_config["partition"] != "train":
+            raise ValueError(
+                "Diagnostic evaluation must use training patients"
+            )
+
+        approved_runs = {
+            (root / path).resolve()
+            for path in diagnostic_config["runs"].values()
+        }
+
+        if run_dir.resolve() not in approved_runs:
+            raise ValueError(
+                "Run not registered for this diagnostic"
+            )
+
+        validation.update({
+            "partition": "train",
+            "episode_seeds": diagnostic_config["episode_seeds"],
+            "gymnasium_seed": diagnostic_config["gymnasium_seed"],
+            "random_policy_seed": (
+                diagnostic_config["random_policy_seed"]
+            ),
+            "controllers": diagnostic_config["controllers"],
+        })
+
+    env_config["partition"] = validation["partition"]
 
     torch.set_num_threads(
         experiment["training"]["torch_threads"]
@@ -175,24 +214,31 @@ def main():
         timezone.utc
     ).strftime("%Y%m%dT%H%M%S%fZ")
 
-    output = (
-        run_dir
-        / "evaluation"
-        / evaluation_id
+    evaluation_folder = (
+        "diagnostic_evaluation"
+        if diagnostic_config is not None
+        else "evaluation"
     )
 
-    output.mkdir(
+    output_dir = (
+        run_dir / evaluation_folder / evaluation_id
+    )
+
+    output_dir.mkdir(
         parents=True,
         exist_ok=False
     )
+    
+    if diagnostic_config is not None:
+        save_json(
+            output_dir / "diagnostic_config.json",
+            diagnostic_config,
+        )
+
+   
 
     save_json(
-        output / "environment_config.json",
-        env_config
-    )
-
-    save_json(
-        output / "provenance.json",
+        output_dir / "provenance.json",
         {
             "evaluation_id": evaluation_id,
             "training_run": run_dir.name,
@@ -222,7 +268,7 @@ def main():
     )
 
     save_json(
-        output / "status.json",
+        output_dir / "status.json",
         {"status": "started"}
     )
 
@@ -244,7 +290,13 @@ def main():
             raise ValueError(
                 "Model action space mismatch"
             )
-
+        if diagnostic_config is not None:
+            if set(env.patients) != set(
+                diagnostic_config["patients"]
+            ):
+                raise ValueError(
+                    "Unexpected diagnostic patient population"
+                )
         for controller_name in validation["controllers"]:
 
             for patient_index, patient_name in enumerate(
@@ -302,19 +354,19 @@ def main():
                     )
 
         save_csv(
-            output / "episodes.csv",
+            output_dir / "episodes.csv",
             episode_rows
         )
 
         save_csv(
-            output / "steps.csv",
+            output_dir / "steps.csv",
             step_rows
         )
 
         summary = {
             "evaluation_id": evaluation_id,
             "training_run": run_dir.name,
-            "partition": "validation",
+            "partition": validation["partition"],
             "patients": len(env.patients),
             "episodes": len(episode_rows),
             "decisions": len(step_rows),
@@ -324,35 +376,35 @@ def main():
         }
 
         save_json(
-            output / "summary.json",
+            output_dir / "summary.json",
             summary
         )
 
         save_json(
-            output / "status.json",
+            output_dir / "status.json",
             {"status": "completed"}
         )
 
         print("\nEvaluation summary")
         print(json.dumps(summary, indent=4))
-        print("\nSaved to:", output)
+        print("\nSaved to:", output_dir)
 
     except BaseException as error:
 
         if episode_rows:
             save_csv(
-                output / "partial_episodes.csv",
+                output_dir / "partial_episodes.csv",
                 episode_rows
             )
 
         if step_rows:
             save_csv(
-                output / "partial_steps.csv",
+                output_dir / "partial_steps.csv",
                 step_rows
             )
 
         save_json(
-            output / "status.json",
+            output_dir / "status.json",
             {
                 "status": "failed_or_interrupted",
                 "error_type": type(error).__name__,
