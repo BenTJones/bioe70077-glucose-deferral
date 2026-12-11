@@ -1110,3 +1110,58 @@ Decision: provisionally retain the negative-risk reward and evaluate a longer de
 Main ensemble training remains pending confirmation of sufficient baseline competence.
 
 No held-out patients or scenarios were evaluated.
+
+### EXP-0 — Negative-risk pilot aggregate and optimisation verification
+
+Training run: `20261211T010537510107Z`
+
+Evaluation ID: `20261211T020544768431Z`
+
+Recomputed validation aggregates directly from episodes.csv using pandas groupby and mean operations.
+
+| Controller | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean cumulative reward |
+|---|---:|---:|---:|---:|---:|
+| PPO | 68.9167 | 28.1562 | 20.6146 | 2.9271 | -4583.3934 |
+| Initial PPO | 62.3438 | 34.3333 | 27.0625 | 3.3229 | -5521.6450 |
+| Random | 62.4688 | 33.8021 | 26.4375 | 3.7292 | -5442.6076 |
+| Reference | 95.1979 | 0.1771 | 0.0000 | 4.6250 | -1234.9767 |
+| Zero | 24.4713 | 0.0000 | 0.0000 | 75.5287 | -11630.8978 |
+
+These programmatically computed values supersede previous manually calculated approximations.
+
+Patient-level PPO results:
+
+| Patient | TIR (%) | TBR70 (%) | TBR54 (%) | Mean action (U/min) |
+|---|---:|---:|---:|---:|
+| adult#004 | 43.4167 | 56.3125 | 41.2292 | 0.0420 |
+| adult#005 | 94.4167 | 0.0000 | 0.0000 | 0.0511 |
+
+Training monitor inspection:
+
+- Recorded completed episodes: 524
+- Episodes shorter than 480 decisions: 0
+- Mean episode length: 480
+- Episode length SD: 0
+
+No premature termination was observed in recorded training episodes. Nevertheless, the negative-risk objective theoretically permits premature termination to avoid future negative rewards.
+
+Inspected PPO optimisation diagnostics from logs/progress.csv.
+
+Critic explained variance remained approximately zero during the first 100000 transitions before increasing to 0.53152 at the sampled logging point of 247808 transitions.
+
+Sampled value losses ranged from approximately 3517 to 82829.
+
+Approximate KL divergence and clipping fraction were nonzero, demonstrating continuing policy updates. Gaussian exploration standard deviation declined to 0.308679.
+
+The diagnostics support initially weak critic learning and motivate reward scaling. They do not establish that joint gradient clipping caused inadequate actor learning.
+
+Proposed development changes:
+
+1. Introduce a bounded, scaled negative-risk reward.
+2. Correct the premature termination incentive using a discount-consistent missing-horizon penalty.
+3. Investigate training-audit-informed actor initialisation through a controlled comparison.
+
+These remain proposed modifications and have not yet been implemented or evaluated.
+
+No held-out evaluation was performed.
+
