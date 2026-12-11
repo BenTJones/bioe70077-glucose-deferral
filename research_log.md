@@ -1203,3 +1203,375 @@ Actor initialisation execution and reward/PPO discount consistency verification:
 Training and validation of experiments A and B: [PENDING RUN: EXP-0]
 
 No held-out evaluation performed. Inherited simulator and PPO source code remain unchanged.
+
+### EXP-0 — Extended negative-risk PPO training completed (11 December 2026)
+
+Training run: `20261211T105820225576Z`
+
+- Training seed: 101
+- Requested transitions: 2000000
+- Actual transitions: 2000896
+- Training runtime: 23648.525096700003 seconds
+- Total runtime: 23650.5385442 seconds
+- Training throughput: 84.6097586136233 transitions/s
+- Final checkpoint: `final_model.zip`
+
+The extended development experiment completed successfully.
+
+The intended objective remains the original unscaled negative-risk reward, subject to saved configuration verification. The corrected bounded-risk reward and termination penalty were developed separately.
+
+Training termination audit: [PENDING]
+
+Optimisation diagnostics: [PENDING]
+
+Final checkpoint validation: [PENDING RUN: EXP-0]
+
+Intermediate checkpoint evaluation: [PENDING]
+
+Training completion alone does not establish policy competence. No held-out evaluation has been performed.
+
+### EXP-0 — Extended PPO training and corrected reward development experiments (11 December 2026)
+
+#### Objective
+
+Investigate whether extended training, reward scaling, physiological termination correction and training-informed actor initialisation improve the competence of the learned PPO baseline before independent ensemble training.
+
+All experiments remain restricted to the adult training and validation partitions.
+
+#### 1. Extended negative-risk PPO training
+
+Training run: `20261211T105820225576Z`
+
+Evaluation ID: `20261211T195935089033Z`
+
+Training configuration and execution:
+
+- Training seed: 101
+- Requested transitions: 2000000
+- Actual transitions: 2000896
+- Training runtime: 23648.525096700003 seconds
+- Total runtime: 23650.5385442 seconds
+- Training throughput: 84.6097586136233 transitions/s
+- Final checkpoint: `final_model.zip`
+
+Validation:
+
+- Validation patients: 2
+- Evaluation episodes: 100
+- Evaluation decisions: 44836
+- Evaluation runtime: 509.827941800002 seconds
+- Trained PPO full-horizon episodes: 20/20
+
+The extended experiment retained the original unscaled negative-risk objective.
+
+PPO validation outcomes, recalculated programmatically from the episode-level CSV:
+
+| Metric | 250k negative risk | 2M negative risk |
+|---|---:|---:|
+| TIR (%) | 68.9167 | 69.3854 |
+| TBR70 (%) | 28.1562 | 24.7500 |
+| TBR54 (%) | 20.6146 | 15.8333 |
+| TAR180 (%) | 2.9271 | 5.8646 |
+| Mean cumulative reward | -4583.3934 | -4147.4976 |
+| Completion (%) | 100.0000 | 100.0000 |
+
+Patient-level outcomes:
+
+| Patient | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean applied action (U/min) |
+|---|---:|---:|---:|---:|---:|
+| adult#004 | 44.7083 | 46.1042 | 31.6667 | 9.1875 | 0.035458 |
+| adult#005 | 94.0625 | 3.3958 | 0.0000 | 2.5417 | 0.055704 |
+
+Increasing the training budget from 250000 to 2000000 requested transitions reduced pooled TBR70 by approximately 3.41 percentage points and TBR54 by 4.78 percentage points.
+
+However, TIR increased by only approximately 0.47 percentage points, while TAR180 increased by approximately 2.94 percentage points.
+
+The extended policy demonstrated greater differentiation of mean applied actions between validation patients, but this does not establish that it explicitly inferred physiological patient parameters.
+
+Several validation episodes reached the configured upper learned-action boundary.
+
+Performance remained substantially inferior to the reference controller, particularly on adult#004.
+
+#### 2. Extended training termination audit
+
+Inspected the training monitor CSV.
+
+- Recorded completed training episodes: 4168
+- Episodes shorter than 480 decisions: 1
+- Mean episode length: 479.986564
+- Episode length SD: 0.867409
+- Minimum episode length: 424
+- Maximum episode length: 480
+- Premature termination frequency: approximately 0.024%
+- Missing decisions in shortened episode: 56
+- Missing simulated minutes: 168
+
+One premature termination was observed during training.
+
+This confirms that premature termination is a possible outcome under the uncorrected negative-risk objective. It does not demonstrate that the policy deliberately exploited the termination incentive.
+
+The specific training patient, scenario and physiological termination cause remain [VERIFY].
+
+#### 3. Extended PPO optimisation diagnostics
+
+Inspected sampled rows from `logs/progress.csv`.
+
+| Logged transitions | Mean episode return | Value loss | Explained variance | Gaussian SD | Approximate KL | Clip fraction |
+|---:|---:|---:|---:|---:|---:|---:|
+| 104448 | -2888.932359 | 9274.529796 | 0.000000 | 0.383223 | 0.003287 | 0.034277 |
+| 206848 | -4177.775416 | 23128.090314 | 0.407487 | 0.331966 | 0.005157 | 0.021240 |
+| 514048 | -2948.569699 | 19525.159731 | 0.701080 | 0.281178 | 0.001751 | 0.008252 |
+| 1026048 | -2642.399235 | 9913.349051 | 0.710701 | 0.202362 | 0.002955 | 0.021240 |
+| 1538048 | -2494.402392 | 9252.586126 | 0.765911 | 0.152760 | 0.001580 | 0.026172 |
+| 1947648 | -2871.131171 | 18330.937759 | 0.810896 | 0.126659 | 0.005870 | 0.034180 |
+| 2000896 | -2799.997671 | 16798.677313 | 0.709010 | 0.123325 | 0.006494 | 0.035254 |
+
+The critic demonstrated substantial improvement in explained variance compared with the early training stages.
+
+Gaussian exploration standard deviation declined progressively. Approximate KL divergence and clipping fraction remained nonzero, indicating continuing policy updates.
+
+Mean training episode return remained variable rather than improving monotonically.
+
+These diagnostics do not support the hypothesis that the actor was completely frozen. They also do not establish that joint gradient clipping caused inadequate actor learning.
+
+#### 4. Corrected reward implementation
+
+Implemented the project-side `negative_risk_terminal` reward mode.
+
+The reward scales the inherited glucose risk index by 100 and caps the resulting ordinary per-decision cost at 1.
+
+Physiological termination assigns a maximum cost to the terminal transition and incorporates the discounted maximum costs of all missing future decisions.
+
+The proposed correction uses discount factor 0.99, matching the intended PPO configuration.
+
+Normal horizon truncation does not receive the physiological termination penalty.
+
+Implementation files:
+
+- `src/envs/rewards.py`
+- `src/envs/simglucose_env.py`
+- `tests/test_rewards.py`
+- `tests/test_reward_integration.py`
+
+Verified mathematical and environment integration tests:
+
+- Mathematical reward tests: 16/16 passed in 0.005 seconds.
+- Reward integration tests: 3/3 passed in 0.217 seconds.
+- Full regression suite: 109/109 passed in 83.668 seconds.
+- Python compilation and Git whitespace checks passed.
+
+The mathematical tests established equivalence to a maximum-cost absorbing state under the specified discounted finite-horizon objective.
+
+The implementation does not establish that the corrected reward will improve PPO optimisation. The finite-horizon interpretation must also be distinguished from SB3's treatment of time-limit truncation.
+
+Inherited PPO and SimGlucose source code remain unchanged.
+
+#### 5. Matched-budget corrected reward experiments
+
+Two development experiments were conducted using the same requested training budget and seed.
+
+Run A retained the original actor initialisation.
+
+Run B was intended to initialise the actor output bias using the training-only nominal basal audit, corresponding to a simulator action prior of 0.022 U/min.
+
+Both experiments were intended to use:
+
+- Reward: `negative_risk_terminal`
+- Risk scale: 100
+- Reward discount factor: 0.99
+- Learned simulator action bounds: 0.0–0.1 U/min
+- Training seed: 101
+- Requested transitions: 250000
+- Actual transitions: 251904
+
+Exact equality of all remaining saved learning-related configuration fields and the recorded actor output biases remains [VERIFY].
+
+Both runs reported the same timestamp-based training run identifier. Their separate output directories and evaluation identifiers distinguish the experiments.
+
+Run A:
+
+- Training directory: `results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z`
+- Evaluation ID: `20261211T204857687731Z`
+- Training runtime: 2881.6852239 seconds
+- Total runtime: 2885.318371399997 seconds
+- Training throughput: 87.4155157234972 transitions/s
+- Final checkpoint: `final_model.zip`
+- Evaluation runtime: 406.3954717000015 seconds
+
+Run B:
+
+- Training directory: `results/raw/EXP-0/reward_terminal_B/20261211T194825882625Z`
+- Evaluation ID: `20261211T205738268931Z`
+- Training runtime: 2873.6077178999985 seconds
+- Total runtime: 2877.243402800006 seconds
+- Training throughput: 87.66123449309522 transitions/s
+- Final checkpoint: `final_model.zip`
+- Evaluation runtime: 490.85643719999644 seconds
+
+Both evaluations used:
+
+- Partition: validation
+- Validation patients: 2
+- Episodes: 100
+- Decisions: 44836
+- Five controller conditions
+- Ten scenarios per patient per condition
+
+#### 6. Run A validation results
+
+Aggregates obtained directly from the local pandas analysis of the saved episode CSV.
+
+| Controller | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean action (U/min) | Mean cumulative reward | Completion (%) | Termination fraction |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial PPO | 62.3438 | 34.3333 | 27.0625 | 3.3229 | 0.0502 | -55.2164 | 100.0000 | 0.0 |
+| PPO | 63.4583 | 28.9688 | 20.2500 | 7.5729 | 0.0439 | -46.9130 | 100.0000 | 0.0 |
+| Random | 62.4688 | 33.8021 | 26.4375 | 3.7292 | 0.0498 | -54.4261 | 100.0000 | 0.0 |
+| Reference | 95.1979 | 0.1771 | 0.0000 | 4.6250 | 0.0366 | -12.3498 | 100.0000 | 0.0 |
+| Zero | 24.4713 | 0.0000 | 0.0000 | 75.5287 | 0.0000 | -163.7454 | 67.0417 | 0.5 |
+
+Patient-level trained PPO outcomes:
+
+| Patient | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean action (U/min) | Mean cumulative reward |
+|---|---:|---:|---:|---:|---:|---:|
+| adult#004 | 41.8333 | 57.9375 | 40.5000 | 0.2292 | 0.0421 | -75.8653 |
+| adult#005 | 85.0833 | 0.0000 | 0.0000 | 14.9167 | 0.0456 | -17.9607 |
+
+All 20 trained PPO validation episodes completed the full horizon.
+
+Run A improved pooled TIR and hypoglycaemia metrics relative to its initial checkpoint and the random policy.
+
+However, performance remained inferior to the earlier 250k unscaled negative-risk policy in overall TIR.
+
+#### 7. Run B validation results
+
+| Controller | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean action (U/min) | Mean cumulative reward | Completion (%) | Termination fraction |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial PPO | 52.8125 | 0.0000 | 0.0000 | 47.1875 | 0.0222 | -54.9281 | 100.0000 | 0.0 |
+| PPO | 61.5208 | 25.4792 | 17.6458 | 13.0000 | 0.0409 | -45.4079 | 100.0000 | 0.0 |
+| Random | 62.4688 | 33.8021 | 26.4375 | 3.7292 | 0.0498 | -54.4261 | 100.0000 | 0.0 |
+| Reference | 95.1979 | 0.1771 | 0.0000 | 4.6250 | 0.0366 | -12.3498 | 100.0000 | 0.0 |
+| Zero | 24.4713 | 0.0000 | 0.0000 | 75.5287 | 0.0000 | -163.7454 | 67.0417 | 0.5 |
+
+Patient-level trained PPO outcomes:
+
+| Patient | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean action (U/min) | Mean cumulative reward |
+|---|---:|---:|---:|---:|---:|---:|
+| adult#004 | 48.7083 | 50.9583 | 35.2917 | 0.3333 | 0.0401 | -67.0698 |
+| adult#005 | 74.3333 | 0.0000 | 0.0000 | 25.6667 | 0.0416 | -23.7459 |
+
+Patient-level initial PPO outcomes:
+
+| Patient | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | Mean action (U/min) | Mean cumulative reward |
+|---|---:|---:|---:|---:|---:|---:|
+| adult#004 | 68.1250 | 0.0000 | 0.0000 | 31.8750 | 0.0222 | -36.7862 |
+| adult#005 | 37.5000 | 0.0000 | 0.0000 | 62.5000 | 0.0222 | -73.0699 |
+
+All 20 trained PPO validation episodes completed the full horizon.
+
+The initial policy delivered approximately 0.0222 U/min on both validation patients, consistent with the intended recentred actor initialisation.
+
+Following training, pooled TIR increased and mean cumulative reward improved relative to the initial checkpoint.
+
+However, training introduced substantial hypoglycaemic exposure on adult#004. Its TIR declined from 68.1250% to 48.7083%, while TBR70 increased from 0% to 50.9583%.
+
+The initial policy's absence of hypoglycaemia was accompanied by substantial hyperglycaemia and does not establish adequate overall regulation.
+
+#### 8. Controlled A/B comparison
+
+| Metric | Run A | Run B | B minus A |
+|---|---:|---:|---:|
+| TIR (%) | 63.4583 | 61.5208 | -1.9375 pp |
+| TBR70 (%) | 28.9688 | 25.4792 | -3.4896 pp |
+| TBR54 (%) | 20.2500 | 17.6458 | -2.6042 pp |
+| TAR180 (%) | 7.5729 | 13.0000 | +5.4271 pp |
+| Mean cumulative reward | -46.9130 | -45.4079 | +1.5051 |
+| Completion (%) | 100.0000 | 100.0000 | 0.0000 pp |
+
+Run B reduced pooled hypoglycaemic exposure relative to Run A, at the expense of increased hyperglycaemic exposure and reduced overall time in range.
+
+Both experiments obtained better pooled cumulative reward than their respective initial checkpoints under the corrected reward objective.
+
+Run B obtained better mean cumulative reward than Run A despite achieving worse overall TIR.
+
+The initialisation modification therefore did not demonstrate an unambiguous improvement in glucose regulation.
+
+The A/B comparison is consistent with the intended isolated initialisation experiment, subject to verification of the saved configurations and initial actor parameters.
+
+#### 9. Consolidated PPO development outcomes
+
+| Development condition | Requested transitions | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) |
+|---|---:|---:|---:|---:|---:|
+| Inherited risk difference | 100000 | 62.3958 | 35.6562 | 29.0000 | 1.9479 |
+| Inherited risk difference | 500000 | 61.6354 | 30.9271 | 22.8125 | 7.4375 |
+| Negative risk | 250000 | 68.9167 | 28.1562 | 20.6146 | 2.9271 |
+| Negative risk | 2000000 | 69.3854 | 24.7500 | 15.8333 | 5.8646 |
+| Corrected reward A | 250000 | 63.4583 | 28.9688 | 20.2500 | 7.5729 |
+| Corrected reward B | 250000 | 61.5208 | 25.4792 | 17.6458 | 13.0000 |
+| Reference controller | Not applicable | 95.1979 | 0.1771 | 0.0000 | 4.6250 |
+
+Historical inherited-reward and 250k negative-risk aggregates are carried forward from earlier development records.
+
+All trained PPO conditions in this comparison completed their 20 validation episodes.
+
+The corrected reward experiments did not improve overall glucose regulation relative to the earlier unscaled negative-risk policy at the same training budget.
+
+The 2M negative-risk policy achieved the highest TIR and lowest TBR70 and TBR54 among the evaluated trained PPO final checkpoints.
+
+Nevertheless, the 2M policy remained substantially inferior to the reference controller and failed the proposed development competence criteria.
+
+#### 10. Development go/no-go assessment
+
+Previously proposed development criteria:
+
+- Pooled validation TBR70 no greater than 10%.
+- Neither validation patient with TBR70 greater than 20%.
+- No premature validation terminations.
+- Patient-level TIR improvement over both initial and random policies.
+- Patient-level TBR70 improvement over both initial and random policies.
+
+| Criterion | 2M negative risk | Run A | Run B |
+|---|---|---|---|
+| Pooled TBR70 ≤10% | Fail | Fail | Fail |
+| Individual TBR70 ≤20% | Fail | Fail | Fail |
+| No validation terminations | Pass | Pass | Pass |
+| Patient-level TIR improvement | Pass | Fail | Fail |
+| Patient-level TBR70 improvement | Fail | Pass | Fail |
+
+None of the evaluated trained policies met all proposed development criteria.
+
+These thresholds represent internal simulator-development targets, not validated clinical safety standards.
+
+#### 11. Limitations and outstanding verification
+
+- All development comparisons use a single training seed.
+- Validation uses only two adult virtual patients.
+- Repeated development decisions on the same validation set introduce a risk of validation overfitting.
+- The inherited-reward and negative-risk comparisons do not consistently use matched training budgets.
+- Reward scaling and physiological termination correction were introduced together. Their independent effects cannot be isolated.
+- Cumulative reward values cannot be directly compared across different reward formulations.
+- A/B training termination audits remain [PENDING].
+- A/B saved configuration equality and actual actor output biases remain [VERIFY].
+- Exact provenance of the duplicate timestamp-based training run identifiers remains [VERIFY].
+- Intermediate checkpoints from the 2M run have not been evaluated.
+- The reference controller has access to additional patient and meal information and a different native action interface. Its performance should not be interpreted as an information-matched learned baseline comparison.
+- The absence of validation terminations does not establish satisfactory glucose regulation.
+- Zero-action range percentages are affected by premature termination and must be interpreted alongside episode completion and missing-horizon sensitivity bounds.
+- Simulator findings do not establish clinical effectiveness or safety.
+
+#### 12. Development decision
+
+Do not extend the original unscaled negative-risk training budget further without a specific experimental justification.
+
+Retain all completed runs, saved configurations, provenance files, checkpoints and raw episode-level results.
+
+The corrected reward implementation remains available as a tested alternative, although its evaluated 250k policies did not demonstrate clear performance superiority.
+
+Final baseline configuration selection remains unresolved.
+
+The next development decision should follow verification of the A/B configurations, training termination records and optimisation diagnostics.
+
+Prioritise implementation of ensemble prediction, uncertainty-guided deferral, matched-rate comparators and associated verification tests rather than beginning an unrestricted further hyperparameter search.
+
+No held-out patient or scenario evaluation has been performed.
+
+No main ensemble training has been completed.
