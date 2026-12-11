@@ -1669,3 +1669,58 @@ The absolute proposed cutoff for baseline development is 15 December 2026. Any d
 Diagnostic results: [PENDING RUN: EXP-0-ID]
 
 No held-out patients or test scenarios will be accessed.
+### EXP-0-ID — Patient-level diagnostic and persistent controller failure
+
+Inspected patient-level aggregates from `results/processed/EXP-0-ID/patient_means.csv`.
+
+Corrected-reward Run A:
+
+| Patient | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | TAR250 (%) | Mean applied action (U/min) |
+|---|---:|---:|---:|---:|---:|---:|
+| adult#001 | 96.7917 | 2.0417 | 0.0000 | 1.1667 | 0.0000 | 0.0444 |
+| adult#002 | 95.0417 | 0.7500 | 0.0000 | 4.2083 | 0.0000 | 0.0446 |
+| adult#006 | 66.1042 | 7.4583 | 0.0000 | 26.4375 | 5.8125 | 0.0449 |
+| adult#007 | 46.4167 | 53.5833 | 34.4375 | 0.0000 | 0.0000 | 0.0420 |
+| adult#009 | 72.3750 | 0.0000 | 0.0000 | 27.6250 | 4.6667 | 0.0457 |
+| adult#010 | 73.1875 | 0.0000 | 0.0000 | 26.8125 | 2.5208 | 0.0455 |
+
+Patient-level TBR70 comparison:
+
+| Patient | Negative risk 250k (%) | Negative risk 2M (%) | Corrected A (%) |
+|---|---:|---:|---:|
+| adult#001 | 5.2292 | 11.2708 | 2.0417 |
+| adult#002 | 3.8958 | 7.5417 | 0.7500 |
+| adult#006 | 17.7292 | 25.5417 | 7.4583 |
+| adult#007 | 48.5417 | 39.3542 | 53.5833 |
+| adult#009 | 1.1042 | 6.6250 | 0.0000 |
+| adult#010 | 2.1042 | 9.3750 | 0.0000 |
+
+No physiological terminations were recorded for any trained PPO condition in the submitted patient-level diagnostic aggregates.
+
+Five of six training patients met the proposed individual TBR70 development threshold of 20% under corrected-reward Run A.
+
+Adult#007 failed this threshold substantially, despite belonging to the training population.
+
+Approximately 84% of Run A's observed diagnostic hypoglycaemic exposure and all observed TBR54 exposure occurred on adult#007.
+
+A descriptive calculation excluding adult#007 yielded approximately 2.05% TBR70 and 80.70% TIR across the remaining five patients. This calculation is provided solely to characterise concentration of failure. Adult#007 remains included in all primary analyses and training configurations.
+
+The persistent poor performance on adult#007 across all three evaluated checkpoints demonstrates that controller limitations are not restricted to unseen validation patients.
+
+The results are consistent with insufficient adaptation to heterogeneous virtual-patient dynamics, but do not establish the underlying mechanism.
+
+Extended negative-risk training reduced TBR70 on adult#007 relative to the shorter-budget negative-risk policy, while increasing TBR70 on all other training patients.
+
+Corrected-reward Run A remains the preferred provisional baseline.
+
+A final bounded observation-representation experiment is proposed to investigate whether longer temporal context, revised action-history scaling and observable clock features improve controller performance.
+
+The original development competence thresholds remain unmet and have not been retrospectively adjusted.
+
+Observation-v2 implementation and experimental protocol: [PENDING]
+
+Final baseline freeze: [PENDING]
+
+Diagnostic evaluation identifiers and complete episode-count audit: [PENDING]
+
+No held-out evaluation performed.
