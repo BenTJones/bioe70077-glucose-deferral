@@ -1,0 +1,33 @@
+{
+    "evaluation_id": "20261211T204857687731Z",
+    "training_run": "20261211T194825882625Z",
+    "training_commit": "96ff4ae7e9ec6ac04dec09ce4d00ee39dde09101",
+    "evaluation_commit": "96ff4ae7e9ec6ac04dec09ce4d00ee39dde09101",
+    "git_status": "M research_log.md\n M scripts/train_glucose.py\n?? results/raw/EXP-0/glucose_negative_risk/\n?? results/raw/EXP-0/reward_terminal_A/\n?? results/raw/EXP-0/reward_terminal_B/",
+    "checkpoint_sha256": "672e1cb25d1903442c5699b42c426dc47d616c3e087035f425d844750f04ca29",
+    "initial_checkpoint_sha256": "658c274ec17c98ed9af2c82c7d461e98f854a4ded44e006d160792774a61f977",
+    "validation_config": {
+        "partition": "validation",
+        "episode_seeds": [
+            200000,
+            200001,
+            200002,
+            200003,
+            200004,
+            200005,
+            200006,
+            200007,
+            200008,
+            200009
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference",
+            "zero"
+        ]
+    }
+}

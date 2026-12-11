@@ -84,9 +84,7 @@ def load_experiment(config_path):
         if float(env_config["reward_gamma"]) != float(
             experiment["training"]["ppo"]["gamma"]
         ):
-            raise ValueError(
-                "Reward gamma must match PPO gamma"
-            )
+            raise ValueError("Reward gamma must match PPO gamma")
     return experiment, env_config, env_path
 
 
@@ -297,7 +295,6 @@ def main():
 
             with torch.no_grad():
                 model.policy.action_net.bias.fill_(a0)
-
             print(f"Initial normalised action bias: {a0:.6f}")
         
         initial_diagnostics = inspect_initial_policy(
