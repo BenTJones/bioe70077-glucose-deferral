@@ -1054,7 +1054,7 @@ This motivates investigation of a direct negative-risk objective.
 Proposed controlled development experiment:
 
 - Configuration: configs/exp_0_glucose_negative_risk.json
-- Requested training transitions: 100000
+- Requested training transitions: 250000
 - Training seed: 101
 - Reward: negative_risk
 - Reward source: observed CGM
@@ -1071,3 +1071,42 @@ Regression verification: [PENDING]
 Negative-risk training and validation results: [PENDING RUN: EXP-0]
 
 No held-out evaluation has been performed.
+
+### EXP-0 — Negative-risk PPO development pilot (11 December 2026)
+
+Training run: `20261211T010537510107Z`
+
+Evaluation ID: `20261211T020544768431Z`
+
+Training:
+
+- Training seed: 101
+- Requested transitions: 250000
+- Actual transitions: 251904
+- Training runtime: 3140.8092954999884 seconds
+- Total runtime: 3145.0218796000117 seconds
+- Training throughput: 80.20353237011774 transitions/s
+
+Validation:
+
+- Patients: 2
+- Episodes: 100
+- Decisions: 44836
+- Runtime: 404.15336839994416 seconds
+- Trained PPO full-horizon episodes: 20/20
+
+The negative-risk PPO policy exhibited improved time in range and reduced hypoglycaemic exposure relative to the previous inherited-reward development pilots.
+
+Patient-level heterogeneity persisted, although mean applied simulator actions exhibited substantially greater differentiation between the two validation patients than in previous PPO runs.
+
+These observations are consistent with improved state-dependent learning but do not establish the temporal responsiveness of the controller.
+
+The experiment used 250000 requested training transitions rather than the originally proposed 100000. Consequently, the independent causal effect of reward formulation cannot be established from comparisons with the previous training budgets.
+
+Cumulative rewards are not directly comparable across different reward definitions.
+
+Decision: provisionally retain the negative-risk reward and evaluate a longer development budget of 1000000 transitions while holding other learning-related hyperparameters constant.
+
+Main ensemble training remains pending confirmation of sufficient baseline competence.
+
+No held-out patients or scenarios were evaluated.
