@@ -1,4 +1,4 @@
-
+from src.envs.rewards import negative_risk_terminal
 import json
 from datetime import datetime
 from pathlib import Path
@@ -21,9 +21,7 @@ from src.envs.observation_history import ObservationHistory
 from src.envs.action_mapping import ActionMapping
 from simglucose.simulation.env import risk_index
 
-
 root = Path(__file__).resolve().parents[2]
-
 
 class GlucoseControlEnv(gym.Env):
     metadata = {"render_modes": []}
@@ -49,9 +47,20 @@ class GlucoseControlEnv(gym.Env):
 
         if config["reward"] not in (
             "inherited_risk_diff",
-            "negative_risk"
+            "negative_risk",
+            "negative_risk_terminal",
         ):
             raise ValueError("Unsupported reward configuration")
+
+        if config["reward"] == "negative_risk_terminal":
+            gamma = float(config["reward_gamma"])
+            scale = float(config["reward_risk_scale"])
+
+            if not np.isfinite(gamma) or not 0 < gamma <= 1:
+                raise ValueError("Invalid reward gamma")
+
+            if not np.isfinite(scale) or scale <= 0:
+                raise ValueError("Invalid reward risk scale")
 
         pump = InsulinPump.withName(config["pump"])
         self.max_basal = float(pump._params["max_basal"])
@@ -278,13 +287,34 @@ class GlucoseControlEnv(gym.Env):
         })
         
         reward = float(result.reward)
+        reward_mode = self.config["reward"]
 
-        if self.config["reward"] == "negative_risk":
+        if reward_mode in ("negative_risk", "negative_risk_terminal"):
             _, _, risk = risk_index(
                 [float(result.observation.CGM)],
-                1
+                1,
             )
-            reward = -float(risk)
+
+            if reward_mode == "negative_risk":
+                reward = -float(risk)
+
+            else:
+                completed_steps = int(
+                    round(self.elapsed_minutes / self.sample_time)
+                )
+
+                horizon_steps = int(
+                    round(self.horizon_minutes / self.sample_time)
+                )
+
+                reward = negative_risk_terminal(
+                    risk=float(risk),
+                    completed_steps=completed_steps,
+                    horizon_steps=horizon_steps,
+                    terminated=terminated,
+                    gamma=float(self.config["reward_gamma"]),
+                    risk_scale=float(self.config["reward_risk_scale"]),
+                )
 
         return (
             observation,

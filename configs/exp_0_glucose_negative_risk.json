@@ -10,7 +10,7 @@
     "training": {
         "seed": 101,
         "device": "cpu",
-        "total_timesteps": 100000,
+        "total_timesteps": 250000,
         "torch_threads": 1,
         "ppo": {
             "learning_rate": 0.0003,

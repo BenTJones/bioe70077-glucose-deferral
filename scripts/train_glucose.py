@@ -80,6 +80,13 @@ def load_experiment(config_path):
     if experiment["validation"]["partition"] != "validation":
         raise ValueError("Invalid validation partition")
 
+    if env_config["reward"] == "negative_risk_terminal":
+        if float(env_config["reward_gamma"]) != float(
+            experiment["training"]["ppo"]["gamma"]
+        ):
+            raise ValueError(
+                "Reward gamma must match PPO gamma"
+            )
     return experiment, env_config, env_path
 
 
@@ -281,17 +288,26 @@ def main():
             )
         )
 
-        model = build_model(
-            env,
-            training
-        )
+        model = build_model(env,training)
+        rate0 = training["policy"].get("initial_action_rate")
+        if rate0 is not None:
+            a0 = float(
+                env.unwrapped.action_mapping.from_rate(rate0)[0]
+            )
+
+            with torch.no_grad():
+                model.policy.action_net.bias.fill_(a0)
+
+            print(f"Initial normalised action bias: {a0:.6f}")
         
         initial_diagnostics = inspect_initial_policy(
             model,
             env.unwrapped,
             training["seed"]
         )
-
+        initial_diagnostics["initial_action_rate"] = rate0
+        initial_diagnostics["actor_output_bias"] = (model.policy.action_net.bias.detach().cpu().tolist())
+        
         save_json(
             output / "initial_policy.json",
             initial_diagnostics

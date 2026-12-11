@@ -1165,3 +1165,41 @@ These remain proposed modifications and have not yet been implemented or evaluat
 
 No held-out evaluation was performed.
 
+### EXP-0 — Corrected reward implementation and regression verification (11 December 2026)
+
+Implemented a separate project-side reward module in `src/envs/rewards.py`, retaining the inherited SimGlucose risk index.
+
+Added the configurable `negative_risk_terminal` reward mode to the environment adapter.
+
+The new reward bounds the normal per-decision risk cost to [0,1], using a configurable scaling constant. Physiological termination assigns the maximum cost to the terminal transition and consolidates the discounted maximum costs of the remaining horizon into that transition.
+
+Normal horizon truncation does not receive this penalty.
+
+The original `inherited_risk_diff` and `negative_risk` reward modes remain available.
+
+Verification:
+
+- Mathematical reward tests: 16/16 passed in 0.005 seconds.
+- Simulator reward integration tests: 3/3 passed in 0.217 seconds.
+- Complete regression suite: 109/109 passed in 83.668 seconds.
+- Python compilation: passed.
+- Git diff whitespace validation: passed.
+- Paired disturbance verification: 480 decisions, two nonzero meal intervals, 1440 simulated minutes.
+
+The mathematical tests verified equivalence between the consolidated termination penalty and a hypothetical absorbing maximum-cost state under the specified discounted finite-horizon objective.
+
+Integration tests verified ordinary transitions, normal horizon truncation and forced physiological termination.
+
+The proposed reward scale is 100, with discount factor 0.99. These are development choices rather than established optimal hyperparameters.
+
+Configuration audit:
+
+The original negative-risk pilot configuration was modified locally from 100000 to 250000 requested transitions. This explains the observed training budget of run `20261211T010537510107Z`. The saved run configuration and actual training summary remain the authoritative records.
+
+Prepared matched-budget development experiments A and B using 250000 requested transitions. Their intended learning-related difference is actor output bias initialisation.
+
+Actor initialisation execution and reward/PPO discount consistency verification: [PENDING]
+
+Training and validation of experiments A and B: [PENDING RUN: EXP-0]
+
+No held-out evaluation performed. Inherited simulator and PPO source code remain unchanged.
