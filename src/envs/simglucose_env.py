@@ -82,7 +82,13 @@ class GlucoseControlEnv(gym.Env):
         self.action_space = self.action_mapping.action_space
 
         self.history = ObservationHistory(
-        history_steps=config["history_steps"]
+            history_steps=config["history_steps"],
+            insulin_scale=config.get(
+                "insulin_history_scale", 1.0
+            ),
+            include_clock=config.get(
+                "include_clock", False
+            ),
         )
 
         self.observation_space = self.history.observation_space
@@ -202,7 +208,10 @@ class GlucoseControlEnv(gym.Env):
         self.episode_finished = False
 
         observation = self.history.reset(
-            self.last_step.observation.CGM
+            self.last_step.observation.CGM,
+            clock_minutes=(
+                60.0 * self.config["start_hour"]
+            ),
         )
 
         info = self._info(self.last_step)
@@ -270,7 +279,11 @@ class GlucoseControlEnv(gym.Env):
         )
         observation = self.history.append(
             cgm=result.observation.CGM,
-            applied_insulin_rate=applied_insulin_rate
+            applied_insulin_rate=applied_insulin_rate,
+            clock_minutes=(
+                60.0 * self.config["start_hour"]
+                + self.elapsed_minutes
+            ),
         )
         info = self._info(result)
 

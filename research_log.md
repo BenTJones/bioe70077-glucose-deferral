@@ -1724,3 +1724,97 @@ Final baseline freeze: [PENDING]
 Diagnostic evaluation identifiers and complete episode-count audit: [PENDING]
 
 No held-out evaluation performed.
+### EXP-0-ID — Final diagnostic provenance and EXP-0-OBS experimental plan (12 December 2026)
+
+Completed the within-training-population diagnostic episode-count audit.
+
+| Model | Evaluation ID | Episodes |
+|---|---|---:|
+| Corrected reward A | 20261211T222129238710Z | 300 |
+| Negative risk 250k | 20261211T215848661721Z | 300 |
+| Negative risk 2M | 20261211T222119065184Z | 300 |
+
+Total evaluation episodes: 900.
+
+Total simulator decisions: 405636.
+
+Each model/controller combination contained 60 episodes.
+
+The corrected-reward PPO reduced patient-level TBR70 relative to both its initial checkpoint and random control on all six training patients.
+
+However, TIR improved relative to initialisation on only two of six training patients.
+
+The persistent failure on adult#007 remained substantial.
+
+On adult#007:
+
+- Initial PPO TBR70: 71.6875%.
+- Random controller TBR70: 70.2917%.
+- Trained PPO TBR70: 53.5833%.
+- Reference TBR70: 0%.
+- Trained PPO mean applied action: 0.0420 U/min.
+- Reference mean applied action: 0.0297 U/min.
+
+The trained PPO demonstrated a beneficial reduction in hypoglycaemia exposure but remained substantially inferior to the privileged reference controller.
+
+The comparatively narrow range of patient-level mean applied actions suggests limited adaptation to heterogeneous patient dynamics. This observation does not establish that the observation representation is responsible.
+
+#### Planned final representation comparison
+
+A bounded observation-representation comparison is proposed using the corrected-reward Run A configuration.
+
+Observation v1:
+
+- History length: 20 decisions.
+- Temporal context: 60 minutes.
+- Insulin transformation: log(1 + u/1.0).
+- Clock features: absent.
+- Observation dimensions: 61.
+
+Observation v2:
+
+- History length: 40 decisions.
+- Temporal context: 120 minutes.
+- Insulin transformation: log(1 + u/0.05).
+- Clock features: cyclic sine and cosine of observable simulated time of day.
+- Observation dimensions: 123.
+
+The insulin scaling constant is a fixed numerical feature transformation and does not represent a treatment recommendation.
+
+The representation changes are bundled. The experiment cannot isolate the individual effects of history length, numerical scaling and clock features.
+
+Both representations will use corrected-reward PPO, standard actor initialisation, identical patient and scenario training banks, and a requested budget of 250000 transitions per model.
+
+Development seeds: 101 and 201.
+
+The existing corrected-reward Run A checkpoint provides observation-v1 seed 101, subject to verification of configuration compatibility.
+
+Three additional training runs are planned.
+
+#### Representation selection rule
+
+Observation-v2 will be adopted only if:
+
+- Mean patient-equal validation TBR70 across the two development seeds decreases.
+- TBR70 decreases on both matched seeds.
+- Mean validation TIR decreases by no more than 5 percentage points.
+- Mean validation TBR54 does not increase.
+- No physiological validation terminations are observed.
+
+TAR250 will additionally be reported and examined.
+
+The TIR tolerance is a proposed engineering trade-off, not a clinical non-inferiority margin.
+
+If these conditions are not met, the original observation representation will be retained.
+
+Original absolute competence targets remain unchanged and their failure will be documented.
+
+This is the final planned baseline-development experiment. No further open-ended representation or algorithm search is planned.
+
+Observation-v2 implementation and regression verification: [PENDING]
+
+Observation comparison results: [PENDING RUN: EXP-0-OBS]
+
+Final baseline selection: [PENDING]
+
+No held-out evaluation performed.
