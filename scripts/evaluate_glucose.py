@@ -152,13 +152,14 @@ def main():
                 f"{name} manifest changed since training"
             )
 
+    
+
+    validation = dict(experiment["validation"])
+    diagnostic_config = None
     if validation["partition"] != "validation":
         raise ValueError(
             "Only validation evaluation is enabled"
         )
-
-    validation = dict(experiment["validation"])
-    diagnostic_config = None
 
     if args.diagnostic_config is not None:
         diagnostic_path = Path(
