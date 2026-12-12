@@ -1818,3 +1818,212 @@ Observation comparison results: [PENDING RUN: EXP-0-OBS]
 Final baseline selection: [PENDING]
 
 No held-out evaluation performed.
+
+### EXP-0-OBS — Matched-seed observation representation comparison (12 December 2026)
+
+#### Objective
+
+Evaluate whether a longer observation history, revised applied-action scaling and cyclic clock features improve PPO glucose-control performance under the corrected negative-risk reward.
+
+This experiment constitutes the final planned baseline-development round.
+
+Observation v1 retains 20 history decisions, the original action-history transformation and no clock features.
+
+Observation v2 uses 40 history decisions, an action-history scaling constant of 0.05 U/min and two cyclic clock features.
+
+Both representations use the corrected-reward Run A configuration with standard actor initialisation and a requested training budget of 250000 transitions per model.
+
+The representation modifications are bundled and do not permit attribution of effects to individual observation features.
+
+#### Training provenance
+
+| Representation | Seed | Training run |
+|---|---:|---|
+| v1 | 101 | 20261211T194825882625Z |
+| v1 | 201 | 20261212T132900174889Z |
+| v2 | 101 | 20261212T132928503506Z |
+| v2 | 201 | 20261212T132940673232Z |
+
+The existing corrected-reward Run A checkpoint was reused for observation-v1 seed 101.
+
+Three additional training runs completed successfully.
+
+| Representation | Seed | Requested transitions | Actual transitions | Training runtime (s) | Total runtime (s) | Throughput (transitions/s) |
+|---|---:|---:|---:|---:|---:|---:|
+| v1 | 201 | 250000 | 251904 | 3119.6741938999985 | 3121.826933300006 | 80.74689353540705 |
+| v2 | 101 | 250000 | 251904 | 3143.9485491000014 | 3148.2097641999935 | 80.12344860799678 |
+| v2 | 201 | 250000 | 251904 | 3100.3689473999984 | 3105.086187700006 | 81.24968488387465 |
+
+All three additional runs produced `final_model.zip`.
+
+Combined additional training transitions: 755712.
+
+Exact saved environment and learning-configuration compatibility audit: [VERIFY].
+
+Observation-v2 targeted test and complete regression-suite execution records: [VERIFY from terminal outputs].
+
+#### Evaluation provenance
+
+| Representation | Seed | Evaluation ID |
+|---|---:|---|
+| v1 | 101 | 20261211T204857687731Z |
+| v1 | 201 | 20261212T170618540043Z |
+| v2 | 101 | 20261212T170618607734Z |
+| v2 | 201 | 20261212T170619213197Z |
+
+Evaluations used the existing adult validation population comprising adult#004 and adult#005, with scenario master seeds 200000–200009.
+
+Five controller conditions were evaluated per checkpoint.
+
+The analysis script verified completed evaluation status, expected episode counts, controller coverage, patient/scenario pairing and absence of duplicate episode combinations.
+
+Total evaluation episodes: 400.
+
+Total trained PPO evaluation episodes: 80.
+
+Trained PPO episodes per representation: 40.
+
+Trained PPO episodes per training seed and representation: 20.
+
+Evaluation runtime and total simulator decision counts: [PENDING].
+
+#### Patient-level trained PPO outcomes
+
+| Representation | Seed | Patient | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | TAR250 (%) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| v1 | 101 | adult#004 | 41.8333 | 57.9375 | 40.5000 | 0.2292 | 0.0000 |
+| v1 | 101 | adult#005 | 85.0833 | 0.0000 | 0.0000 | 14.9167 | 0.0000 |
+| v1 | 201 | adult#004 | 28.9583 | 71.0417 | 57.6667 | 0.0000 | 0.0000 |
+| v1 | 201 | adult#005 | 79.1875 | 0.0000 | 0.0000 | 20.8125 | 0.1250 |
+| v2 | 101 | adult#004 | 39.0417 | 60.7917 | 47.2083 | 0.1667 | 0.0000 |
+| v2 | 101 | adult#005 | 94.5000 | 0.8958 | 0.0000 | 4.6042 | 0.1667 |
+| v2 | 201 | adult#004 | 55.0165 | 39.8513 | 33.6238 | 5.1322 | 0.0000 |
+| v2 | 201 | adult#005 | 71.5208 | 0.0000 | 0.0000 | 28.4792 | 0.8542 |
+
+Additional patient-level outcomes:
+
+| Representation | Seed | Patient | Mean applied action (U/min) | Mean cumulative reward | Completion (%) | Termination fraction |
+|---|---:|---|---:|---:|---:|---:|
+| v1 | 101 | adult#004 | 0.0421 | -75.8653 | 100.0000 | 0.0 |
+| v1 | 101 | adult#005 | 0.0456 | -17.9607 | 100.0000 | 0.0 |
+| v1 | 201 | adult#004 | 0.0533 | -100.5505 | 100.0000 | 0.0 |
+| v1 | 201 | adult#005 | 0.0437 | -20.3961 | 100.0000 | 0.0 |
+| v2 | 101 | adult#004 | 0.0526 | -83.7145 | 100.0000 | 0.0 |
+| v2 | 101 | adult#005 | 0.0530 | -11.2766 | 100.0000 | 0.0 |
+| v2 | 201 | adult#004 | 0.0517 | -76.8907 | 97.3125 | 0.4 |
+| v2 | 201 | adult#005 | 0.0346 | -29.7223 | 100.0000 | 0.0 |
+
+#### Training-seed aggregates
+
+| Representation | Seed | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | TAR250 (%) | Completion (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v1 | 101 | 63.4583 | 28.9688 | 20.2500 | 7.5729 | 0.0000 | 100.0000 |
+| v1 | 201 | 54.0729 | 35.5208 | 28.8333 | 10.4062 | 0.0625 | 100.0000 |
+| v2 | 101 | 66.7708 | 30.8438 | 23.6042 | 2.3854 | 0.0833 | 100.0000 |
+| v2 | 201 | 63.2686 | 19.9257 | 16.8119 | 16.8057 | 0.4271 | 98.6562 |
+
+#### Representation-level comparison
+
+Patient-level means were first calculated across evaluation scenarios, followed by equal weighting of patients within training seeds and equal weighting of training seeds within representations.
+
+| Metric | Observation v1 | Observation v2 | V2 minus V1 |
+|---|---:|---:|---:|
+| TIR (%) | 58.7656 | 65.0197 | +6.2541 pp |
+| TBR70 (%) | 32.2448 | 25.3847 | -6.8601 pp |
+| TBR54 (%) | 24.5417 | 20.2080 | -4.3336 pp |
+| TAR180 (%) | 8.9896 | 9.5956 | +0.6060 pp |
+| TAR250 (%) | 0.0312 | 0.2552 | +0.2240 pp |
+| Mean applied action (U/min) | 0.0462 | 0.0480 | +0.0018 |
+| Mean cumulative reward | -53.6931 | -50.4010 | +3.2921 |
+| Completion (%) | 100.0000 | 99.3281 | -0.6719 pp |
+| Termination fraction | 0.0000 | 0.1000 | +0.1000 |
+
+The representation-level means indicate improved observed TIR, TBR70 and TBR54 under observation-v2.
+
+However, these improvements were not consistent across training seeds.
+
+#### Matched-seed differences: v2 minus v1
+
+| Metric | Seed 101 | Seed 201 |
+|---|---:|---:|
+| TIR (pp) | +3.3125 | +9.1957 |
+| TBR70 (pp) | +1.8750 | -15.5952 |
+| TBR54 (pp) | +3.3542 | -12.0214 |
+| TAR180 (pp) | -5.1875 | +6.3994 |
+| TAR250 (pp) | +0.0833 | +0.3646 |
+| Mean cumulative reward | -0.5826 | +7.1668 |
+| Completion (pp) | 0.0000 | -1.3438 |
+| Termination fraction | 0.0000 | +0.2000 |
+
+Observation-v2 increased TBR70 and TBR54 under seed 101 while reducing both under seed 201.
+
+This demonstrates substantial seed-dependent variability in the observed representation comparison.
+
+Four physiological validation terminations occurred under observation-v2 seed 201, all associated with adult#004.
+
+No physiological validation terminations occurred under observation-v1.
+
+Specific termination causes and missing-horizon sensitivity analysis: [PENDING].
+
+#### Predeclared selection rule
+
+| Criterion | Outcome |
+|---|---|
+| Lower mean TBR70 | Pass |
+| Lower TBR70 on both matched seeds | Fail |
+| TIR loss no greater than 5 pp | Pass |
+| No increase in mean TBR54 | Pass |
+| No v2 physiological validation terminations | Fail |
+
+The automated selection script returned:
+
+`rule_based_selection: v1`
+
+The reported TAR250 difference was 0.22395833333333331 percentage points.
+
+Observation-v2 satisfied three of the five required adoption conditions.
+
+Observation-v1 is retained in accordance with the predeclared selection rule.
+
+No selection criteria were retrospectively adjusted.
+
+This decision does not establish that observation-v1 is intrinsically superior. Observation-v2 demonstrated promising average improvements but failed the required consistency and episode-completion criteria.
+
+#### Analysis outputs
+
+Analysis script:
+
+`scripts/summarise_obs_exp.py`
+
+Processed results:
+
+- `results/processed/EXP-0-OBS/combined_episodes.csv`
+- `results/processed/EXP-0-OBS/patient_means.csv`
+- `results/processed/EXP-0-OBS/seed_means.csv`
+- `results/processed/EXP-0-OBS/representation_means.csv`
+- `results/processed/EXP-0-OBS/paired_seed_differences.csv`
+- `results/processed/EXP-0-OBS/selection.json`
+
+#### Baseline development conclusion
+
+The completed development programme investigated training duration, reward formulation, physiological termination correction, actor initialisation and observation representation.
+
+The original baseline competence targets remain unmet.
+
+The retained observation-v1 configuration demonstrates beneficial learning on several development metrics but exhibits substantial residual hypoglycaemic exposure and heterogeneous performance across virtual patients.
+
+Proceeding with this weaker learned baseline requires an explicitly documented deviation from the original competence gate.
+
+The rationale for proceeding is that the primary research question concerns allocation of reference-controller interventions using ensemble disagreement, rather than development of an optimal glucose controller.
+
+The same frozen learned ensemble will be used across all relevant deferral comparison conditions.
+
+Observation-v1 with corrected negative-risk termination-aware reward and standard actor initialisation is selected for the main study, subject to the final configuration and protocol audit.
+
+No further baseline hyperparameter or observation-representation search is planned.
+
+The development seeds 101 and 201 will not be reused as independent main-study training replicates.
+
+All results remain simulation-only development evidence.
+
+No held-out patients or test scenarios have been evaluated.
