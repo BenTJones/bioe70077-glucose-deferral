@@ -1,0 +1,254 @@
+{
+    "jobs": [
+        {
+            "ensemble_id": "E01",
+            "member_id": "M01",
+            "seed": 1001,
+            "single_policy_baseline": true,
+            "config": "configs/exp_1_members/E01_M01.json",
+            "output_directory": "results/raw/EXP-1/E01_M01",
+            "name": "E01_M01",
+            "config_sha256": "4be37a24624c5f4b0646e629a6dff194d12767a388d86a5e5d2f6c2114d791b2"
+        },
+        {
+            "ensemble_id": "E01",
+            "member_id": "M02",
+            "seed": 1002,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E01_M02.json",
+            "output_directory": "results/raw/EXP-1/E01_M02",
+            "name": "E01_M02",
+            "config_sha256": "6c771a07ef636ea4c35d7e56ef1c2326ce2d548adfecac55867be53be62e6697"
+        },
+        {
+            "ensemble_id": "E01",
+            "member_id": "M03",
+            "seed": 1003,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E01_M03.json",
+            "output_directory": "results/raw/EXP-1/E01_M03",
+            "name": "E01_M03",
+            "config_sha256": "1c017b511ffc2d04a919aaf2bdf6212a9a02e76f19f9e46412baaddd6e5239e4"
+        },
+        {
+            "ensemble_id": "E01",
+            "member_id": "M04",
+            "seed": 1004,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E01_M04.json",
+            "output_directory": "results/raw/EXP-1/E01_M04",
+            "name": "E01_M04",
+            "config_sha256": "f4c9efe4ffa3b89c121c5471b6a3f9c311a9962605655bf60be42d81cc6e9ca9"
+        },
+        {
+            "ensemble_id": "E01",
+            "member_id": "M05",
+            "seed": 1005,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E01_M05.json",
+            "output_directory": "results/raw/EXP-1/E01_M05",
+            "name": "E01_M05",
+            "config_sha256": "7e7b7ce252c7181b8eb686db8d6f275a5edb3a8875ecb34ab955f130d0751c8c"
+        },
+        {
+            "ensemble_id": "E02",
+            "member_id": "M01",
+            "seed": 1006,
+            "single_policy_baseline": true,
+            "config": "configs/exp_1_members/E02_M01.json",
+            "output_directory": "results/raw/EXP-1/E02_M01",
+            "name": "E02_M01",
+            "config_sha256": "1589851abde6d4f17d04cd4d016d04e01134d195319650732af2fbee565fbe5a"
+        },
+        {
+            "ensemble_id": "E02",
+            "member_id": "M02",
+            "seed": 1007,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E02_M02.json",
+            "output_directory": "results/raw/EXP-1/E02_M02",
+            "name": "E02_M02",
+            "config_sha256": "f402feab2c4e1b9303c559738ebe79e10b9ff7412603e28a08a23e2fdeed6e63"
+        },
+        {
+            "ensemble_id": "E02",
+            "member_id": "M03",
+            "seed": 1008,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E02_M03.json",
+            "output_directory": "results/raw/EXP-1/E02_M03",
+            "name": "E02_M03",
+            "config_sha256": "922e8746607eb9d522960c0a899418d9bac1b5e8ab9034d2e5a81822ae0ca517"
+        },
+        {
+            "ensemble_id": "E02",
+            "member_id": "M04",
+            "seed": 1009,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E02_M04.json",
+            "output_directory": "results/raw/EXP-1/E02_M04",
+            "name": "E02_M04",
+            "config_sha256": "9c7c2075278c1e85d301d14a7a5999d25f656007b2cb1019fccebb45806176a4"
+        },
+        {
+            "ensemble_id": "E02",
+            "member_id": "M05",
+            "seed": 1010,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E02_M05.json",
+            "output_directory": "results/raw/EXP-1/E02_M05",
+            "name": "E02_M05",
+            "config_sha256": "db1736902a6b2e38553a91f6cfd74dff604d417c9f5415be30e2e855596b28e5"
+        },
+        {
+            "ensemble_id": "E03",
+            "member_id": "M01",
+            "seed": 1011,
+            "single_policy_baseline": true,
+            "config": "configs/exp_1_members/E03_M01.json",
+            "output_directory": "results/raw/EXP-1/E03_M01",
+            "name": "E03_M01",
+            "config_sha256": "e134fb729359b171860c7183b9bbb7d3a12fdfc65767f5ba7eeff7e7613cec4b"
+        },
+        {
+            "ensemble_id": "E03",
+            "member_id": "M02",
+            "seed": 1012,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E03_M02.json",
+            "output_directory": "results/raw/EXP-1/E03_M02",
+            "name": "E03_M02",
+            "config_sha256": "b5c070fc1a85c9d810323a6959be186e1eb5bfffc20fb04c5ba9957449316f31"
+        },
+        {
+            "ensemble_id": "E03",
+            "member_id": "M03",
+            "seed": 1013,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E03_M03.json",
+            "output_directory": "results/raw/EXP-1/E03_M03",
+            "name": "E03_M03",
+            "config_sha256": "dbae35908a9ca638a5e4218f16435f1455f283b1766c3cd6ef882d33d7065b16"
+        },
+        {
+            "ensemble_id": "E03",
+            "member_id": "M04",
+            "seed": 1014,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E03_M04.json",
+            "output_directory": "results/raw/EXP-1/E03_M04",
+            "name": "E03_M04",
+            "config_sha256": "b263daba86983429e399240dc61f6df95d505db2ec5d19bcf79f2dc7550cb6bd"
+        },
+        {
+            "ensemble_id": "E03",
+            "member_id": "M05",
+            "seed": 1015,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E03_M05.json",
+            "output_directory": "results/raw/EXP-1/E03_M05",
+            "name": "E03_M05",
+            "config_sha256": "83c41415879f053275baa00077c2f756b3dc5eb1facb00885f1757c9d6789e2e"
+        },
+        {
+            "ensemble_id": "E04",
+            "member_id": "M01",
+            "seed": 1016,
+            "single_policy_baseline": true,
+            "config": "configs/exp_1_members/E04_M01.json",
+            "output_directory": "results/raw/EXP-1/E04_M01",
+            "name": "E04_M01",
+            "config_sha256": "875d4fd6a51fce6f25f73c818ce071cc4fd19eacc3121b69abd12caa9a6dd9ef"
+        },
+        {
+            "ensemble_id": "E04",
+            "member_id": "M02",
+            "seed": 1017,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E04_M02.json",
+            "output_directory": "results/raw/EXP-1/E04_M02",
+            "name": "E04_M02",
+            "config_sha256": "1b69668e199d3a56ab522dd5179619f7907bcdd6a1ab76071651d70af49fb6ae"
+        },
+        {
+            "ensemble_id": "E04",
+            "member_id": "M03",
+            "seed": 1018,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E04_M03.json",
+            "output_directory": "results/raw/EXP-1/E04_M03",
+            "name": "E04_M03",
+            "config_sha256": "d442a98667e1ee4482ade3ae5a86a03444aba868d60ef8803050d0f31937a3c0"
+        },
+        {
+            "ensemble_id": "E04",
+            "member_id": "M04",
+            "seed": 1019,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E04_M04.json",
+            "output_directory": "results/raw/EXP-1/E04_M04",
+            "name": "E04_M04",
+            "config_sha256": "07e236b920c485d8ff9576a9e0935e6078b038a45a2f428fff9e6e86802ee644"
+        },
+        {
+            "ensemble_id": "E04",
+            "member_id": "M05",
+            "seed": 1020,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E04_M05.json",
+            "output_directory": "results/raw/EXP-1/E04_M05",
+            "name": "E04_M05",
+            "config_sha256": "455ef8481aae74e2f6963c34be7ccadac100c80824b335714156e1d585606f1c"
+        },
+        {
+            "ensemble_id": "E05",
+            "member_id": "M01",
+            "seed": 1021,
+            "single_policy_baseline": true,
+            "config": "configs/exp_1_members/E05_M01.json",
+            "output_directory": "results/raw/EXP-1/E05_M01",
+            "name": "E05_M01",
+            "config_sha256": "5164e5419d4f48c7c1f2df0c8188898e3ebe6f7c0ce6e453f01dc9bd77eb4189"
+        },
+        {
+            "ensemble_id": "E05",
+            "member_id": "M02",
+            "seed": 1022,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E05_M02.json",
+            "output_directory": "results/raw/EXP-1/E05_M02",
+            "name": "E05_M02",
+            "config_sha256": "cd0753538091bd942ef90465ae45912c849022a74054c3d71887f34ed469fb32"
+        },
+        {
+            "ensemble_id": "E05",
+            "member_id": "M03",
+            "seed": 1023,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E05_M03.json",
+            "output_directory": "results/raw/EXP-1/E05_M03",
+            "name": "E05_M03",
+            "config_sha256": "2c6f58d95707b1ab429d976dff886f18af7a74e57019d9247dcfb15b45cbc6d5"
+        },
+        {
+            "ensemble_id": "E05",
+            "member_id": "M04",
+            "seed": 1024,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E05_M04.json",
+            "output_directory": "results/raw/EXP-1/E05_M04",
+            "name": "E05_M04",
+            "config_sha256": "9dcc4a24749bba26eb0f18a1b1009f61d3c784892f07b6530e54072482e7abfc"
+        },
+        {
+            "ensemble_id": "E05",
+            "member_id": "M05",
+            "seed": 1025,
+            "single_policy_baseline": false,
+            "config": "configs/exp_1_members/E05_M05.json",
+            "output_directory": "results/raw/EXP-1/E05_M05",
+            "name": "E05_M05",
+            "config_sha256": "62cb27cf457b68783f15985a00dc98b9b43ae33b43163317d61ed0c7a08de8f0"
+        }
+    ]
+}

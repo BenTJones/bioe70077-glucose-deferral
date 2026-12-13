@@ -1,0 +1,72 @@
+{
+    "experiment_id": "EXP-1",
+    "replicates": 5,
+    "members": 5,
+    "first_seed": 1001,
+    "environment_config": "configs/exp_1_environment.json",
+    "seed_manifest": "manifests/ensemble_seeds.json",
+    "training": {
+        "device": "cpu",
+        "total_timesteps": 250000,
+        "torch_threads": 1,
+        "ppo": {
+            "learning_rate": 0.0003,
+            "n_steps": 2048,
+            "batch_size": 64,
+            "n_epochs": 10,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "clip_range": 0.2,
+            "ent_coef": 0.0,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5
+        },
+        "policy": {
+            "actor_layers": [
+                64,
+                64
+            ],
+            "critic_layers": [
+                64,
+                64
+            ],
+            "activation": "tanh",
+            "log_std_init": -1.0,
+            "initial_action_rate": null
+        }
+    },
+    "validation": {
+        "partition": "validation",
+        "episode_seeds": [
+            200000,
+            200001,
+            200002,
+            200003,
+            200004,
+            200005,
+            200006,
+            200007,
+            200008,
+            200009
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference",
+            "zero"
+        ]
+    },
+    "expected_actual_timesteps": 251904,
+    "checkpoint_rule": "final_only",
+    "default_workers": 2,
+    "source_run": "results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z",
+    "source_experiment_sha256": "cf35d535a84370a39e077779d9e08c51a8cd478b4f8e9a19bc79e981f1d990b3",
+    "source_environment_sha256": "b3300972369925e1e78a049699a2d2c2b06ddd3b959f5182ab2d5876c961e579",
+    "patient_manifest_sha256": "5a9b05130c6526d2198b15d1b47dcc95fd15432429ae8d21dc727569eda4a843",
+    "scenario_manifest_sha256": "b676c480b2601c73220ddfc5f6eb9b7c19887cce3e55f97e72735405c97f506b",
+    "environment_sha256": "88216f0a619779e8b8afa6e57df824c70fa25667b57f2ac53fbfb57a42e1f3cb",
+    "seed_manifest_sha256": "7c44e63bc430d0a76dca1159f40286d030c1f3064c298384f1296d6646cd8b95"
+}

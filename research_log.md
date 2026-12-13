@@ -2872,3 +2872,55 @@ Validation-only calibration: [PENDING RUN: EXP-2].
 Held-out population-shift evaluation: [PENDING RUN: EXP-3].
 
 No held-out patient or test scenario evaluation has been performed.
+
+### EXP-1 — Main independent ensemble-training preparation (13 December 2026)
+
+Reviewed the saved corrected-reward Run A training and environment configurations.
+
+Observation-v1 remains selected following the completed development programme and predeclared matched-seed representation comparison.
+
+The original baseline competence criteria remain unmet and this limitation is recorded explicitly in the main training protocol.
+
+The existing PPO training script is retained without algorithmic modification.
+
+The main-study design consists of five independent ensembles with five independently trained members per ensemble.
+
+Proposed training seeds: 1001–1025.
+
+Requested transitions per member: 250000.
+
+Expected actual transitions per member: 251904.
+
+Expected combined main-study transitions: 6297600.
+
+The first member of every ensemble is predesignated as the single-policy comparator.
+
+No development checkpoints will be reused as main-study members.
+
+The increase from three to five members per ensemble is recorded as a protocol amendment.
+
+Hardware resources reported before training preparation:
+
+- Physical CPU cores: 14.
+- Logical CPU processors: 20.
+- Available RAM: 2.62 GiB.
+- Available disk space: 147.24 GiB.
+
+The initial planned execution uses two concurrent CPU training processes with one PyTorch thread per process.
+
+Training orchestration implementation:
+
+- `scripts/train_ensemble.py`
+- `tests/test_ensemble_training.py`
+
+The orchestration module prepares frozen member configurations, launches pending training jobs, retains incomplete attempts and audits completed checkpoint provenance.
+
+Five orchestration unit tests passed in the code-generation environment. Local repository test results: [PENDING].
+
+Frozen configuration generation: [PENDING confirmation of local execution].
+
+Main training implementation commit: [PENDING].
+
+Main independent training results: [PENDING RUN: EXP-1].
+
+No validation or held-out performance has been used to select individual main-study checkpoints.

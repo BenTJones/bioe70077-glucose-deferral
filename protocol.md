@@ -247,3 +247,253 @@ All decisions are initially assumed eligible for deferral. Any subsequent eligib
 Within-episode glucose standard deviation uses ddof=0. Ensemble action disagreement uses ddof=1.
 
 Patient-level aggregation, paired comparisons, cohort weighting and statistical inference will be specified separately before held-out evaluation.
+
+## EXP-1: Independent PPO ensemble training
+
+### Training protocol freeze — 13 December 2026
+
+### Objective
+
+Train independent ensembles of PPO glucose-control policies for subsequent investigation of disagreement-guided reference-controller intervention allocation under virtual-population shift.
+
+The learned-policy configuration is frozen following the completed EXP-0 development programme.
+
+No further baseline hyperparameter, reward, observation-representation or algorithm selection is planned.
+
+### Development outcome and protocol deviation
+
+The original baseline competence criteria were not satisfied.
+
+Development experiments demonstrated beneficial learning relative to initial and random policies on several metrics, but substantial residual hypoglycaemic exposure and heterogeneous patient-level performance remained.
+
+The matched-seed observation comparison retained observation-v1 according to the predeclared selection rule.
+
+Observation-v2 improved several representation-level mean metrics but failed the requirements for consistent TBR70 improvement across both matched seeds and absence of physiological validation terminations.
+
+The study will proceed with the imperfect retained learned-policy configuration.
+
+This is an explicit deviation from the original competence gate.
+
+The rationale is that the primary research question concerns allocation of interventions using a fixed learned ensemble, rather than development of an optimal glucose controller.
+
+The limitation must accompany interpretation of all subsequent results. Any benefit from deferral may depend on the weakness of the learned baseline and the strength and privileged information of the reference controller.
+
+Module-leader confirmation of the deviation: [PENDING / record actual confirmation if obtained].
+
+### Ensemble design
+
+Five independent ensemble replicates will be trained.
+
+Each ensemble contains five independently trained PPO members.
+
+Total trained PPO policies: 25.
+
+This increases the original proposed ensemble size from three to five members while retaining five independent ensemble replicates.
+
+The increase is intended to reduce the dependence of the disagreement estimate on individual member predictions while retaining independent ensemble-level replication.
+
+This is a computational and methodological design choice, not a formal power calculation.
+
+All ensembles are disjoint in training-seed membership.
+
+Training seeds are assigned deterministically from 1001 to 1025 and recorded in `manifests/ensemble_seeds.json`.
+
+Previously trained development checkpoints will not be reused as main-study ensemble members.
+
+The first member of each ensemble is predesignated as the single-policy comparator, system A.
+
+### Patient and scenario separation
+
+The existing patient and scenario manifests remain unchanged.
+
+Training uses only the six previously assigned training adults.
+
+Training episode master seeds are sampled from the existing training bank, 100000–109999.
+
+The two validation adults and their separate scenario bank remain reserved for development evaluation and gate calibration.
+
+Held-out adults, adolescents, children and test scenario seeds must not be used during main-study policy training, checkpoint selection, observation fitting or gate calibration.
+
+No fitted observation normalisation is used.
+
+### Frozen observation configuration
+
+Observation-v1:
+
+- 20 historical completed decisions.
+- 61-dimensional float32 observation vector.
+- 21 CGM measurements.
+- 20 applied-action-history measurements.
+- 20 validity-mask features.
+- CGM divided by 100.
+- Applied-action transformation: log(1 + u/1.0).
+- No clock features.
+- No patient identity, latent physiological state, diagnostic BG or future disturbance information.
+
+### Frozen action configuration
+
+The existing scalar normalised action representation and affine action mapping remain unchanged.
+
+The learned simulator action range remains 0.0–0.1 U/min.
+
+The reference retains its native basal and bolus interface and is not restricted to the learned action range.
+
+These are simulation-interface settings, not clinical treatment recommendations.
+
+### Frozen reward
+
+Reward mode: `negative_risk_terminal`.
+
+Risk scaling constant: 100.
+
+Discount factor: 0.99.
+
+The existing implemented and tested physiological termination correction remains unchanged.
+
+All experimental controller conditions will use the same environment reward implementation.
+
+### Frozen PPO configuration
+
+Algorithm: Stable-Baselines3 PPO.
+
+Policy: MlpPolicy.
+
+Actor layers: [64, 64].
+
+Critic layers: [64, 64].
+
+Activation: Tanh.
+
+Initial log action standard deviation: -1.0.
+
+No additional actor-output bias initialisation.
+
+Learning rate: 0.0003.
+
+Rollout length: 2048.
+
+Batch size: 64.
+
+Optimisation epochs per rollout: 10.
+
+Gamma: 0.99.
+
+GAE lambda: 0.95.
+
+Clip range: 0.2.
+
+Entropy coefficient: 0.0.
+
+Value-function coefficient: 0.5.
+
+Maximum gradient norm: 0.5.
+
+Execution device: CPU.
+
+PyTorch threads per training process: 1.
+
+The inherited PPO algorithm remains unmodified.
+
+### Training budget and checkpoint selection
+
+Requested training transitions per member: 250000.
+
+Expected actual transitions per member: 251904, reflecting complete PPO rollout-buffer collection.
+
+Expected total actual main-study transitions: 6297600.
+
+All members receive the same training budget.
+
+Every policy is trained independently from random initialisation.
+
+Only the final checkpoint is selected for main-study evaluation.
+
+Intermediate checkpoints are retained for reproducibility and descriptive training diagnostics but will not be selected using validation or test performance.
+
+No poorly performing successfully completed member will be replaced on the basis of its evaluation outcomes.
+
+Failed or interrupted training attempts will be retained. Retrying an incomplete attempt requires the same original member configuration and training seed.
+
+### Experimental systems
+
+A: Predesignated single PPO member.
+
+B: Frozen ensemble mean without deferral.
+
+C: Same ensemble with disagreement-guided reference selection.
+
+D: Standalone privileged reference controller.
+
+F: Same ensemble with independent random reference selection.
+
+G: Same ensemble with observable-risk-guided reference selection.
+
+Systems B, C, F and G reuse identical learned-policy checkpoints within each ensemble replicate.
+
+System A reuses the predesignated first member and therefore has a smaller total learned-policy training budget than the ensemble.
+
+A versus B is not a compute-matched comparison.
+
+### Frozen gate score definitions
+
+Disagreement score: sample standard deviation of bounded deterministic normalised member actions, with ddof=1.
+
+Observable-risk score: negative current observable CGM, calculated as -100 times observation index zero.
+
+Threshold gates use a strict greater-than comparison.
+
+Random deferral uses an independent Bernoulli decision generator with separately assigned reproducible seeds.
+
+The reference proposal is calculated at every gated decision, whether selected or not.
+
+Reference selection and effective applied-action change are recorded separately.
+
+The effective action-change comparison uses an absolute floating-point tolerance of 1e-12 in simulator action-rate units.
+
+The disagreement score is an action-variation statistic, not a calibrated epistemic uncertainty measure or a safety guarantee.
+
+### Configuration and reproducibility
+
+Frozen training specification:
+
+`configs/exp_1_ensemble_training.json`
+
+Frozen resolved environment:
+
+`configs/exp_1_environment.json`
+
+Independent ensemble assignments:
+
+`manifests/ensemble_seeds.json`
+
+Individual training configurations:
+
+`configs/exp_1_members/`
+
+Training orchestration and verification:
+
+`scripts/train_ensemble.py`
+
+The initial execution configuration uses two concurrent CPU training processes, subject to available memory.
+
+Worker count is a computational execution parameter rather than a learning hyperparameter.
+
+Each completed run must retain its configuration, provenance, checkpoint, training monitor, summary and completion status.
+
+The final checkpoint index will record the exact accepted run directories and checkpoint hashes.
+
+### Subsequent protocol requirements
+
+This entry freezes the main learned-policy training design.
+
+Validation threshold calibration, random comparator operating points, intervention-rate matching, final held-out evaluation design and statistical analysis must be specified separately before the corresponding experimental stages.
+
+The planned primary contrast is disagreement-guided versus random intervention allocation at comparable realised intervention rates, with ungated ensemble comparison providing supporting evidence.
+
+No held-out threshold selection or outcome-based checkpoint selection is permitted.
+
+No held-out execution is permitted until the evaluation and analysis protocol is frozen.
+
+EXP-1 results: [PENDING RUN: EXP-1].
+
+All experiments are restricted to virtual-patient simulation.
