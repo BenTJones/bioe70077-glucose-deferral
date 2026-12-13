@@ -2027,3 +2027,444 @@ The development seeds 101 and 201 will not be reused as independent main-study t
 All results remain simulation-only development evidence.
 
 No held-out patients or test scenarios have been evaluated.
+
+### EXP-0-OBS — Final termination and missing-horizon sensitivity audit
+
+Completed the investigation of physiological validation terminations associated with observation-v2.
+
+Four physiological terminations occurred under observation-v2, training seed 201. All four occurred on validation patient adult#004.
+
+| Episode seed | Completed decisions | Completion (%) | Final simulated BG (mg/dL) |
+|---|---:|---:|---:|
+| 200000 | 471 | 98.125000 | 9.970062 |
+| 200002 | 379 | 78.958333 | 9.977436 |
+| 200004 | 468 | 97.500000 | 9.828140 |
+| 200006 | 473 | 98.541667 | 9.886125 |
+
+All four episodes terminated with simulated BG below 10 mg/dL, consistent with low-glucose physiological termination.
+
+#### Missing-horizon sensitivity analysis
+
+| Representation | Seed | Observed TBR70 (%) | Lower bound (%) | Upper bound (%) | Observed TIR (%) | TIR lower bound (%) | TIR upper bound (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v1 | 101 | 28.9688 | 28.9688 | 28.9688 | 63.4583 | 63.4583 | 63.4583 |
+| v1 | 201 | 35.5208 | 35.5208 | 35.5208 | 54.0729 | 54.0729 | 54.0729 |
+| v2 | 101 | 30.8438 | 30.8438 | 30.8438 | 66.7708 | 66.7708 | 66.7708 |
+| v2 | 201 | 19.9257 | 19.4688 | 20.8125 | 63.2686 | 62.5208 | 63.8646 |
+
+The missing-horizon sensitivity analysis accounts for uncertainty introduced by incomplete physiological episodes.
+
+Even under the pessimistic TBR70 upper bound, observation-v2 seed 201 achieved approximately 14.71 percentage points less TBR70 than its matched observation-v1 checkpoint.
+
+Therefore, premature termination alone does not explain the observed reduction in hypoglycaemic exposure.
+
+Nevertheless, observation-v2 failed two of the five predeclared representation-selection criteria:
+
+- Consistent TBR70 improvement across both matched training seeds.
+- Absence of physiological validation terminations.
+
+Observation-v1 remains selected according to the predeclared decision rule.
+
+No retrospective adjustment of the selection criteria has been made.
+
+#### Repository provenance
+
+The matched-seed observation comparison and associated research log were committed and pushed successfully under commit:
+
+`3ecef25` — Complete matched-seed observation comparison and retain v1 baseline.
+
+A subsequent evaluator modification was committed and pushed under:
+
+`aee3b98` — Minor Change in script.
+
+A trailing-whitespace warning was identified in `scripts/evaluate_glucose.py`. This is a formatting issue and has not been identified as a functional defect.
+
+#### Baseline development conclusion
+
+The baseline development programme has investigated:
+
+- Extended PPO training duration.
+- Alternative negative-risk reward formulation.
+- Reward scaling and physiological termination correction.
+- Training-informed actor initialisation.
+- Within-training-population performance.
+- Cross-patient generalisation.
+- Observation history length and feature representation.
+- Matched-seed variability.
+
+The original baseline competence criteria remain unmet.
+
+However, the retained PPO configuration demonstrates beneficial learning relative to initial and random policies on several development metrics, particularly within the training population.
+
+The primary research contribution remains uncertainty-guided intervention allocation, rather than development of an optimal glucose controller.
+
+Observation-v1, corrected negative-risk reward and standard actor initialisation remain selected for the main study.
+
+The baseline-development phase is closed. No further open-ended observation, reward or algorithm tuning is planned.
+
+Formal main-study protocol and training configuration freeze remain pending.
+
+---
+
+### EXP-1-DEV — Ensemble prediction implementation and verification (13 December 2026)
+
+#### Objective
+
+Implement and verify the common ensemble prediction mechanism required for the uncertainty-guided policy deferral study.
+
+The ensemble implementation must provide:
+
+- Deterministic predictions from independently trained PPO members.
+- An ensemble mean action.
+- A reproducible policy disagreement statistic.
+- Compatibility with the existing normalised simulator action interface.
+- Step-level prediction diagnostics for subsequent gating and uncertainty analysis.
+- Separation between learned-policy prediction and reference-controller intervention decisions.
+
+This development milestone implements the shared learned-policy component that will subsequently be reused across ungated, disagreement-guided, random-deferral and observable-risk-guided conditions.
+
+#### Implementation
+
+Created:
+
+- `src/agents/ensemble.py`
+- `tests/test_ensemble.py`
+- `scripts/smoke_test_ensemble.py`
+
+The ensemble module contains three components.
+
+`EnsemblePrediction`
+
+An immutable prediction record containing:
+
+- `member_actions`
+- `mean_action`
+- `disagreement`
+- `saturated_members`
+
+The record also provides `as_action()` to convert the ensemble mean into the float32 scalar-action array required by the existing action mapping.
+
+`PolicyEnsemble`
+
+Accepts a collection of PPO-compatible models and evaluates their deterministic predictions on a common observation.
+
+The implementation verifies:
+
+- At least two ensemble members are supplied.
+- Duplicate model object instances are rejected.
+- Member observation spaces are identical.
+- Member action spaces are identical.
+- The action space is scalar and normalised to [-1, 1].
+- Input observations belong to the expected observation space.
+- Individual member predictions have the expected shape.
+- Individual predictions are finite and within the normalised action bounds.
+
+The implementation rejects invalid outputs rather than silently modifying unexpected member predictions.
+
+`EnsembleController`
+
+Connects `PolicyEnsemble` to the existing controller interface:
+
+- `reset()`
+- `predict(observation, env)`
+
+The mean normalised action is converted to the existing native simulator action format using `env.action_mapping.to_native()`.
+
+The most recent ensemble prediction is retained in `last_prediction` for subsequent diagnostic logging.
+
+The existing rollout interface is unchanged at this implementation stage.
+
+Inherited Stable-Baselines3 PPO and SimGlucose source code remain unchanged.
+
+#### Mathematical formulation
+
+For an ensemble of K independently trained PPO policies receiving common observation o, each member produces a deterministic bounded normalised action:
+
+a_k = π_k(o)
+
+The ensemble action is the arithmetic mean:
+
+μ = (1/K) Σ a_k
+
+The disagreement statistic is the sample standard deviation:
+
+s = sqrt[(1/(K−1)) Σ (a_k−μ)²]
+
+The implementation uses NumPy standard deviation with `ddof=1`.
+
+Disagreement is measured in the normalised action space before conversion to the native simulator action interface.
+
+Member saturation is recorded as the number of predictions equal to either normalised action boundary.
+
+The disagreement statistic represents variation between deterministic policy action predictions. It is not a calibrated epistemic uncertainty estimate, a physiological risk probability or a safety guarantee.
+
+Identical member predictions produce zero disagreement irrespective of the quality of the shared proposed action. Systematic errors shared across ensemble members may therefore remain undetected.
+
+#### Unit and regression testing
+
+The ensemble test suite covers:
+
+- Arithmetic mean calculation.
+- Sample standard deviation calculation.
+- Identical-member disagreement.
+- Preservation of member prediction ordering.
+- Action saturation accounting.
+- Mean action bounds.
+- Identical observations supplied to all members.
+- Deterministic prediction mode.
+- Repeated prediction consistency.
+- Action-array shape and dtype.
+- Insufficient ensemble membership.
+- Duplicate model object rejection.
+- Observation-space compatibility.
+- Action-space compatibility.
+- Rejection of non-finite and out-of-bounds actions.
+- Rejection of invalid action shapes.
+- Rejection of invalid observations.
+- Native simulator action conversion.
+- Prediction-record retention and reset behaviour.
+- Environment compatibility checks.
+
+The targeted ensemble tests and complete regression suite were reported as passing successfully.
+
+The ensemble test file contains 20 test methods.
+
+Exact executed test counts and runtime values from the local unittest output remain [VERIFY].
+
+No test failures were reported.
+
+#### Real-checkpoint ensemble smoke test
+
+Executed:
+
+`python -m scripts.smoke_test_ensemble`
+
+Two existing observation-v1 development PPO checkpoints were loaded:
+
+Member 1:
+
+- Training seed: 101
+- Training run: `20261211T194825882625Z`
+- Directory: `results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z`
+
+Member 2:
+
+- Training seed: 201
+- Training run: `20261212T132900174889Z`
+- Directory: `results/raw/EXP-0/observation_v1_seed_201/20261212T132900174889Z`
+
+The smoke-test script checks saved environment configuration compatibility after resolving backward-compatible observation defaults.
+
+Successful execution confirms that the two saved environment configurations passed this compatibility check.
+
+Both models use the retained 61-dimensional observation representation.
+
+These are previously trained development checkpoints. They do not constitute an independent main-study ensemble replicate and will not be counted towards the main experimental training budget.
+
+#### Initial ensemble prediction
+
+| Parameter | Observed value |
+|---|---:|
+| Ensemble members | 2 |
+| Observation shape | (61,) |
+| Member 1 normalised action | -0.07109420001506805 |
+| Member 2 normalised action | -0.100673608481884 |
+| Ensemble mean action | -0.08588390424847603 |
+| Sample disagreement | 0.020915800310372337 |
+| Saturated members | 0 |
+
+The smoke-test script independently recalculates the arithmetic mean and sample standard deviation from the member predictions.
+
+Both numerical consistency assertions passed.
+
+#### Simulator integration
+
+A shortened 30-minute simulator episode was conducted to verify compatibility between the ensemble controller and the existing rollout infrastructure.
+
+Smoke-test configuration:
+
+- Patient: adult#001
+- Scenario master seed: 100000
+- Gymnasium seed: 42
+- Observation dimensions: 61
+- Ensemble members: 2
+- Horizon: 30 minutes
+- Sampling interval: 3 minutes
+- Expected decisions: 10
+
+Recorded component seeds:
+
+| Component | Seed |
+|---|---:|
+| Patient | 1159519605 |
+| Sensor | 3716448092 |
+| Scenario | 468854713 |
+
+#### Rollout completion
+
+| Metric | Observed value |
+|---|---:|
+| Completed decisions | 10 |
+| Expected decisions | 10 |
+| Elapsed simulated minutes | 30.0 |
+| Missing simulated minutes | 0.0 |
+| Completion (%) | 100.0 |
+| Horizon reached | True |
+| Physiological termination | False |
+| Horizon truncation | True |
+
+The ensemble controller successfully completed the configured simulation horizon.
+
+Termination and truncation were reported correctly.
+
+#### Simulated glucose outcomes
+
+| Metric | Observed value |
+|---|---:|
+| Initial BG (mg/dL) | 137.50751912025453 |
+| Mean BG (mg/dL) | 138.91470242354686 |
+| BG standard deviation (mg/dL) | 0.4793861409222752 |
+| BG coefficient of variation (%) | 0.34509388319505657 |
+| Minimum BG (mg/dL) | 137.8754765560138 |
+| Maximum BG (mg/dL) | 139.391406732252 |
+| Final BG (mg/dL) | 139.391406732252 |
+| TIR (%) | 100.0 |
+| TBR70 (%) | 0.0 |
+| TBR54 (%) | 0.0 |
+| TAR180 (%) | 0.0 |
+| TAR250 (%) | 0.0 |
+
+All ten recorded glucose intervals fell within the defined target range.
+
+Because the smoke-test episode completed the entire shortened horizon, all missing-horizon sensitivity bounds were identical to their corresponding observed range percentages.
+
+These glucose outcomes are software-verification observations only. A single 30-minute episode on a training patient cannot establish controller competence, generalisation or ensemble superiority.
+
+#### Reward and simulated insulin metrics
+
+| Metric | Observed value |
+|---|---:|
+| Cumulative reward | -0.3221024771247663 |
+| Mean step reward | -0.03221024771247663 |
+| Total applied simulated insulin (U) | 1.3625499999999997 |
+| Mean applied simulator action (U/min) | 0.045418333333333324 |
+| Maximum applied simulator action (U/min) | 0.045725 |
+
+The shortened horizon was used exclusively for software verification.
+
+Reward values from this episode are not directly comparable with the previous full-day development evaluations.
+
+#### Final recorded ensemble prediction
+
+| Parameter | Observed value |
+|---|---:|
+| Member 1 normalised action | -0.050681307911872864 |
+| Member 2 normalised action | -0.14569500088691711 |
+| Ensemble mean action | -0.09818815439939499 |
+| Sample disagreement | 0.06718482660823043 |
+| Saturated members | 0 |
+
+The ensemble produced different disagreement values at different observations during the short rollout.
+
+This establishes that the two loaded development policies do not produce identical predictions throughout the tested episode.
+
+It does not establish that disagreement predicts subsequent adverse glucose outcomes or detects virtual-population shift.
+
+Those questions remain the subject of the main experimental study.
+
+#### Deferral accounting
+
+The smoke test used the ungated `EnsembleController`.
+
+The following metrics were therefore returned as null:
+
+- `deferral_count`
+- `deferral_rate_pct`
+- `deferral_minutes`
+- `action_changed_count`
+- `action_changed_rate_pct`
+- `changed_given_deferral_pct`
+
+These values are expected because the existing rollout has not yet been extended to record intervention decisions.
+
+Null values represent metrics that are not currently applicable, rather than measured zero deferral rates.
+
+#### Verification outcome
+
+The real-checkpoint smoke test completed successfully and reported:
+
+`Ensemble smoke test passed`
+
+The following implementation properties have now been demonstrated:
+
+- Existing trained PPO checkpoints can be loaded together.
+- The retained observation representation is compatible across both members.
+- Deterministic member predictions can be aggregated correctly.
+- Sample disagreement can be calculated reproducibly.
+- Ensemble predictions can be converted through the existing action mapper.
+- The resulting controller is compatible with the existing simulator rollout.
+- The shortened simulator episode completes with correct termination and truncation accounting.
+- The most recent ensemble prediction remains accessible after rollout completion.
+
+The ensemble prediction implementation is considered operational for subsequent gating development.
+
+#### Limitations and outstanding verification
+
+- The smoke test uses only two development members.
+- Duplicate Python model object detection does not establish independent training provenance.
+- Future checkpoint-loading infrastructure must verify training seeds, configuration compatibility and checkpoint hashes.
+- Exact executed unit-test counts and runtimes require confirmation from saved terminal output.
+- Full-day ensemble performance has not yet been evaluated.
+- State-dependent disagreement has not yet been associated with subsequent glucose outcomes.
+- No uncertainty calibration has been performed.
+- No intervention threshold has been selected.
+- No deferral decisions have been implemented or evaluated.
+- No matched-rate comparator has been evaluated.
+- The final number of members and independent ensemble replicates remains to be formally frozen.
+- The original baseline competence failure must remain documented as a protocol deviation.
+- The smoke-test results provide software-verification evidence only and do not constitute clinical evidence.
+
+#### Next implementation milestone
+
+Implement the common policy deferral interface.
+
+Planned files:
+
+- `src/gating/gates.py`
+- `src/agents/gated_controller.py`
+- `tests/test_gates.py`
+- `tests/test_gating_integration.py`
+
+Planned gating conditions:
+
+- Never defer.
+- Always defer.
+- Ensemble disagreement threshold.
+- Independent random deferral.
+- Observable-risk comparator.
+
+Extend the shared rollout infrastructure to record:
+
+- Individual member predictions.
+- Ensemble mean action.
+- Disagreement score.
+- Saturated member count.
+- Reference-selection decision.
+- Proposed learned action.
+- Selected simulator action.
+- Whether the selected intervention changed the effective applied simulator action.
+
+The required controller-equivalence tests are:
+
+- Ungated ensemble equals gated ensemble when the gate never selects the reference.
+- Always-deferring ensemble equals the standalone reference controller under matched simulation conditions.
+
+The primary controlled comparison will reuse the same frozen ensemble and reference controller across disagreement-guided, random-deferral and observable-risk-guided conditions.
+
+Main independent ensemble training: [PENDING]
+
+Validation-only gate calibration: [PENDING]
+
+Held-out population-shift evaluation: [PENDING]
+
+No held-out patient or test scenario evaluation has been performed.
