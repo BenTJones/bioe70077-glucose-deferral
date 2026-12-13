@@ -2468,3 +2468,407 @@ Validation-only gate calibration: [PENDING]
 Held-out population-shift evaluation: [PENDING]
 
 No held-out patient or test scenario evaluation has been performed.
+
+### EXP-1-DEV — Ensemble verification and policy deferral implementation (13 December 2026)
+
+#### Additional ensemble verification
+
+The previously implemented ensemble prediction module was verified using targeted unit tests and the complete regression suite.
+
+| Test suite | Tests executed | Runtime (s) | Outcome |
+|---|---:|---:|---|
+| Ensemble unit tests | 20 | 0.027 | Pass |
+| Complete pre-gating regression suite | 143 | 21.541 | Pass |
+
+These results resolve the outstanding test-count and runtime verification from the preceding ensemble implementation entry.
+
+The real-checkpoint ensemble smoke test also completed successfully, as previously documented.
+
+The ensemble implementation, tests, smoke-test script and associated research log were committed and pushed successfully under:
+
+`7ee70ab` — Implement and verify deterministic PPO ensemble prediction and disagreement.
+
+#### Objective
+
+Implement the shared policy deferral mechanism required for the controlled comparison between disagreement-guided, random and observable-risk-guided intervention allocation.
+
+The implementation must preserve the same underlying learned PPO ensemble across the relevant experimental conditions and modify only the intervention-selection rule.
+
+The required software-equivalence properties are:
+
+- The gated ensemble must reproduce the ungated ensemble when deferral is disabled.
+- The gated ensemble must reproduce the standalone reference controller when deferral is always enabled.
+
+#### Implementation files
+
+Created:
+
+- `src/gating/gates.py`
+- `src/agents/gated_controller.py`
+- `tests/test_gates.py`
+- `tests/test_gating_integration.py`
+- `scripts/smoke_test_gating.py`
+
+Modified:
+
+- `src/eval/rollout.py`
+
+No modifications were made to the inherited PPO algorithm or upstream SimGlucose implementation.
+
+#### Gate decision interface
+
+Implemented an immutable `GateDecision` record containing:
+
+- `deferred`: binary reference-selection decision.
+- `score`: numerical score associated with the decision, or null when not applicable.
+
+All gate implementations expose a common `reset()` and `decide(observation, prediction)` interface.
+
+Implemented the following decision mechanisms:
+
+**ConstantGate**
+
+Produces a fixed binary decision.
+
+Used to establish never-defer and always-defer controller-equivalence properties.
+
+**DisagreementGate**
+
+Selects the reference when the sample standard deviation of deterministic ensemble-member predictions exceeds a configured threshold.
+
+Decision rule:
+
+d_t = 1[s_t > τ_s]
+
+where s_t is the sample standard deviation of member predictions in the normalised action space.
+
+A strict greater-than comparison is used. Scores equal to the threshold do not trigger deferral.
+
+**RandomGate**
+
+Selects the reference according to a configured Bernoulli probability.
+
+Decision rule:
+
+d_t = 1[U_t < p]
+
+where U_t is sampled uniformly from [0,1).
+
+The random gate uses a dedicated NumPy random-number generator, initialised independently of the simulator random-number generators.
+
+The generator is reset at the beginning of each episode using its configured seed.
+
+The specified probability represents an intervention probability, not a guaranteed realised intervention fraction.
+
+**ObservableRiskGate**
+
+Uses current observable CGM as a simple hypoglycaemia-oriented ranking score.
+
+The score is:
+
+r_t = -100 × o_t[0]
+
+where o_t[0] contains the current CGM divided by 100.
+
+Lower observable CGM corresponds to a higher ranking score.
+
+The gate selects the reference when the score exceeds a configured threshold.
+
+The gate does not receive privileged physiological variables, patient identity, future disturbance information or the environment object.
+
+This score is a simple experimental comparator, not a calibrated physiological risk estimate or clinical intervention rule.
+
+#### Common gated controller
+
+Implemented `GatedController` as an extension of the verified `EnsembleController`.
+
+At each simulator decision:
+
+1. Evaluate deterministic predictions from the shared learned ensemble.
+2. Calculate the ensemble mean action and disagreement.
+3. Convert the learned proposal into the native simulator action representation.
+4. Evaluate the configured gate.
+5. Calculate the reference-controller proposal.
+6. Execute either the learned or reference native action according to the gate decision.
+
+Only one simulator transition is executed per decision.
+
+The complete native reference action is retained, including its basal and bolus components. The reference is not restricted to the narrower learned-policy action bounds.
+
+The reference controller is evaluated at every decision, including decisions where its proposal is not selected. This provides a consistent reference-update convention and makes both candidate action proposals available for diagnostic logging.
+
+The reference controller remains a privileged simulator comparator. All gated experimental conditions will have access to the same reference implementation.
+
+The controller retains:
+
+- `last_prediction`
+- `last_decision`
+- `last_learned_action`
+- `last_reference_action`
+
+These records support step-level intervention accounting.
+
+#### Rollout and deferral accounting
+
+Extended the common rollout pipeline to record ensemble predictions and intervention decisions.
+
+New trajectory diagnostics include:
+
+- Individual member predictions.
+- Ensemble mean normalised action.
+- Ensemble disagreement.
+- Number of saturated members.
+- Gate type.
+- Gate score.
+- Binary deferral decision.
+- Binary effective action-change indicator.
+- Requested learned basal and bolus components.
+- Pump-processed learned action rate.
+- Requested reference basal and bolus components.
+
+The same diagnostic column structure is retained across all controller types.
+
+For controllers without applicable ensemble diagnostics, the corresponding fields are recorded as null.
+
+For the ungated ensemble, deferral and effective action-change indicators are explicitly recorded as false.
+
+This distinguishes measured zero deferrals from non-applicable deferral metrics.
+
+Deferral rate is defined as:
+
+100 × (number of reference selections / completed simulator decisions).
+
+Effective action change is defined by comparing the applied simulator action rate against the pump-processed learned proposal at the same decision.
+
+The comparison accounts for simulator pump quantisation and clipping.
+
+An absolute floating-point tolerance of 1e-12 is used, with zero relative tolerance.
+
+An effective action change is counted only when a deferral occurs and the resulting applied action rate differs from the learned proposal.
+
+The implementation also checks that an undeferred ensemble action agrees with the pump-processed learned proposal.
+
+Existing episode metric functionality is reused to calculate:
+
+- Deferral count.
+- Deferral rate.
+- Deferral duration.
+- Effective action-change count.
+- Effective action-change rate.
+- Percentage of deferrals that changed the effective action.
+
+The recorded alternative action proposal does not establish the counterfactual glucose trajectory that would have occurred if that alternative had been executed.
+
+#### Gate unit testing
+
+Executed:
+
+`python -m unittest discover -s tests -p "test_gates.py" -v`
+
+Result:
+
+13 tests passed in 0.085 seconds.
+
+Verified:
+
+- Constant gate decisions.
+- Disagreement threshold triggering.
+- Disagreement below-threshold behaviour.
+- Deterministic threshold-tie handling.
+- Observable-risk score ranking.
+- Observable-risk threshold decisions.
+- Rejection of invalid observable CGM.
+- Rejection of invalid gate parameters.
+- Random gate probability extremes.
+- Random gate decision-rule correctness.
+- Random gate reproducibility.
+- Independence from the global NumPy random state.
+- Required random generator reset behaviour.
+
+#### Gating integration testing
+
+Executed:
+
+`python -m unittest discover -s tests -p "test_gating_integration.py" -v`
+
+Result:
+
+5 tests passed in 0.816 seconds.
+
+Verified:
+
+- Never-defer gated controller matches the ungated ensemble.
+- Always-defer gated controller matches the standalone reference.
+- Correct random deferral accounting.
+- Correct accounting when a deferral does not change the effective action.
+- Deterministic random-gate replay following episode reset.
+
+The equivalence tests compare simulator trajectories and physical outcomes while excluding controller-specific intervention metadata.
+
+These tests establish the required extreme-condition equivalence properties within the tested simulator configurations.
+
+#### Complete regression suite
+
+Executed Python syntax compilation for all five newly implemented or modified gate and test modules.
+
+No compilation errors were reported.
+
+Executed:
+
+`python -m unittest discover -s tests -v`
+
+Result:
+
+161 tests passed in 19.345 seconds.
+
+All existing simulator, observation, action-mapping, reward, patient-partition, scenario-partition, ensemble, reference-controller, episode-metric and rollout regression tests continued to pass.
+
+The full-day paired-disturbance regression test also reported:
+
+- Paired decisions: 480.
+- Nonzero meal intervals: 2.
+- Matched simulated minutes: 1440.0.
+
+This verifies paired meal disturbances for the specific tested full-day configuration.
+
+It does not independently establish disturbance equivalence for every future patient, scenario or controller trajectory.
+
+#### Real-checkpoint gating smoke test
+
+Executed:
+
+`python -m scripts.smoke_test_gating`
+
+The smoke test reused the two existing observation-v1 development PPO checkpoints:
+
+- Corrected-reward Run A, training seed 101.
+- Observation-v1 development model, training seed 201.
+
+The saved environment configurations passed the compatibility check.
+
+The smoke test used:
+
+- Patient: adult#001.
+- Scenario master seed: 100000.
+- Gymnasium seed: 42.
+- Simulation horizon: 30 minutes.
+- Decision interval: 3 minutes.
+- Expected decisions per episode: 10.
+- Ensemble members: 2.
+
+Seven controller conditions were evaluated.
+
+Illustrative software-testing gate parameters:
+
+- Disagreement threshold: 0.05.
+- Random deferral probability: 0.4.
+- Random gate seed: 9101.
+- Observable-risk threshold: -100.0.
+
+These parameters are software-verification settings only. They have not been calibrated for the main experimental study.
+
+#### Smoke-test intervention results
+
+| Controller | Completed decisions | Completion (%) | Terminated | Deferral count | Deferral rate (%) | Effective action changes |
+|---|---:|---:|---|---:|---:|---:|
+| B_ungated | 10 | 100.0 | False | 0 | 0.0 | 0 |
+| C_never | 10 | 100.0 | False | 0 | 0.0 | 0 |
+| C_always | 10 | 100.0 | False | 10 | 100.0 | 10 |
+| C_disagreement | 10 | 100.0 | False | 6 | 60.0 | 6 |
+| D_reference | 10 | 100.0 | False | N/A | N/A | N/A |
+| F_random | 10 | 100.0 | False | 3 | 30.0 | 3 |
+| G_observable_risk | 10 | 100.0 | False | 0 | 0.0 | 0 |
+
+All seven episodes completed successfully without physiological termination.
+
+Combined simulator decisions: 70.
+
+All selected reference interventions changed the effective applied simulator action in this particular smoke test.
+
+The percentage of deferrals resulting in effective action change was 100% for the always-defer, disagreement and random-deferral conditions.
+
+For conditions without deferrals, the corresponding conditional percentage was undefined and recorded as null.
+
+#### Smoke-test glucose and simulated insulin outcomes
+
+| Controller | Total applied simulated insulin (U) | Mean simulated BG (mg/dL) |
+|---|---:|---:|
+| B_ungated | 1.3625499999999997 | 138.91470242354686 |
+| C_never | 1.3625499999999997 | 138.91470242354686 |
+| C_always | 0.63375 | 138.91693058486823 |
+| C_disagreement | 0.9285 | 138.9148111713095 |
+| D_reference | 0.63375 | 138.91693058486823 |
+| F_random | 1.14205 | 138.91633096269584 |
+| G_observable_risk | 1.3625499999999997 | 138.91470242354686 |
+
+The smoke test reported:
+
+`B = C_never: PASSED`
+
+`D = C_always: PASSED`
+
+`Gating smoke test passed`
+
+The physical trajectory equivalence assertions therefore passed using both mock-policy integration tests and actual trained PPO development checkpoints.
+
+#### Interpretation
+
+The implementation successfully separates learned-policy prediction from reference-intervention allocation.
+
+The never-defer and always-defer conditions reproduce their corresponding standalone controllers under the tested matched simulation conditions.
+
+The random-deferral gate produced three interventions across ten decisions despite its configured probability of 0.4. This is consistent with finite-sample stochastic variation.
+
+The disagreement gate produced six interventions, whereas the random gate produced three.
+
+The observed intervention-rate difference illustrates the importance of subsequent rate calibration and matched-rate analysis.
+
+The smoke test does not support a conclusion about the relative performance of disagreement, random or observable-risk-guided deferral.
+
+The episodes are shortened software-verification runs, use development checkpoints and a training patient, and employ uncalibrated thresholds.
+
+The glucose outcomes and applied simulator actions are reported solely as implementation-verification evidence.
+
+No clinical efficacy or safety conclusion is supported.
+
+#### Repository status
+
+The new gating implementation files were staged for commit.
+
+The staged diff contained six affected implementation and verification files, with 1153 insertions and 15 deletions before the research-log addition.
+
+Trailing-whitespace warnings were reported at lines 181 and 191 of `src/eval/rollout.py`.
+
+These are formatting issues and do not invalidate the successful functional test results.
+
+Whitespace correction and gating implementation commit: [PENDING].
+
+#### Outstanding main-study requirements
+
+The shared ensemble and gating implementation is operational.
+
+The following requirements remain outstanding:
+
+- Formal main-study training configuration freeze.
+- Final independent ensemble size and replicate count.
+- Main-study seed manifest.
+- Independent checkpoint training and provenance verification.
+- Full-day gated-controller verification with realised intervention accounting.
+- Validation-only disagreement and observable-risk threshold calibration.
+- Fixed random-deferral probability selection.
+- Prespecified realised-rate comparison methodology.
+- Held-out patient evaluation enablement.
+- Patient- and ensemble-aware statistical aggregation.
+- Final research paper and reproducibility audit.
+
+The original baseline competence targets remain unmet. This must be explicitly recorded as a protocol deviation before commencing the formal main experiments.
+
+No additional baseline-development search is planned.
+
+Independent ensemble training: [PENDING RUN: EXP-1].
+
+Validation-only calibration: [PENDING RUN: EXP-2].
+
+Held-out population-shift evaluation: [PENDING RUN: EXP-3].
+
+No held-out patient or test scenario evaluation has been performed.

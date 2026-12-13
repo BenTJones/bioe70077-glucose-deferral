@@ -2,6 +2,9 @@ import numpy as np
 from simglucose.controller.base import Action
 from src.agents.reference_controller import ReferenceController
 from src.eval.metrics import compute_episode_metrics
+import json
+from src.agents.ensemble import EnsembleController
+from src.agents.gated_controller import GatedController
 
 class PPOController:
     def __init__(self, model):
@@ -59,6 +62,95 @@ class NativeReferenceController:
             env.last_step
         )
 
+def collect_controller_diagnostics(controller, env):
+    diagnostics = {
+        "member_actions": None,
+        "ensemble_mean_action": None,
+        "disagreement": None,
+        "saturated_members": None,
+        "gate_type": None,
+        "gate_score": None,
+        "deferred": None,
+        "action_changed": None,
+        "learned_requested_basal": None,
+        "learned_requested_bolus": None,
+        "learned_applied_rate": None,
+        "reference_requested_basal": None,
+        "reference_requested_bolus": None,
+    }
+
+    if not isinstance(controller, EnsembleController):
+        return diagnostics
+
+    prediction = controller.last_prediction
+
+    if prediction is None:
+        raise RuntimeError(
+            "Missing ensemble prediction"
+        )
+
+    learned_action = env.action_mapping.to_native(
+        prediction.as_action()
+    )
+
+    learned_applied_rate = (
+        float(
+            env.sim.pump.basal(
+                learned_action.basal
+            )
+        )
+        + float(
+            env.sim.pump.bolus(
+                learned_action.bolus
+            )
+        )
+    )
+
+    diagnostics.update({
+        "member_actions": json.dumps(
+            prediction.member_actions
+        ),
+        "ensemble_mean_action": prediction.mean_action,
+        "disagreement": prediction.disagreement,
+        "saturated_members": prediction.saturated_members,
+        "deferred": False,
+        "action_changed": False,
+        "learned_requested_basal": float(
+            learned_action.basal
+        ),
+        "learned_requested_bolus": float(
+            learned_action.bolus
+        ),
+        "learned_applied_rate": learned_applied_rate,
+    })
+
+    if isinstance(controller, GatedController):
+        decision = controller.last_decision
+
+        if decision is None:
+            raise RuntimeError(
+                "Missing gate decision"
+            )
+
+        reference_action = (
+            controller.last_reference_action
+        )
+
+        diagnostics.update({
+            "gate_type": type(
+                controller.gate
+            ).__name__,
+            "gate_score": decision.score,
+            "deferred": decision.deferred,
+            "reference_requested_basal": float(
+                reference_action.basal
+            ),
+            "reference_requested_bolus": float(
+                reference_action.bolus
+            ),
+        })
+
+    return diagnostics
 
 def run_episode(
     *,
@@ -85,10 +177,9 @@ def run_episode(
 
     while not (terminated or truncated):
 
-        action = controller.predict(
-            observation,
-            env
-        )
+        action = controller.predict(observation,env)
+
+        diagnostics = collect_controller_diagnostics(controller,env,)
 
         (
             observation,
@@ -98,7 +189,25 @@ def run_episode(
             info
         ) = env.step_native(action)
 
+        if diagnostics["deferred"] is not None:
+            different = not np.isclose(
+                float(info["applied_insulin_rate"]),
+                diagnostics["learned_applied_rate"],
+                rtol=0.0,
+                atol=1e-12,
+            )
+
+            if different and not diagnostics["deferred"]:
+                raise RuntimeError(
+                    "Ungated action differs from ensemble proposal"
+                )
+
+            diagnostics["action_changed"] = bool(
+                diagnostics["deferred"] and different
+            )
+
         rows.append({
+            **diagnostics,
             "patient_name": patient_name,
             "episode_seed": int(episode_seed),
             "decision": len(rows) + 1,
@@ -135,17 +244,27 @@ def run_episode(
         })
 
     metrics = compute_episode_metrics(
-        bg=[row["bg"] for row in rows],
-        rewards=[row["reward"] for row in rows],
-        applied_insulin=[
-            row["applied_insulin_rate"]
-            for row in rows
-        ],
-        sample_time=env.sample_time,
-        horizon_minutes=env.horizon_minutes,
-        terminated=terminated,
-        truncated=truncated
-    )
+            bg=[row["bg"] for row in rows],
+            rewards=[row["reward"] for row in rows],
+            applied_insulin=[
+                row["applied_insulin_rate"]
+                for row in rows
+            ],
+            sample_time=env.sample_time,
+            horizon_minutes=env.horizon_minutes,
+            terminated=terminated,
+            truncated=truncated,
+            deferred=(
+                [row["deferred"] for row in rows]
+                if rows[0]["deferred"] is not None
+                else None
+            ),
+            action_changed=(
+                [row["action_changed"] for row in rows]
+                if rows[0]["action_changed"] is not None
+                else None
+            ),
+        )
 
     metrics.update({
         "patient_name": patient_name,
