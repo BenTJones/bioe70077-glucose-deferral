@@ -3073,3 +3073,161 @@ EXP-2 validation-only calibration: [PENDING RUN].
 EXP-3 held-out population-shift evaluation: [PENDING RUN].
 
 All outcomes remain restricted to virtual-patient simulation.
+
+### EXP-1 — Final training statistics and data-exposure audit (14 December 2026)
+
+#### Computational provenance
+
+Completed the post-training audit of all 25 independently trained PPO policies.
+
+Batch identifier:
+
+`20261213T155508713032Z`
+
+Training commit:
+
+`1048c789ff019f890f27c28e5fba896af1fe0677`
+
+Master configuration SHA-256:
+
+`cd2abe6dc503f436918247374dc98cfb8475145361c7f89d7af7803450a2ce1e`
+
+Three concurrent training workers were used. Every model completed its first training attempt.
+
+| Statistic | Observed value |
+|---|---:|
+| Total actual transitions | 6297600 |
+| Combined worker training time (hours) | 21.072057730694457 |
+| Mean throughput (transitions/s) | 83.242189 |
+| Throughput SD (transitions/s) | 4.978781 |
+| Median throughput (transitions/s) | 82.338492 |
+| Minimum throughput (transitions/s) | 80.848425 |
+| Maximum throughput (transitions/s) | 106.981315 |
+
+Combined worker training time is the sum of individual model training runtimes, not elapsed batch wall-clock duration.
+
+Exact batch wall-clock duration: [PENDING].
+
+All models received identical transition budgets.
+
+#### Individual training outcomes
+
+| Seed | Training runtime (s) | Throughput (transitions/s) | Recorded episodes | Short episodes | Mean return | Final 100 episode mean return |
+|---|---:|---:|---:|---:|---:|---:|
+| 1001 | 3034.4622 | 83.0144 | 525 | 2 | -41.6163 | -36.8643 |
+| 1002 | 3071.6613 | 82.0090 | 544 | 78 | -58.0467 | -48.9110 |
+| 1003 | 3055.9418 | 82.4309 | 525 | 2 | -39.9235 | -46.4157 |
+| 1004 | 3053.9299 | 82.4852 | 524 | 0 | -27.4899 | -28.3185 |
+| 1005 | 3084.3937 | 81.6705 | 524 | 0 | -34.6643 | -34.0734 |
+| 1006 | 3066.2937 | 82.1526 | 524 | 0 | -34.8956 | -27.4725 |
+| 1007 | 3075.1963 | 81.9148 | 524 | 0 | -29.5229 | -29.1426 |
+| 1008 | 3053.3536 | 82.5008 | 524 | 0 | -28.5813 | -30.5857 |
+| 1009 | 3028.3070 | 83.1831 | 524 | 0 | -28.6902 | -26.4971 |
+| 1010 | 3104.1244 | 81.1514 | 524 | 0 | -31.0251 | -26.2704 |
+| 1011 | 3059.3711 | 82.3385 | 524 | 0 | -33.9706 | -33.8075 |
+| 1012 | 3063.4872 | 82.2279 | 524 | 0 | -33.6079 | -27.6763 |
+| 1013 | 3048.1609 | 82.6413 | 524 | 0 | -28.2867 | -24.6102 |
+| 1014 | 3046.1503 | 82.6959 | 524 | 0 | -27.6853 | -25.0569 |
+| 1015 | 3073.9066 | 81.9491 | 524 | 0 | -27.3454 | -27.0346 |
+| 1016 | 3025.7970 | 83.2521 | 524 | 0 | -32.9958 | -25.9000 |
+| 1017 | 3064.0620 | 82.2124 | 524 | 0 | -31.5133 | -36.2547 |
+| 1018 | 3043.8772 | 82.7576 | 524 | 0 | -28.4536 | -24.3091 |
+| 1019 | 3085.3253 | 81.6458 | 525 | 3 | -55.9468 | -65.5864 |
+| 1020 | 3053.2553 | 82.5034 | 524 | 0 | -31.1027 | -25.6525 |
+| 1021 | 3046.4589 | 82.6875 | 525 | 3 | -40.0635 | -54.9360 |
+| 1022 | 3115.7564 | 80.8484 | 524 | 0 | -28.8234 | -25.3181 |
+| 1023 | 3079.4057 | 81.8028 | 524 | 0 | -35.7933 | -33.7562 |
+| 1024 | 3072.0761 | 81.9980 | 524 | 0 | -30.9131 | -26.4714 |
+| 1025 | 2354.6542 | 106.9813 | 524 | 0 | -30.9768 | -30.0942 |
+
+Values are reproduced from the submitted training-monitor and runtime aggregates.
+
+#### Training episode accounting
+
+| Quantity | Count |
+|---|---:|
+| Recorded completed episodes | 13124 |
+| Short completed episodes | 88 |
+| Full-length completed episodes | 13036 |
+| Transitions within recorded completed episodes | 6288917 |
+| Unfinished episode transitions | 8683 |
+| Total training transitions | 6297600 |
+
+The recorded short-episode percentage was 0.6705272782688205%.
+
+Five of the 25 members recorded episodes shorter than the planned 480-decision horizon.
+
+Seed 1002, corresponding to E01 M02, recorded 78 short episodes across 544 completed episodes.
+
+This represents approximately 14.34% of that member's recorded episodes and 88.64% of all recorded short episodes across the 25 policies.
+
+The concentration of short episodes demonstrates substantial heterogeneity in training histories.
+
+It does not establish that the corresponding final policy performs poorly on validation patients, nor that its ensemble produces informative disagreement.
+
+All successfully trained members remain included in their original ensemble assignments. No member has been removed, replaced or retrained on the basis of its training performance.
+
+The training monitor does not establish the exact causes of short episodes or capture physiological termination occurring at precisely the intended horizon.
+
+Unfinished transitions belong to episodes that had not completed when the training budget was exhausted and are not classified as physiological failures.
+
+#### Descriptive training-return assessment
+
+Calculated from the rounded per-member training-monitor aggregates:
+
+- Member-equal whole-training mean return: approximately -34.0774.
+- Member-equal mean return over the final 100 completed episodes: approximately -32.8406.
+- Members with higher final-100 mean return than their whole-training mean: 19 of 25.
+- Members with lower final-100 mean return: 6 of 25.
+
+These comparisons are descriptive. The whole-training mean includes the final 100 episodes, and the comparison does not establish convergence, improvement over the initial checkpoint or generalisation.
+
+#### Empirical training-population audit
+
+| Training patient | Recorded completed episodes |
+|---|---:|
+| adult#001 | 2163 |
+| adult#002 | 2216 |
+| adult#006 | 2177 |
+| adult#007 | 2244 |
+| adult#009 | 2200 |
+| adult#010 | 2124 |
+| Total | 13124 |
+
+Every independently trained member encountered all six assigned training adults.
+
+The recorded scenario master-seed range was 100001–109999.
+
+All recorded master seeds belonged to the permitted training scenario bank.
+
+The training population and scenario audit passed.
+
+No validation patient, held-out patient or out-of-partition scenario was identified in the recorded completed training episodes.
+
+The empirical monitor audit does not necessarily cover unfinished episodes or diagnostic resets. Environment-level partition-enforcement tests provide additional evidence of separation.
+
+#### Repository provenance
+
+The completed checkpoint index and preceding EXP-1 research-log entry were committed and pushed successfully under:
+
+`6b560db` — Record verified completion of 25 independent PPO ensemble members.
+
+The authoritative checkpoint manifest remains:
+
+`results/processed/EXP-1/checkpoint_index.json`
+
+#### EXP-1 conclusion
+
+The independent training experiment is complete.
+
+The frozen model population consists of five disjoint ensembles, each containing five independently trained PPO policies.
+
+The original learned-policy competence limitations remain applicable.
+
+The observed variability in training performance provides further justification for retaining independent ensemble replication, but does not validate the disagreement statistic.
+
+No further policy training or outcome-based checkpoint selection is planned.
+
+EXP-2 validation score collection and gate calibration remain pending.
+
+No held-out evaluation has been performed.
