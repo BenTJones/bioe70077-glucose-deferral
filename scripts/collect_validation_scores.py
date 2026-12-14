@@ -16,7 +16,6 @@ def episode_weights(lengths):
         raise ValueError('Invalid episode lengths')
     return np.concatenate([np.full(int(n), 1.0 / (len(lengths) * n)) for n in lengths])
 
-
 def candidate_threshold(scores, weights, target_pct):
     scores = np.asarray(scores, dtype=np.float64)
     weights = np.asarray(weights, dtype=np.float64)
