@@ -3468,3 +3468,226 @@ EXP-2B closed-loop calibration results: [PENDING RUN].
 
 No held-out patient or test scenario has been evaluated.
 
+### EXP-2B — Validation-only closed-loop gate calibration completed (14 December 2026)
+
+#### Execution and provenance
+
+Evaluation ID:
+
+`20261214T145137767591Z`
+
+Output directory:
+
+`results/raw/EXP-2/gate_calibration/20261214T145137767591Z/`
+
+The closed-loop calibration experiment used all five independently trained EXP-1 ensembles and the previously specified validation population and scenarios.
+
+All trained checkpoints remained frozen.
+
+| Parameter | Observed value |
+|---|---:|
+| Independent ensembles | 5 |
+| Calibration candidates | 48 |
+| Episodes per candidate | 20 |
+| Total evaluation episodes | 960 |
+| Simulator decisions | 460800 |
+| Physiological terminations | 0 |
+| Mean completion (%) | 100 |
+| Selected operating-point records | 45 |
+| Runtime (s) | 7523.815746699984 |
+| Derived throughput (decisions/s) | 61.2455 |
+
+The final status file reported `completed`.
+
+All 48 candidate summaries contained the expected episode and decision counts.
+
+Effective action-change rates equalled deferral rates in every candidate summary.
+
+All missing-horizon sensitivity bounds were identical to their corresponding observed percentages.
+
+Exact evaluation commit and configuration hashes are retained in the run provenance file and remain to be transcribed into this entry.
+
+Local EXP-2B regression test count and runtime: [VERIFY].
+
+#### Primary operating-point outcomes
+
+The primary nominal intervention target remained 10%.
+
+The selected operating points were determined using the predeclared rate-only selection procedure.
+
+Results below are calculated with equal weighting of the five independent ensembles.
+
+| Metric | B: Ungated | C: Disagreement | F: Random | G: Observable risk |
+|---|---:|---:|---:|---:|
+| Deferral rate (%) | 0.0000 | 9.5729 | 10.0479 | 9.7750 |
+| TBR70 (%) | 28.2125 | 27.7042 | 27.3500 | 28.9104 |
+| TBR54 (%) | 20.2750 | 19.7625 | 19.0667 | 21.7333 |
+| TIR (%) | 66.0271 | 65.8167 | 66.4917 | 65.1125 |
+| TAR180 (%) | 5.7604 | 6.4792 | 6.1583 | 5.9771 |
+| TAR250 (%) | 0.0625 | 0.0667 | 0.0979 | 0.0625 |
+| Completion (%) | 100.0000 | 100.0000 | 100.0000 | 100.0000 |
+
+Ungated system B outcomes are taken from the matched EXP-2A validation evaluation.
+
+#### Primary TBR70 contrasts
+
+| Contrast | Mean difference (percentage points) |
+|---|---:|
+| C minus B | -0.5083 |
+| F minus B | -0.8625 |
+| G minus B | +0.6979 |
+| C minus F | +0.3542 |
+| C minus G | -1.2063 |
+
+Negative differences indicate lower TBR70 for the first named system.
+
+Disagreement-guided deferral produced a modest average reduction in TBR70 relative to the ungated ensemble.
+
+Random deferral produced a larger average reduction.
+
+The observed primary C-minus-F contrast therefore did not support the hypothesised direction of benefit.
+
+These are descriptive validation outcomes and do not establish statistical superiority or absence of an effect under held-out population shift.
+
+#### Independent ensemble results at the primary operating point
+
+| Ensemble | C deferral (%) | F deferral (%) | G deferral (%) | C TBR70 (%) | F TBR70 (%) | C-F TBR70 (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| E01 | 9.2500 | 10.5000 | 12.3958 | 32.8542 | 32.1563 | +0.6979 |
+| E02 | 7.9375 | 9.6979 | 7.2917 | 26.3229 | 25.6250 | +0.6979 |
+| E03 | 9.7188 | 9.8854 | 9.4792 | 25.5208 | 22.6667 | +2.8542 |
+| E04 | 12.9583 | 10.2708 | 9.5833 | 25.4479 | 27.0521 | -1.6042 |
+| E05 | 8.0000 | 9.8854 | 10.1250 | 28.3750 | 29.2500 | -0.8750 |
+
+Mean paired C-minus-F contrast: +0.354166666666667 pp.
+
+Between-ensemble sample SD of the paired contrast: 1.719901760558498 pp.
+
+Two of five ensembles numerically favoured disagreement-guided deferral, whereas three favoured random deferral.
+
+E03 exhibited a substantial numerical disadvantage for disagreement despite closely comparable intervention rates.
+
+E04 exhibited a numerical advantage for disagreement but also a higher intervention frequency.
+
+E05 exhibited a numerical advantage for disagreement despite a lower intervention frequency.
+
+All ensembles remain included in their original assignments.
+
+#### Validation intervention-rate feasibility
+
+The predeclared absolute feasibility tolerance was 2 percentage points.
+
+| Nominal intervention target | Disagreement target achieved | Random matched to disagreement | Observable risk matched to disagreement |
+|---|---:|---:|---:|
+| 5% | 5/5 | 5/5 | 1/5 |
+| 10% | 3/5 | 4/5 | 2/5 |
+| 20% | 0/5 | 0/5 | 2/5 |
+
+At the primary nominal operating point, the mean disagreement intervention rate was 9.5729%, and the mean random intervention rate was 10.0479%.
+
+The signed aggregate rate difference was -0.4750 pp.
+
+However, the aggregate rate difference concealed ensemble-specific mismatches.
+
+E04 failed the primary random-comparator rate-matching criterion.
+
+Only E03 simultaneously achieved the nominal disagreement target and matched both comparator intervention rates within the specified tolerance.
+
+The calibration procedure therefore achieved partial rather than complete intervention-rate matching.
+
+The tolerance is an engineering feasibility criterion and does not constitute a statistical equivalence margin.
+
+#### Selected operating-point performance across nominal targets
+
+| Nominal target | C realised rate (%) | F realised rate (%) | G realised rate (%) | C TBR70 (%) | F TBR70 (%) | G TBR70 (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| 5% | 5.2167 | 5.0875 | 6.1229 | 27.6333 | 27.4812 | 28.6354 |
+| 10% | 9.5729 | 10.0479 | 9.7750 | 27.7042 | 27.3500 | 28.9104 |
+| 20% | 19.7083 | 20.2083 | 19.3021 | 27.4688 | 25.7250 | 29.1979 |
+
+| Nominal target | C-B TBR70 (pp) | C-F TBR70 (pp) | C-G TBR70 (pp) |
+|---|---:|---:|---:|
+| 5% | -0.5792 | +0.1521 | -1.0021 |
+| 10% | -0.5083 | +0.3542 | -1.2063 |
+| 20% | -0.7438 | +1.7438 | -1.7292 |
+
+Disagreement-guided deferral did not produce a lower ensemble-equal mean TBR70 than random deferral at any selected nominal operating point.
+
+The selected 20% operating points exhibited particularly poor per-ensemble rate-matching feasibility.
+
+At the 20% operating point, mean TBR54 was 17.7208% for disagreement and 17.3083% for random deferral, compared with 20.2750% under the ungated ensemble.
+
+These observations indicate that intervention effects on severe hypoglycaemia and total hypoglycaemic exposure need not follow identical patterns.
+
+#### Observable-risk threshold-tie refinement
+
+The additional maximum-score bracket candidate successfully produced nonzero intervention rates for all five ensembles.
+
+| Ensemble | Original maximum-score threshold deferral (%) | Bracket candidate deferral (%) |
+|---|---:|---:|
+| E01 | 0.0000 | 12.3958 |
+| E02 | 0.0000 | 7.2917 |
+| E03 | 0.0000 | 4.8438 |
+| E04 | 0.0000 | 8.3542 |
+| E05 | 0.0000 | 10.1250 |
+
+The strict greater-than gate rule remained unchanged.
+
+The additional threshold bracket resolved exclusion of the maximum-score observations but did not provide access to arbitrary intermediate intervention rates.
+
+The tied observable-risk score mass consequently remains a limitation of deterministic threshold calibration.
+
+Exact inherited sensor-clipping source verification: [VERIFY].
+
+#### Interpretation
+
+The validation results provide weak preliminary evidence of benefit from disagreement-guided intervention relative to ungated ensemble control.
+
+However, the primary disagreement-versus-random contrast does not support the proposed direction of benefit.
+
+Disagreement-guided deferral numerically outperformed the observable-risk comparator in ensemble-equal mean TBR70 at the selected operating points, but substantial intervention-rate mismatches limit attribution to the allocation strategy.
+
+The results may reflect shared policy errors, insufficient informativeness of deterministic action disagreement, delayed physiological effects or differences in intervention timing.
+
+These remain candidate explanations requiring further analysis.
+
+Validation performance must not be interpreted as held-out generalisation evidence.
+
+#### Recommended final calibration decision
+
+Retain the original 10% primary nominal operating point.
+
+Retain all five ensemble replicates and all original trained members.
+
+Preserve the existing validation-derived thresholds and random probabilities.
+
+Do not select new primary operating points using the observed glucose outcomes.
+
+Use the existing finite candidate grid for the planned secondary descriptive common-support intervention-rate analysis.
+
+Report unsuccessful intervention-rate matching explicitly.
+
+No further baseline training or outcome-driven gate optimisation is proposed.
+
+Final adoption of the held-out evaluation and analysis protocol remains pending.
+
+#### Evidence files
+
+- `candidates.json`
+- `candidate_summary.csv`
+- `operating_points.csv`
+- `operating_points.json`
+- `episodes.csv`
+- `steps.csv`
+- `summary.json`
+- `status.json`
+- `provenance.json`
+
+EXP-2B closed-loop calibration: COMPLETE.
+
+EXP-2C held-out evaluation protocol freeze: PENDING.
+
+EXP-3 held-out population-shift evaluation: PENDING.
+
+No held-out evaluation has been performed.
+
