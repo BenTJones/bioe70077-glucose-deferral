@@ -3231,3 +3231,240 @@ No further policy training or outcome-based checkpoint selection is planned.
 EXP-2 validation score collection and gate calibration remain pending.
 
 No held-out evaluation has been performed.
+
+## EXP-2A: Ungated validation score collection
+
+### Objective
+
+Characterise action disagreement and observable-risk score distributions for the five frozen independent PPO ensembles.
+
+Generate candidate gate thresholds without using held-out patients, test scenarios or outcome-based model selection.
+
+### Validation design
+
+Use all five independent EXP-1 ensembles.
+
+Validation population: adult#004 and adult#005.
+
+Scenario master seeds: 200000–200009.
+
+Gymnasium seed: 42.
+
+Episode horizon: 1440 minutes.
+
+Controller: system B, ungated ensemble mean.
+
+Total planned episodes: 100.
+
+Maximum planned simulator decisions: 48000.
+
+All learned checkpoints remain frozen.
+
+### Score definitions
+
+Disagreement score: sample standard deviation of bounded deterministic member predictions in the normalised action space, using ddof=1.
+
+Observable-risk score: -100 times the current observable CGM feature at observation index zero.
+
+Both scores are calculated using the pre-action observation.
+
+Diagnostic simulated BG and subsequent outcomes are not used to calculate either score.
+
+### Candidate threshold selection
+
+Nominal deferral targets: 5%, 10% and 20%.
+
+Primary nominal deferral target: 10%.
+
+Thresholds are calibrated separately for each independent ensemble.
+
+Each validation patient receives equal total weight.
+
+Each scenario receives equal weight within each patient.
+
+Each completed decision receives equal weight within its corresponding episode.
+
+Candidate thresholds are calculated using the weighted empirical inverse cumulative distribution at one minus the nominal deferral fraction.
+
+The implemented gate uses a strict greater-than comparison.
+
+Scores equal to the threshold do not trigger deferral.
+
+The empirical weighted exceedance rate is recorded separately from the nominal target.
+
+Threshold ties are not resolved by outcome-based selection.
+
+### Interpretation and subsequent calibration
+
+Ungated score exceedance rates are not guaranteed closed-loop deferral rates.
+
+Reference interventions may change subsequent observations and score distributions.
+
+Candidate thresholds will therefore undergo validation-only closed-loop assessment during EXP-2B.
+
+The operating-point selection rule and realised-rate comparison procedure must be documented before the corresponding gated evaluation.
+
+No test outcomes, patients or scenarios may be used to adjust thresholds.
+
+### Reproducibility
+
+Configuration: `configs/exp_2a_validation_scores.json`.
+
+Implementation: `scripts/collect_validation_scores.py`.
+
+Unit tests: `tests/test_validation_scores.py`.
+
+Model source: verified `results/processed/EXP-1/checkpoint_index.json`.
+
+Output directory: `results/raw/EXP-2/score_collection/`.
+
+Store complete episode metrics, step-level observations, score distributions, checkpoint provenance, candidate thresholds, runtime and completion status.
+
+Results: [PENDING RUN: EXP-2A].
+
+### EXP-2A — Ungated validation score collection completed (14 December 2026)
+
+#### Execution and provenance
+
+Executed:
+
+`python -m scripts.collect_validation_scores --config configs\exp_2a_validation_scores.json`
+
+Evaluation ID:
+
+`20261214T133831811935Z`
+
+Output directory:
+
+`results/raw/EXP-2/score_collection/20261214T133831811935Z/`
+
+All 25 EXP-1 checkpoints passed the repeated training-provenance verification and were successfully loaded into their assigned ensembles.
+
+All learned models remained frozen.
+
+| Parameter | Observed value |
+|---|---:|
+| Independent ensembles | 5 |
+| Members per ensemble | 5 |
+| Validation patients | 2 |
+| Scenarios per patient | 10 |
+| Completed evaluation episodes | 100 |
+| Simulator decisions | 48000 |
+| Physiological terminations | 0 |
+| Candidate thresholds generated | 30 |
+| Evaluation runtime (s) | 921.467279799981 |
+| Derived evaluation throughput (decisions/s) | 52.0908 |
+
+All episodes completed the full 480-decision simulation horizon.
+
+#### Ungated ensemble outcomes
+
+| Ensemble | TIR (%) | TBR70 (%) | TBR54 (%) | TAR180 (%) | TAR250 (%) |
+|---|---:|---:|---:|---:|---:|
+| E01 | 62.6354 | 33.2813 | 25.4896 | 4.0833 | 0.0000 |
+| E02 | 66.5833 | 26.2292 | 18.4063 | 7.1875 | 0.0729 |
+| E03 | 68.2917 | 23.7188 | 16.0000 | 7.9896 | 0.2396 |
+| E04 | 66.8333 | 27.9167 | 19.9375 | 5.2500 | 0.0000 |
+| E05 | 65.7917 | 29.9167 | 21.5417 | 4.2917 | 0.0000 |
+| Mean | 66.0271 | 28.2125 | 20.2750 | 5.7604 | 0.0625 |
+| Between-ensemble SD | 2.1004 | 3.6336 | 3.5594 | 1.7490 | 0.1039 |
+
+Between-ensemble standard deviations use ddof=1.
+
+The mean validation TBR70 remained substantial despite ensemble averaging.
+
+#### Patient-dependent outcomes
+
+| Ensemble | adult#004 TBR70 (%) | adult#005 TBR70 (%) |
+|---|---:|---:|
+| E01 | 66.5625 | 0.0000 |
+| E02 | 52.4583 | 0.0000 |
+| E03 | 47.4375 | 0.0000 |
+| E04 | 55.8333 | 0.0000 |
+| E05 | 59.8333 | 0.0000 |
+| Mean | 56.4250 | 0.0000 |
+
+All observed hypoglycaemic exposure occurred on adult#004.
+
+This persistent patient-dependent weakness was present across all five independently trained ensembles.
+
+Ensemble averaging therefore did not eliminate the underlying shared control limitation.
+
+This does not establish whether disagreement provides useful intervention-allocation information. Closed-loop gated comparisons remain necessary.
+
+#### Disagreement threshold candidates
+
+| Ensemble | Nominal 5% threshold | Nominal 10% threshold | Nominal 20% threshold |
+|---|---:|---:|---:|
+| E01 | 0.33126353997540947 | 0.3291263867620417 | 0.3146044462575859 |
+| E02 | 0.12530081954246272 | 0.12301595555863876 | 0.11657765629641978 |
+| E03 | 0.23048461819901173 | 0.2193658249896724 | 0.2034960033799558 |
+| E04 | 0.23213364698475444 | 0.22572797902056677 | 0.21605669441801367 |
+| E05 | 0.29306432317797027 | 0.2925031473288913 | 0.2875402929396689 |
+
+All disagreement candidates achieved their nominal ungated exceedance rates except the E01 5% candidate, which achieved 4.989583333333334%.
+
+The substantial variation in score ranges and threshold values supports the predeclared ensemble-specific calibration procedure.
+
+These exceedance rates were calculated on ungated trajectories and do not represent realised closed-loop intervention rates.
+
+#### Observable-risk threshold ties
+
+The observed maximum observable-risk score was identical across all five ensembles:
+
+-38.999998569488525.
+
+This corresponds to an observable CGM feature representing approximately 39 mg/dL.
+
+The repeated maximum is consistent with lower-limit sensor clipping or saturation. Exact source-level confirmation: [VERIFY].
+
+Observed ungated exceedance rates:
+
+| Ensemble | Nominal 5% | Nominal 10% | Nominal 20% |
+|---|---:|---:|---:|
+| E01 | 0% | 0% | 20% |
+| E02 | 0% | 10% | 20% |
+| E03 | 0% | 10% | 20% |
+| E04 | 0% | 10% | 20% |
+| E05 | 0% | 0% | 20% |
+
+The zero-exceedance candidates occurred because the weighted empirical inverse CDF selected the maximum observed score.
+
+Under the frozen strict greater-than gate rule, observations exactly equal to the threshold do not trigger reference selection.
+
+The observed ties therefore prevent some nominal intervention rates from being achieved using the original threshold candidates.
+
+This is a limitation of the discretised or saturated observable score distribution, rather than evidence of incorrect threshold execution.
+
+#### Proposed closed-loop calibration refinement
+
+Preserve all original candidate thresholds and the strict greater-than decision rule.
+
+Deduplicate identical threshold values within each ensemble and gate type.
+
+Where the maximum-score quantile produces zero exceedance, introduce one additional threshold equal to the next representable floating-point value below the maximum observed score.
+
+This brackets the tied score mass without modifying the existing gate implementation.
+
+The additional candidate is introduced before closed-loop calibration and must be selected using intervention rates only.
+
+No glucose outcome will be used to choose among calibration candidates.
+
+#### Raw evidence
+
+- `episodes.csv`
+- `steps.csv`
+- `ensemble_summary.csv`
+- `candidate_thresholds.csv`
+- `summary.json`
+- `provenance.json`
+- `status.json`
+
+All files are retained under the recorded EXP-2A evaluation directory.
+
+EXP-2A mathematical unit tests and complete local regression test counts: 171.
+
+EXP-2B closed-loop calibration results: [PENDING RUN].
+
+No held-out patient or test scenario has been evaluated.
+

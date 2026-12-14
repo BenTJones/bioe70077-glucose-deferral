@@ -497,3 +497,101 @@ No held-out execution is permitted until the evaluation and analysis protocol is
 EXP-1 results: [PENDING RUN: EXP-1].
 
 All experiments are restricted to virtual-patient simulation.
+
+## EXP-2B: Validation-only closed-loop gate calibration
+
+### Objective
+
+Estimate realised reference-selection rates under closed-loop execution and identify comparable validation-derived operating points for disagreement-guided, random and observable-risk-guided deferral.
+
+All EXP-1 checkpoints remain frozen.
+
+### Validation population
+
+Use all five independent ensembles, adult#004 and adult#005, and scenario master seeds 200000–200009.
+
+Gymnasium seed: 42.
+
+Full 1440-minute simulation horizon.
+
+### Candidate grid
+
+Retain the original EXP-2A disagreement and observable-risk thresholds corresponding to nominal targets of 5%, 10% and 20%.
+
+Evaluate identical threshold values only once within each ensemble and gate type.
+
+Where an observable-risk threshold equals the maximum observed score and produces zero ungated exceedance, add one threshold equal to the next representable floating-point value below the observed maximum.
+
+This is a prespecified refinement introduced following inspection of EXP-2A calibration score distributions and before EXP-2B closed-loop execution.
+
+The existing strict greater-than comparison remains unchanged.
+
+Random-deferral candidate probabilities: 0.05, 0.10 and 0.20.
+
+Random gate seeds are assigned reproducibly from a separate base seed of 9101, ensemble identity, patient index, scenario master seed and a calibration-specific namespace.
+
+The same random stream is used across probability candidates within each matched episode.
+
+### Realised-rate aggregation
+
+For each candidate, calculate the deferral fraction using completed eligible decision steps.
+
+Aggregate episode-level rates with equal scenario and patient weighting.
+
+Record effective action-change rates separately.
+
+Report physiological terminations, episode completion and missing-horizon sensitivity bounds alongside observed glucose outcomes.
+
+### Operating-point selection
+
+For each ensemble and nominal target, select the disagreement candidate with realised validation deferral rate closest to the nominal target.
+
+Select the random and observable-risk candidates with realised validation deferral rates closest to that selected disagreement candidate's realised rate.
+
+For equal absolute rate discrepancies, prefer the lower realised rate. Resolve remaining ties deterministically by candidate identity.
+
+Glucose outcomes, cumulative reward and physiological performance must not enter the operating-point selection rule.
+
+The primary nominal target remains 10%.
+
+An absolute difference of no more than 2 percentage points is used as an engineering feasibility criterion for validation target attainment and comparator rate matching.
+
+This tolerance does not establish statistical equivalence.
+
+Where the finite candidate grid cannot achieve the tolerance, report the mismatch explicitly. Do not retrospectively modify the grid using glucose outcomes.
+
+### Interpretation and held-out separation
+
+Validation-calibrated operating points do not guarantee equal realised intervention rates under population shift.
+
+Fixed selected thresholds and probabilities must be retained during held-out evaluation.
+
+Any remaining held-out rate mismatch must be reported.
+
+Secondary common-support rate comparisons will be descriptive and must not involve outcome-based threshold selection or extrapolation beyond observed intervention-rate support.
+
+The exact held-out sweep and statistical analysis will be frozen separately before held-out execution.
+
+### Reproducibility
+
+Configuration:
+
+`configs/exp_2b_gate_calibration.json`
+
+Implementation:
+
+`scripts/calibrate_gates.py`
+
+Tests:
+
+`tests/test_gate_calibration.py`
+
+Pinned score-collection source:
+
+`results/raw/EXP-2/score_collection/20261214T133831811935Z/`
+
+The calibration implementation will retain exact source hashes, candidate parameters, per-episode metrics, step-level diagnostics, candidate summaries and selected operating points.
+
+EXP-2B results: [PENDING RUN].
+
+No held-out data may be accessed during calibration.
