@@ -2924,3 +2924,152 @@ Main training implementation commit: [PENDING].
 Main independent training results: [PENDING RUN: EXP-1].
 
 No validation or held-out performance has been used to select individual main-study checkpoints.
+
+### EXP-1 — Independent PPO ensemble training completed (14 December 2026)
+
+#### Execution
+
+Main independent ensemble training was launched using:
+
+`python -m scripts.train_ensemble run --workers 3`
+
+The execution used three concurrent CPU training processes.
+
+This overrides the default two-worker execution setting without changing the frozen PPO learning configuration, environment configuration, training seeds or transition budget.
+
+Training was conducted using the frozen observation-v1 representation and corrected negative-risk termination-aware reward.
+
+The main-study design comprised five independent ensembles, each containing five independently trained PPO members.
+
+All policies were trained from random initialisation. Previously trained development checkpoints were not reused.
+
+#### Ensemble membership
+
+| Ensemble | Member 1 | Member 2 | Member 3 | Member 4 | Member 5 |
+|---|---:|---:|---:|---:|---:|
+| E01 | 1001 | 1002 | 1003 | 1004 | 1005 |
+| E02 | 1006 | 1007 | 1008 | 1009 | 1010 |
+| E03 | 1011 | 1012 | 1013 | 1014 | 1015 |
+| E04 | 1016 | 1017 | 1018 | 1019 | 1020 |
+| E05 | 1021 | 1022 | 1023 | 1024 | 1025 |
+
+All 25 training jobs reported successful completion.
+
+#### Pre-execution verification
+
+The complete regression suite passed 166 tests in 23.381 seconds.
+
+The frozen training configuration, seed manifest, 25 member configurations, orchestration implementation and protocol were committed and pushed successfully.
+
+Frozen configuration commit:
+
+`1048c789ff019f890f27c28e5fba896af1fe0677`
+
+Training commit consistency was subsequently verified by the checkpoint audit.
+
+Exact training commit extracted from checkpoint index: [PENDING].
+
+#### Training budget
+
+| Parameter | Value |
+|---|---:|
+| Independent ensemble replicates | 5 |
+| Members per ensemble | 5 |
+| Total trained policies | 25 |
+| Requested transitions per policy | 250000 |
+| Actual transitions per policy | 251904 |
+| Combined requested transitions | 6250000 |
+| Combined actual transitions | 6297600 |
+| Completed policies | 25 |
+| Incomplete policies | 0 |
+| Recorded training attempts per member | 1 |
+| Additional training attempts | 0 |
+
+The actual combined training budget matched the predeclared budget exactly.
+
+No unsuccessful or incomplete training attempts were reported by the verification stage.
+
+#### Checkpoint verification
+
+Executed:
+
+`python -m scripts.train_ensemble verify`
+
+The verification command accepted all 25 completed member runs.
+
+The verification implementation checks:
+
+- Training completion status.
+- Unique completed attempt per member.
+- Saved experiment configuration compatibility.
+- Saved resolved environment configuration compatibility.
+- Training seed agreement with the frozen manifest.
+- Requested and actual transition budgets.
+- Frozen configuration hashes.
+- Patient and scenario manifest hashes.
+- Presence of initial and final checkpoints.
+- Uniqueness of initial and final checkpoint file hashes.
+- Consistency of recorded training commits.
+- Consistency of recorded Python, PyTorch and package versions.
+
+The verification stage completed successfully and reported:
+
+`Completed: 25/25`
+
+`Total actual transitions: 6297600`
+
+The following checkpoint index was generated:
+
+`results/processed/EXP-1/checkpoint_index.json`
+
+The index records ensemble membership, member identity, training seeds, exact checkpoint paths, checkpoint hashes, training commits and training summaries.
+
+This index will be used as the authoritative model-loading manifest for subsequent validation and held-out evaluations.
+
+Only final checkpoints are retained for main-study evaluation.
+
+No validation or held-out outcome-based checkpoint selection has been performed.
+
+#### Experimental controls
+
+Systems B, C, F and G will reuse the same five trained PPO members within each ensemble replicate.
+
+The first member of each ensemble remains the predesignated single-policy comparator, system A.
+
+No successfully completed member will be replaced based on subsequent evaluation performance.
+
+The five ensembles remain disjoint in training-seed membership.
+
+#### Outstanding training diagnostics
+
+- Individual member training runtime: [PENDING].
+- Combined worker training runtime: [PENDING].
+- Batch wall-clock duration: [PENDING].
+- Between-member training throughput variation: [PENDING].
+- Completed training episode counts: [PENDING].
+- Short training episode counts: [PENDING].
+- Unfinished training transition accounting: [PENDING].
+- Empirical training patient and scenario exposure audit: [PENDING].
+- Training learning-curve analysis: [PENDING].
+
+#### Interpretation
+
+The main independent ensemble-training stage is complete.
+
+Successful training and provenance verification establish that the planned learned-policy ensemble population has been produced under the frozen experimental configuration.
+
+They do not establish that the resulting ensembles achieve adequate glucose regulation or that their disagreement scores are informative.
+
+The original baseline competence limitations remain applicable.
+
+The next experimental stage will evaluate the frozen ensembles on validation adults to characterise disagreement distributions and calibrate intervention-selection thresholds.
+
+No further PPO training, reward modification or baseline selection is planned.
+
+EXP-1 independent training: COMPLETE.
+
+EXP-2 validation-only calibration: [PENDING RUN].
+
+EXP-3 held-out population-shift evaluation: [PENDING RUN].
+
+All outcomes remain restricted to virtual-patient simulation.
