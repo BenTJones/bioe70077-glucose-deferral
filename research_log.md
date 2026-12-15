@@ -3791,3 +3791,107 @@ No favourable seed selection or intermediate checkpoint selection is permitted.
 This experiment was introduced after held-out evaluation and is classified as exploratory and post-hoc. The original EXP-1, EXP-2 and EXP-3 results remain unchanged.
 
 Results: [PENDING RUN: EXP-5B].
+
+### EXP-5B — Exploratory PPO action-range sensitivity completed (15 December 2026)
+
+#### Execution
+
+Three independently trained PPO policies were compared against the original EXP-1 policies with matched training seeds 1001, 1006 and 1011.
+
+The expanded configuration changed the maximum learned action rate from 0.1 to 0.3 U/min and the initial Gaussian log standard deviation from -1.0 to -2.3.
+
+The nominal initial action midpoint increased from 0.05 to 0.15 U/min.
+
+All other learning configuration parameters were retained.
+
+The comparison script audited the matched training configurations and completed checkpoint status before evaluation.
+
+Each model was evaluated on the two original validation adults and ten matched scenarios per patient.
+
+There were 60 final-policy evaluation episodes per configuration.
+
+#### Final-policy results
+
+| Metric | Original | Expanded |
+|---|---:|---:|
+| TIR (%) | 62.7257 | 51.1991 |
+| TBR70 (%) | 29.7222 | 48.8009 |
+| TBR54 (%) | 21.4583 | 42.2080 |
+| TAR180 (%) | 7.5521 | 0.0000 |
+| TAR250 (%) | 0.0000 | 0.0000 |
+| Physiological termination (%) | 0.0000 | 100.0000 |
+| Horizon completion (%) | 100.0000 | 19.7222 |
+| Total insulin per observed episode (U) | 64.4978 | 45.1616 |
+| Cumulative reward | -48.6951 | -112.8316 |
+| Upper action saturation (%) | 0.0000 | 0.0000 |
+| Lower action saturation (%) | 0.0000 | 0.0000 |
+
+The glucose-range percentages are conditional on observed intervals.
+
+All 60 expanded-policy evaluation episodes terminated physiologically. None of the 60 original-policy episodes terminated.
+
+#### Matched seed differences
+
+Expanded minus original:
+
+| Seed | TIR (pp) | TBR70 (pp) | TBR54 (pp) | Completion (pp) |
+|---|---:|---:|---:|---:|
+| 1001 | -15.2402 | +20.5007 | +21.7704 | -80.1042 |
+| 1006 | -12.0611 | +18.7486 | +20.8280 | -80.2917 |
+| 1011 | -7.2784 | +17.9868 | +19.6506 | -80.4375 |
+
+All three expanded policies exhibited worse observed TIR, TBR70, TBR54 and episode completion.
+
+All expanded initial PPO and random-policy evaluations also exhibited 100% physiological termination.
+
+Training did not restore full-horizon operation.
+
+#### Action saturation
+
+Neither the original nor expanded final PPO policies exhibited observed action-boundary saturation within the numerical tolerance of 1e-7 U/min.
+
+This weakens the explanation that direct clipping of the learned policies was primarily responsible for poor baseline control.
+
+The finding does not establish that the original action space was adequate for an optimal policy.
+
+#### Interpretation
+
+The expanded configuration failed to improve PPO control and instead produced substantially greater hypoglycaemic exposure and physiological termination.
+
+Although EXP-5A demonstrated that the original action restriction materially reduced reference-controller performance, simply increasing the learned action range did not resolve the PPO baseline's weaknesses.
+
+The expanded configuration also changed the physical action initialisation and exploration distribution. Their individual causal effects cannot be isolated from this experiment.
+
+The poor expanded initial-policy outcomes are consistent with an unfavourable initial action regime, but do not establish it as the sole failure mechanism.
+
+The absence of observed hyperglycaemia in the expanded configuration must not be interpreted as improved regulation because approximately 80% of the planned episode horizon was missing.
+
+#### Evidence
+
+Processed results:
+
+`results/processed/EXP-5B/20261215T154120246898Z/`
+
+Training runs:
+
+- Seed 1001: `20261215T122904971212Z`
+- Seed 1006: `20261215T122918070902Z`
+- Seed 1011: `20261215T122927978837Z`
+
+Comparison implementation:
+
+`scripts/compare_action_ranges.py`
+
+Recorded training runtime and additional action-rate analysis: [PENDING AUDIT].
+
+#### Decision
+
+Reject the expanded configuration.
+
+Retain the original frozen main-study checkpoints and all original held-out outcomes.
+
+Do not perform further PPO hyperparameter tuning within the current coursework investigation.
+
+EXP-5B remains an exploratory post-hoc sensitivity experiment, restricted to the development population.
+
+Return to the prespecified EXP-4 statistical and mechanistic analyses.
