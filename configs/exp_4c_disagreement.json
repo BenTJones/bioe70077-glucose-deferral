@@ -1,0 +1,51 @@
+{
+    "experiment_id": "EXP-4C",
+    "evaluation_index": "results/processed/EXP-3/evaluation_index.json",
+    "evaluation_config": "configs/exp_3_heldout.json",
+    "controller": "B",
+    "ensemble_ids": ["E01", "E02", "E03", "E04", "E05"],
+    "ensemble_size": 5,
+    "patients": {
+        "adult": ["adult#003", "adult#008"],
+        "adolescent": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#003",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#006",
+            "adolescent#007",
+            "adolescent#008",
+            "adolescent#009",
+            "adolescent#010"
+        ],
+        "child": [
+            "child#001",
+            "child#002",
+            "child#003",
+            "child#004",
+            "child#005",
+            "child#006",
+            "child#007",
+            "child#008",
+            "child#009",
+            "child#010"
+        ]
+    },
+    "episode_seeds": [
+        300000,
+        300001,
+        300002,
+        300003,
+        300004,
+        300005,
+        300006,
+        300007,
+        300008,
+        300009
+    ],
+    "sample_time_minutes": 3,
+    "prediction_horizon_minutes": 30,
+    "event_threshold_mg_dl": 70,
+    "output_directory": "results/processed/EXP-4/disagreement"
+}
