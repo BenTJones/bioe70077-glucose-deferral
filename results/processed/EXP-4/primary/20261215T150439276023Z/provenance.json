@@ -1,0 +1,11 @@
+{
+    "config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+    "evaluation_index_sha256": "31ddf6eebd8641cca0347c7f3d7ec0b56216e164ac3fe6328e6102220bfa403d",
+    "analysis_script_sha256": "5d198b7daad256946b55cbf806c75bab2e4b34b8e967c3e477c2c04c69f61822",
+    "bootstrap_seed": 730077,
+    "bootstrap_replicates": 10000,
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.3",
+    "episodes": 12980,
+    "primary_episodes": 5720
+}

@@ -1,0 +1,8 @@
+{
+    "config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+    "evaluation_index_sha256": "31ddf6eebd8641cca0347c7f3d7ec0b56216e164ac3fe6328e6102220bfa403d",
+    "analysis_script_sha256": "173d3de9dc29696950d6a35cfe6c0d0ecf0250ec511bbbaf9fcdc1dcd933f4ac",
+    "method": "strict_monotonic_piecewise_linear",
+    "extrapolation": false,
+    "descriptive_only": true
+}

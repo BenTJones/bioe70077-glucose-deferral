@@ -1,0 +1,1839 @@
+{
+    "experiment_id": "EXP-3",
+    "config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+    "jobs": [
+        {
+            "job": {
+                "job_id": "E01_A",
+                "ensemble_id": "E01",
+                "controller": "A",
+                "candidate_id": "A",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E01_A/20261215T022430813947Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_A",
+                    "ensemble_id": "E01",
+                    "controller": "A",
+                    "candidate_id": "A",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 61193,
+                "terminated": 128,
+                "runtime_seconds": 717.2405348999891,
+                "files_sha256": {
+                    "episodes.csv": "ffc9cff3780a458596b8ed71e4249a3f06b8e39d0db2b7a8db67916c00f5e574",
+                    "steps.csv.gz": "5b31789d2ab6384277e4cec79602c2def5576e55f9e798593e1968e3b429b028",
+                    "provenance.json": "ed0027c3992b5e8f8136ad53ebce7f67f47648efd1e4f6cb3ad0c5a9f95a7966"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_B",
+                "ensemble_id": "E01",
+                "controller": "B",
+                "candidate_id": "B",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E01_B/20261215T022430943703Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_B",
+                    "ensemble_id": "E01",
+                    "controller": "B",
+                    "candidate_id": "B",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 56694,
+                "terminated": 141,
+                "runtime_seconds": 720.02031729999,
+                "files_sha256": {
+                    "episodes.csv": "da68a69fa5b64c6851ce1fd0db7264699639cc8dfcd8ecf341f00425bcd7142b",
+                    "steps.csv.gz": "d9ccc1ddbe2cd6d14d817b1b044cea843fd526cf89f7845d5fec759cf56dd5ec",
+                    "provenance.json": "b7bf9b31afcf21d8721a6e23983b50434b00505a9604d6e01c003124fb3c8f18"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_disagreement_05",
+                "ensemble_id": "E01",
+                "controller": "C",
+                "candidate_id": "disagreement_05",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.33126353997540947
+            },
+            "run_directory": "results/raw/EXP-3/E01_disagreement_05/20261215T022431075684Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_disagreement_05",
+                    "ensemble_id": "E01",
+                    "controller": "C",
+                    "candidate_id": "disagreement_05",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.33126353997540947
+                },
+                "episodes": 220,
+                "decisions": 58387,
+                "terminated": 146,
+                "runtime_seconds": 787.6737298999797,
+                "files_sha256": {
+                    "episodes.csv": "34da21b4d0dba5e536bef8b1ba4023775bbf2c0b3fbd596afa7bce31f5d0645b",
+                    "steps.csv.gz": "b5d25bfd343a81cc00facfa30b6b16f4c35df792fcd82876925339f8decf942a",
+                    "provenance.json": "959c4ab994a5bd9e346c1f86da42aa1dbdf8b35103db6fa93dbf6ef1cb244b51"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_disagreement_10",
+                "ensemble_id": "E01",
+                "controller": "C",
+                "candidate_id": "disagreement_10",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.3291263867620417
+            },
+            "run_directory": "results/raw/EXP-3/E01_disagreement_10/20261215T023635410414Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_disagreement_10",
+                    "ensemble_id": "E01",
+                    "controller": "C",
+                    "candidate_id": "disagreement_10",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.3291263867620417
+                },
+                "episodes": 220,
+                "decisions": 61261,
+                "terminated": 145,
+                "runtime_seconds": 817.7013222999813,
+                "files_sha256": {
+                    "episodes.csv": "44d0b537003aa1d9e67f3053b9d7dbd95b0463c56f04c29d3734a7ece887d19c",
+                    "steps.csv.gz": "54fb61fd4bf2ca3b42b6bfd6e47f8c70be9b9b172eb614ae603aa19d5b021a7f",
+                    "provenance.json": "336bdff24587c5bda3e2d870ce4b20cf5bd462b9fd9fd066007aba0f2950eba5"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_disagreement_20",
+                "ensemble_id": "E01",
+                "controller": "C",
+                "candidate_id": "disagreement_20",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.3146044462575859
+            },
+            "run_directory": "results/raw/EXP-3/E01_disagreement_20/20261215T023639600429Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_disagreement_20",
+                    "ensemble_id": "E01",
+                    "controller": "C",
+                    "candidate_id": "disagreement_20",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.3146044462575859
+                },
+                "episodes": 220,
+                "decisions": 65210,
+                "terminated": 144,
+                "runtime_seconds": 868.2627085999993,
+                "files_sha256": {
+                    "episodes.csv": "048d214554158c0715e34d6f80f3351005df59e780fcc11fc682ae6c281ebe66",
+                    "steps.csv.gz": "2e561e791eefea76fa1ff657aad58ab6aab28b19c3a88ef93332d3628605838d",
+                    "provenance.json": "d6f05270f466a3222b9527fbaa2c77dffa2dfdbeb023f93ded60465a34cab7da"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_observable_risk_05",
+                "ensemble_id": "E01",
+                "controller": "G",
+                "candidate_id": "observable_risk_05",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.999998569488525
+            },
+            "run_directory": "results/raw/EXP-3/E01_observable_risk_05/20261215T023747825654Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_observable_risk_05",
+                    "ensemble_id": "E01",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_05",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.999998569488525
+                },
+                "episodes": 220,
+                "decisions": 56694,
+                "terminated": 141,
+                "runtime_seconds": 753.1622043000243,
+                "files_sha256": {
+                    "episodes.csv": "78df43e871ecc595156233a2665ba39c21fcc0f4961b60e8ba272f18b0613252",
+                    "steps.csv.gz": "b7954b233531bca9b3c3a8d5b4a725183feefcac56cfb50df5a8c919fc6cd825",
+                    "provenance.json": "ebf71a09e2fe4e12583f14662a61c815d511dd9b2043350acd2b7f6dded1bb1c"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_observable_risk_20",
+                "ensemble_id": "E01",
+                "controller": "G",
+                "candidate_id": "observable_risk_20",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -47.14280962944031
+            },
+            "run_directory": "results/raw/EXP-3/E01_observable_risk_20/20261215T025022201832Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_observable_risk_20",
+                    "ensemble_id": "E01",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_20",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -47.14280962944031
+                },
+                "episodes": 220,
+                "decisions": 69024,
+                "terminated": 142,
+                "runtime_seconds": 905.8325202999986,
+                "files_sha256": {
+                    "episodes.csv": "faca42cffd26714abb7f5da8cbb720f211a1a7406ec4cc73dab12edfeac7d9a6",
+                    "steps.csv.gz": "2fb84e82c97fc9d641bf65ea19d3f35be6ed48c924e64b02ca93043cf162d136",
+                    "provenance.json": "7551aff07a33f808e7f977ec8b001145a2e98959b63ebde8387a55b288beb91b"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_observable_risk_max_bracket",
+                "ensemble_id": "E01",
+                "controller": "G",
+                "candidate_id": "observable_risk_max_bracket",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.99999856948853
+            },
+            "run_directory": "results/raw/EXP-3/E01_observable_risk_max_bracket/20261215T025030409985Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_observable_risk_max_bracket",
+                    "ensemble_id": "E01",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_max_bracket",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.99999856948853
+                },
+                "episodes": 220,
+                "decisions": 65336,
+                "terminated": 144,
+                "runtime_seconds": 855.1189392999804,
+                "files_sha256": {
+                    "episodes.csv": "f52de632d86491262aea0755fcbd585e965213cbdfb4727210978010240388cb",
+                    "steps.csv.gz": "cceb63bd8ee5657fd2a109564f8aace8f5b64b464c06ee42de011e11af7562e2",
+                    "provenance.json": "7892353d455983bb84cf25696d2c6f4df47a74c818705c797a09a2cf06f2348a"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_random_05",
+                "ensemble_id": "E01",
+                "controller": "F",
+                "candidate_id": "random_05",
+                "gate_kind": "random",
+                "gate_parameter": 0.05
+            },
+            "run_directory": "results/raw/EXP-3/E01_random_05/20261215T025116620972Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_random_05",
+                    "ensemble_id": "E01",
+                    "controller": "F",
+                    "candidate_id": "random_05",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.05
+                },
+                "episodes": 220,
+                "decisions": 57728,
+                "terminated": 140,
+                "runtime_seconds": 747.9533883999975,
+                "files_sha256": {
+                    "episodes.csv": "205e4d7713f2449291e99969c6b7aad2afd6bc50971018bffe0017cd7d694d06",
+                    "steps.csv.gz": "10811d9a9452714bb6648a67550d27ee1154ecbf345fd8cb5816289387dd844d",
+                    "provenance.json": "01a3a92cc026c1743f22de99f53e469097474cad0f97babc9be3e53b473a42c5"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_random_10",
+                "ensemble_id": "E01",
+                "controller": "F",
+                "candidate_id": "random_10",
+                "gate_kind": "random",
+                "gate_parameter": 0.1
+            },
+            "run_directory": "results/raw/EXP-3/E01_random_10/20261215T030353025758Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_random_10",
+                    "ensemble_id": "E01",
+                    "controller": "F",
+                    "candidate_id": "random_10",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.1
+                },
+                "episodes": 220,
+                "decisions": 58980,
+                "terminated": 140,
+                "runtime_seconds": 766.7136349999928,
+                "files_sha256": {
+                    "episodes.csv": "674b3da6a8a188d355811e85d233dfbcb83f27b58832785838211f4a61c0e1ee",
+                    "steps.csv.gz": "9d94a553967538cfef2b4ad6acd8de904cec642363571b6518e3f990e815f877",
+                    "provenance.json": "bd206408d54941e8b7c8391abb403225bdf1a6f0f7706706d7dd7875ad1bb219"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E01_random_20",
+                "ensemble_id": "E01",
+                "controller": "F",
+                "candidate_id": "random_20",
+                "gate_kind": "random",
+                "gate_parameter": 0.2
+            },
+            "run_directory": "results/raw/EXP-3/E01_random_20/20261215T030455255886Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E01_random_20",
+                    "ensemble_id": "E01",
+                    "controller": "F",
+                    "candidate_id": "random_20",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.2
+                },
+                "episodes": 220,
+                "decisions": 63751,
+                "terminated": 134,
+                "runtime_seconds": 856.7667735000141,
+                "files_sha256": {
+                    "episodes.csv": "1fc099947fa17f88bebbe282d74c42c43b80aa3b56a4286803d771e3f08a9a9a",
+                    "steps.csv.gz": "a475fee2af35d3b8d07df116679cf593ef478bc5fcbbb886ca43799507f3192c",
+                    "provenance.json": "b09738db5dfe9fca24f41c55351f67daba6722f721965ac263483bc228011c6e"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_A",
+                "ensemble_id": "E02",
+                "controller": "A",
+                "candidate_id": "A",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E02_A/20261215T030537475976Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_A",
+                    "ensemble_id": "E02",
+                    "controller": "A",
+                    "candidate_id": "A",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 61908,
+                "terminated": 130,
+                "runtime_seconds": 686.3543422000075,
+                "files_sha256": {
+                    "episodes.csv": "03cb78c955d61b91fc886b70f73dc6a023952d3151ad9ce65dc1155eeb3004f4",
+                    "steps.csv.gz": "90d7fb500b96e6ba32a74b1a8ca2230a3c0159264a7850bc72857a7af353eb5b",
+                    "provenance.json": "aa440add46e13f4d13817ac6dc8a56f64ce975bfc09c0c1d6e52a9a74fc779e2"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_B",
+                "ensemble_id": "E02",
+                "controller": "B",
+                "candidate_id": "B",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E02_B/20261215T031647892803Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_B",
+                    "ensemble_id": "E02",
+                    "controller": "B",
+                    "candidate_id": "B",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 65538,
+                "terminated": 119,
+                "runtime_seconds": 808.8023944000015,
+                "files_sha256": {
+                    "episodes.csv": "76515bb064a0c950afa1ae858d00aa313d408cc4e73e5f40a90a6060cffef9a6",
+                    "steps.csv.gz": "b29fcc9668e9f3ef937151e95903dacacf14aee55694b9647d89b678de5dd608",
+                    "provenance.json": "345f61e03bd808cc26c1050f475c40ddeaf53ba25d520569f4d10edbf279c04c"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_disagreement_05",
+                "ensemble_id": "E02",
+                "controller": "C",
+                "candidate_id": "disagreement_05",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.12530081954246272
+            },
+            "run_directory": "results/raw/EXP-3/E02_disagreement_05/20261215T031712117743Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_disagreement_05",
+                    "ensemble_id": "E02",
+                    "controller": "C",
+                    "candidate_id": "disagreement_05",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.12530081954246272
+                },
+                "episodes": 220,
+                "decisions": 71747,
+                "terminated": 124,
+                "runtime_seconds": 936.1655380000011,
+                "files_sha256": {
+                    "episodes.csv": "17f18766786a5f81c1e3b1c9b6abdbfd7959b44cfb7149b786c1c75d5910f490",
+                    "steps.csv.gz": "7fbb019b1ad7dce6f2f8ab2e64da5282fec29846bdb620b9573937e6ccb83b75",
+                    "provenance.json": "34227dd90fc42042c17aa10396bd1bf312d73816f1899ebd6293c43c374b9e60"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_disagreement_10",
+                "ensemble_id": "E02",
+                "controller": "C",
+                "candidate_id": "disagreement_10",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.12301595555863876
+            },
+            "run_directory": "results/raw/EXP-3/E02_disagreement_10/20261215T031920362869Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_disagreement_10",
+                    "ensemble_id": "E02",
+                    "controller": "C",
+                    "candidate_id": "disagreement_10",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.12301595555863876
+                },
+                "episodes": 220,
+                "decisions": 73207,
+                "terminated": 122,
+                "runtime_seconds": 968.3195604000066,
+                "files_sha256": {
+                    "episodes.csv": "12f8f6f9102c7ca0049c90d41f35ca2d7a7cc73aff31cf552839d2800ee155c6",
+                    "steps.csv.gz": "288cee5e6580b76977ad77012c582dc4c9fa00f2bd750ec0519975833cd2ad43",
+                    "provenance.json": "5d30ef9366ce69e82ebd5c06b2ba2d476d253b1edf49af8c036b614270382b35"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_disagreement_20",
+                "ensemble_id": "E02",
+                "controller": "C",
+                "candidate_id": "disagreement_20",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.11657765629641978
+            },
+            "run_directory": "results/raw/EXP-3/E02_disagreement_20/20261215T033024767885Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_disagreement_20",
+                    "ensemble_id": "E02",
+                    "controller": "C",
+                    "candidate_id": "disagreement_20",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.11657765629641978
+                },
+                "episodes": 220,
+                "decisions": 81713,
+                "terminated": 113,
+                "runtime_seconds": 1079.6744290999777,
+                "files_sha256": {
+                    "episodes.csv": "f13a783cb76fa7790668315eb43786d0fa38c86c129f385824ac3e382fd58fad",
+                    "steps.csv.gz": "d93f8b297cdec2d5d75ccb55c93c4bf955b2c3b28451e8fabaeece545556b733",
+                    "provenance.json": "0790dedd4876d6db10315141567c54f305254eefa2b164179c06bbb79cdc53e0"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_observable_risk_05",
+                "ensemble_id": "E02",
+                "controller": "G",
+                "candidate_id": "observable_risk_05",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.999998569488525
+            },
+            "run_directory": "results/raw/EXP-3/E02_observable_risk_05/20261215T033257030924Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_observable_risk_05",
+                    "ensemble_id": "E02",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_05",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.999998569488525
+                },
+                "episodes": 220,
+                "decisions": 65538,
+                "terminated": 119,
+                "runtime_seconds": 840.8960698000155,
+                "files_sha256": {
+                    "episodes.csv": "8e49e5ae02aa7c1033f0b428e97349f192c6fa2c00116f9ae7f08f41e9ee0268",
+                    "steps.csv.gz": "4c24b467694494dfd06f3252453c1de91ec74c0f808b6282be4d5a9eaeb8cc65",
+                    "provenance.json": "4312ed80f6206a1a3b868c610a030926dd4d10385a11fc2541dd35a60b4d1b03"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_observable_risk_10",
+                "ensemble_id": "E02",
+                "controller": "G",
+                "candidate_id": "observable_risk_10",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -41.466933488845825
+            },
+            "run_directory": "results/raw/EXP-3/E02_observable_risk_10/20261215T033537261115Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_observable_risk_10",
+                    "ensemble_id": "E02",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_10",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -41.466933488845825
+                },
+                "episodes": 220,
+                "decisions": 74500,
+                "terminated": 125,
+                "runtime_seconds": 970.2569760000042,
+                "files_sha256": {
+                    "episodes.csv": "fe32f5b71626c3aafa9d33fe490bd4472d28ec64b17c3e921a06e1e76d00103a",
+                    "steps.csv.gz": "44a7ce476187e737ed5797ac3fad60dde038d70e2c13e0e0e029c873683dd0c3",
+                    "provenance.json": "3bab337413f2ed9ffa88cd1d72cdd3a9333a47159abdf9e9a8fecec9a1157c30"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_observable_risk_20",
+                "ensemble_id": "E02",
+                "controller": "G",
+                "candidate_id": "observable_risk_20",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -58.685433864593506
+            },
+            "run_directory": "results/raw/EXP-3/E02_observable_risk_20/20261215T034707643177Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_observable_risk_20",
+                    "ensemble_id": "E02",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_20",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -58.685433864593506
+                },
+                "episodes": 220,
+                "decisions": 79942,
+                "terminated": 110,
+                "runtime_seconds": 1046.7348322999896,
+                "files_sha256": {
+                    "episodes.csv": "c63bad1910b35430eb8b058462692f73846c2cd9614894c089c58ab359af7d39",
+                    "steps.csv.gz": "a38fe8c1a9fad25f6681e249891fecc947133fa6aa213e5f01dae33bd4c8b898",
+                    "provenance.json": "ccf79345089e3668275d11682caadc222fcd8b10becf3f0bdceb3e57cd086de6"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_observable_risk_max_bracket",
+                "ensemble_id": "E02",
+                "controller": "G",
+                "candidate_id": "observable_risk_max_bracket",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.99999856948853
+            },
+            "run_directory": "results/raw/EXP-3/E02_observable_risk_max_bracket/20261215T034833920641Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_observable_risk_max_bracket",
+                    "ensemble_id": "E02",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_max_bracket",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.99999856948853
+                },
+                "episodes": 220,
+                "decisions": 73361,
+                "terminated": 126,
+                "runtime_seconds": 962.7843818999827,
+                "files_sha256": {
+                    "episodes.csv": "6553ef29a9918989833c598f7f1c5109600855d8efd3c7ad52f9cbcb672e57f4",
+                    "steps.csv.gz": "975f43c4340ad210664be65ce1b028056cf03a344d7da4d2c4a2955475aa16ba",
+                    "provenance.json": "118bec345c83a34e909009839df7ca8297792994979027899ab87915de6c17cb"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_random_05",
+                "ensemble_id": "E02",
+                "controller": "F",
+                "candidate_id": "random_05",
+                "gate_kind": "random",
+                "gate_parameter": 0.05
+            },
+            "run_directory": "results/raw/EXP-3/E02_random_05/20261215T035156165053Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_random_05",
+                    "ensemble_id": "E02",
+                    "controller": "F",
+                    "candidate_id": "random_05",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.05
+                },
+                "episodes": 220,
+                "decisions": 67728,
+                "terminated": 113,
+                "runtime_seconds": 897.9807393999945,
+                "files_sha256": {
+                    "episodes.csv": "b0b41ed3ef9a3f2fc418139e16671b02ff670d25d640a3a4fcb01171b972b108",
+                    "steps.csv.gz": "a3f132ce07b886cf534d573c2604b6aa52168d3a939d33b15679b3e2840a460a",
+                    "provenance.json": "4bfbbfd8b876bd1cbc4f5a7da8e6a23b930fc570e804c5f1852ba0c3f455ac42"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_random_10",
+                "ensemble_id": "E02",
+                "controller": "F",
+                "candidate_id": "random_10",
+                "gate_kind": "random",
+                "gate_parameter": 0.1
+            },
+            "run_directory": "results/raw/EXP-3/E02_random_10/20261215T040442637028Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_random_10",
+                    "ensemble_id": "E02",
+                    "controller": "F",
+                    "candidate_id": "random_10",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.1
+                },
+                "episodes": 220,
+                "decisions": 70376,
+                "terminated": 107,
+                "runtime_seconds": 918.8400803000259,
+                "files_sha256": {
+                    "episodes.csv": "6eed8e33c904c90e2da428ce221a08fcfb2be8fc99952daf67df6c5f8bf1a5d9",
+                    "steps.csv.gz": "9ed5216cbbe0f00714e30760074a7f1953bc122ba553fe4db5d516fab2b6b290",
+                    "provenance.json": "3cb351d09f0ea072ca051266b7b3f0d0da1e8ea0b1de900e6c312fa63573959e"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E02_random_20",
+                "ensemble_id": "E02",
+                "controller": "F",
+                "candidate_id": "random_20",
+                "gate_kind": "random",
+                "gate_parameter": 0.2
+            },
+            "run_directory": "results/raw/EXP-3/E02_random_20/20261215T040444849357Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E02_random_20",
+                    "ensemble_id": "E02",
+                    "controller": "F",
+                    "candidate_id": "random_20",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.2
+                },
+                "episodes": 220,
+                "decisions": 74514,
+                "terminated": 106,
+                "runtime_seconds": 972.5841865999682,
+                "files_sha256": {
+                    "episodes.csv": "d21bbf15d7310b6dfc046dc299e596430107712ba3228039b70761fb8c90f52a",
+                    "steps.csv.gz": "e0d6aa88dfc7724abb2fd8f60d63ec9f285e083f9d5fdb77c2a3256400176679",
+                    "provenance.json": "28b10775c18b0ad8d8a65bd945ebf1a7a8323c0313586594cefb8476fa993b7d"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_A",
+                "ensemble_id": "E03",
+                "controller": "A",
+                "candidate_id": "A",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E03_A/20261215T040703082581Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_A",
+                    "ensemble_id": "E03",
+                    "controller": "A",
+                    "candidate_id": "A",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 59650,
+                "terminated": 141,
+                "runtime_seconds": 666.2579798000224,
+                "files_sha256": {
+                    "episodes.csv": "e1e7ac75dc87c35b4396db94ed0df00f0dd9772c8c15af4cfc69e91a94da330c",
+                    "steps.csv.gz": "fbc285d310338555c96faa74260a92ecdb3307a91c41bb25501957925936300b",
+                    "provenance.json": "197f7b0407a586d591c3fe527b38dee9dd2d3251e513ef9ab562e634444ee766"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_B",
+                "ensemble_id": "E03",
+                "controller": "B",
+                "candidate_id": "B",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E03_B/20261215T041817448718Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_B",
+                    "ensemble_id": "E03",
+                    "controller": "B",
+                    "candidate_id": "B",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 71432,
+                "terminated": 100,
+                "runtime_seconds": 881.7777714999975,
+                "files_sha256": {
+                    "episodes.csv": "9c50f5249ae17aabbcc2ba13d102b67763da0ad2105f712ae5c87420596fc50c",
+                    "steps.csv.gz": "65e5c90d07c44330782c008fe8cf9e71a05cff3ba2c142978a99f63219b0686c",
+                    "provenance.json": "f49f9f318236c7ee96e601ea2010c1adbb949310bd5922f863109a3bbaa2e9bd"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_disagreement_05",
+                "ensemble_id": "E03",
+                "controller": "C",
+                "candidate_id": "disagreement_05",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.23048461819901173
+            },
+            "run_directory": "results/raw/EXP-3/E03_disagreement_05/20261215T042009705992Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_disagreement_05",
+                    "ensemble_id": "E03",
+                    "controller": "C",
+                    "candidate_id": "disagreement_05",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.23048461819901173
+                },
+                "episodes": 220,
+                "decisions": 75755,
+                "terminated": 95,
+                "runtime_seconds": 991.3858404000057,
+                "files_sha256": {
+                    "episodes.csv": "a953ca9cb054b6ec147d479cc25f79ac3f7ea6c7c3b85af63b2303f3442ce6d6",
+                    "steps.csv.gz": "13e8f06ad0e3fcf9a813ac11e7a5581dfdeaffb55c45d5a7b82d6161488fe576",
+                    "provenance.json": "d335dbf68e439e332f20ccf4b68fb2c506f529e2407fb052845a4d21ab507e8b"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_disagreement_10",
+                "ensemble_id": "E03",
+                "controller": "C",
+                "candidate_id": "disagreement_10",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.2193658249896724
+            },
+            "run_directory": "results/raw/EXP-3/E03_disagreement_10/20261215T042105958551Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_disagreement_10",
+                    "ensemble_id": "E03",
+                    "controller": "C",
+                    "candidate_id": "disagreement_10",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.2193658249896724
+                },
+                "episodes": 220,
+                "decisions": 77052,
+                "terminated": 90,
+                "runtime_seconds": 1010.3521100000362,
+                "files_sha256": {
+                    "episodes.csv": "9d8008242af84181b823f6d1fc7faffc69a29939ed1633a3f590400182f35a1b",
+                    "steps.csv.gz": "d674a32c70d8687596cd3c753af4c2d2b143ee60cd66d89406b857b57b8ea6a1",
+                    "provenance.json": "26e10466d29e2b0fb46164713d975e7f762a7ccea38a47086c1f7cfd2d40b3c3"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_disagreement_20",
+                "ensemble_id": "E03",
+                "controller": "C",
+                "candidate_id": "disagreement_20",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.2034960033799558
+            },
+            "run_directory": "results/raw/EXP-3/E03_disagreement_20/20261215T043308346233Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_disagreement_20",
+                    "ensemble_id": "E03",
+                    "controller": "C",
+                    "candidate_id": "disagreement_20",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.2034960033799558
+                },
+                "episodes": 220,
+                "decisions": 82180,
+                "terminated": 79,
+                "runtime_seconds": 1093.7308724999893,
+                "files_sha256": {
+                    "episodes.csv": "b5e2a9383681a387fa58a7cc9495cf60ce29aff03cb9789d7df4ca7d6e0c3076",
+                    "steps.csv.gz": "daf0c126d045330b295df0b8e58d5bd53ea45535953ab292b04a359e8d1b85f5",
+                    "provenance.json": "5d4f9b3f35cb62feeb9e94b2680bb58c9b3ca2ccb148c9656f573764ab00945c"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_observable_risk_05",
+                "ensemble_id": "E03",
+                "controller": "G",
+                "candidate_id": "observable_risk_05",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.999998569488525
+            },
+            "run_directory": "results/raw/EXP-3/E03_observable_risk_05/20261215T043650634502Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_observable_risk_05",
+                    "ensemble_id": "E03",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_05",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.999998569488525
+                },
+                "episodes": 220,
+                "decisions": 71432,
+                "terminated": 100,
+                "runtime_seconds": 941.5508403999847,
+                "files_sha256": {
+                    "episodes.csv": "d0ea672ae0336ee792105ad738d025dbf620a6690f516864fde8fd6d0290a872",
+                    "steps.csv.gz": "9ff050eb2332d7a3f7ab25013b72d3c26a2bee98a377c01b39757a53fc1d3b31",
+                    "provenance.json": "675dd067656b72ab4e48fcdc5cd040182e651abe66172eec8998f0fd1d4d7124"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_observable_risk_10",
+                "ensemble_id": "E03",
+                "controller": "G",
+                "candidate_id": "observable_risk_10",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -46.384644508361816
+            },
+            "run_directory": "results/raw/EXP-3/E03_observable_risk_10/20261215T043804896280Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_observable_risk_10",
+                    "ensemble_id": "E03",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_10",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -46.384644508361816
+                },
+                "episodes": 220,
+                "decisions": 80374,
+                "terminated": 103,
+                "runtime_seconds": 1058.0989054000238,
+                "files_sha256": {
+                    "episodes.csv": "4f7d5b55c102d954beb070cc8ccdd1645547bf3dde542fe134d9bdef1c455221",
+                    "steps.csv.gz": "024ac87ec3955bb890b067e5e7701185a29e3f25f00e927aca2819ed67a8e35e",
+                    "provenance.json": "7aad917e1880eb45ce4c33765c14def9dc10f69606cc426a69918810f5259872"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_observable_risk_20",
+                "ensemble_id": "E03",
+                "controller": "G",
+                "candidate_id": "observable_risk_20",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -63.94703984260559
+            },
+            "run_directory": "results/raw/EXP-3/E03_observable_risk_20/20261215T045131288005Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_observable_risk_20",
+                    "ensemble_id": "E03",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_20",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -63.94703984260559
+                },
+                "episodes": 220,
+                "decisions": 85525,
+                "terminated": 92,
+                "runtime_seconds": 1136.8861582999816,
+                "files_sha256": {
+                    "episodes.csv": "6676f7617c47702d8daa8b320264de1fc5270b570fad0bc42740162a25295e0c",
+                    "steps.csv.gz": "f57006bb308a6006abdc7edb7c6ca8cb3940320bd01d2810722d9236e727e616",
+                    "provenance.json": "e9ded09ab220df235c9997bbf39a2fc03e42c6bfab68c19fb86b4580c34d91f6"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_observable_risk_max_bracket",
+                "ensemble_id": "E03",
+                "controller": "G",
+                "candidate_id": "observable_risk_max_bracket",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.99999856948853
+            },
+            "run_directory": "results/raw/EXP-3/E03_observable_risk_max_bracket/20261215T045241547754Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_observable_risk_max_bracket",
+                    "ensemble_id": "E03",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_max_bracket",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.99999856948853
+                },
+                "episodes": 220,
+                "decisions": 78284,
+                "terminated": 109,
+                "runtime_seconds": 1030.0042824999546,
+                "files_sha256": {
+                    "episodes.csv": "c0bda643c3fdd5ea994afdd526396b7b38dcb15ed702f5d8a965e11b2d153201",
+                    "steps.csv.gz": "383b4d13cc2894e37b8991eb4b89ce85bddf710994215b068d88e435d0cc02c1",
+                    "provenance.json": "abd031fc3fea5b74aa92c6883343099ff36a40ce469d15c1652d456aed2a6406"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_random_05",
+                "ensemble_id": "E03",
+                "controller": "F",
+                "candidate_id": "random_05",
+                "gate_kind": "random",
+                "gate_parameter": 0.05
+            },
+            "run_directory": "results/raw/EXP-3/E03_random_05/20261215T045605827944Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_random_05",
+                    "ensemble_id": "E03",
+                    "controller": "F",
+                    "candidate_id": "random_05",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.05
+                },
+                "episodes": 220,
+                "decisions": 73845,
+                "terminated": 99,
+                "runtime_seconds": 962.4191650000284,
+                "files_sha256": {
+                    "episodes.csv": "8454644428e22d7e6b6071bc5a58f8fedd1524d72382c258a44aab713f7787d3",
+                    "steps.csv.gz": "2b6aa6c7cce6ee13b3097d7a36a51222e0c9cb7161a49e2fefdd06ce3704acc0",
+                    "provenance.json": "9396aa971d7644d7ef6da3fa53bd67c512020b7f51f0cce9ced4bb1eaecd0e16"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_random_10",
+                "ensemble_id": "E03",
+                "controller": "F",
+                "candidate_id": "random_10",
+                "gate_kind": "random",
+                "gate_parameter": 0.1
+            },
+            "run_directory": "results/raw/EXP-3/E03_random_10/20261215T051000268830Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_random_10",
+                    "ensemble_id": "E03",
+                    "controller": "F",
+                    "candidate_id": "random_10",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.1
+                },
+                "episodes": 220,
+                "decisions": 75453,
+                "terminated": 95,
+                "runtime_seconds": 993.2728592000203,
+                "files_sha256": {
+                    "episodes.csv": "022814ff849b414677e830acec0116261bd3a79d675db47927a5f2d170a05968",
+                    "steps.csv.gz": "d5e028be8f0ffa1ca23c7e41d9a099f15e3eb9228807bfed4d6b9b2bdcae875c",
+                    "provenance.json": "296a8b6cc9011635aa454e651bcedb31c83df1516bca4534380d1eb5942e4977"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E03_random_20",
+                "ensemble_id": "E03",
+                "controller": "F",
+                "candidate_id": "random_20",
+                "gate_kind": "random",
+                "gate_parameter": 0.2
+            },
+            "run_directory": "results/raw/EXP-3/E03_random_20/20261215T051036491189Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E03_random_20",
+                    "ensemble_id": "E03",
+                    "controller": "F",
+                    "candidate_id": "random_20",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.2
+                },
+                "episodes": 220,
+                "decisions": 79329,
+                "terminated": 89,
+                "runtime_seconds": 1037.3116776000243,
+                "files_sha256": {
+                    "episodes.csv": "abe6981706312efa8d2f8e4a26aeda8e512c9b935912288b280cd727ae50cf1e",
+                    "steps.csv.gz": "6fcfa940b9c37b6823cab70ef9cc35f402a5cf3315f729c2f0d35dcfe968401c",
+                    "provenance.json": "fc59fe4bd9fa2583a85b4d04a6081e0c752d08448d2066e5ca8ff7dbae58b4b7"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_A",
+                "ensemble_id": "E04",
+                "controller": "A",
+                "candidate_id": "A",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E04_A/20261215T051216736862Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_A",
+                    "ensemble_id": "E04",
+                    "controller": "A",
+                    "candidate_id": "A",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 63691,
+                "terminated": 120,
+                "runtime_seconds": 714.7856570000295,
+                "files_sha256": {
+                    "episodes.csv": "633a9885b054816e2d8450752e5da4cf0d9ea02eac5913f88e4a55ec44fdd001",
+                    "steps.csv.gz": "ff2e67c3319e370293fa92238a00089ce1addbcc43ad35bee16e7a4496124bea",
+                    "provenance.json": "8caa1ed91f23244c7e3211ea42d67349436b65f44077a139b63962361f440779"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_B",
+                "ensemble_id": "E04",
+                "controller": "B",
+                "candidate_id": "B",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E04_B/20261215T052421089744Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_B",
+                    "ensemble_id": "E04",
+                    "controller": "B",
+                    "candidate_id": "B",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 63127,
+                "terminated": 121,
+                "runtime_seconds": 777.4863709000056,
+                "files_sha256": {
+                    "episodes.csv": "b3c631400dc62da85f4d39f11f42eaeaefc43f19d11cc0e963e5ce5faedfe6d1",
+                    "steps.csv.gz": "b8877cb35f4ebf5883b9013bba14d091ca00207a961a86f737c88f613a61e4c5",
+                    "provenance.json": "2ed227d4b09d87cf4f02ac4a28cf2c6f1009845b0b4fcfd4149d5bec3e07e012"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_disagreement_05",
+                "ensemble_id": "E04",
+                "controller": "C",
+                "candidate_id": "disagreement_05",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.23213364698475444
+            },
+            "run_directory": "results/raw/EXP-3/E04_disagreement_05/20261215T052641369942Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_disagreement_05",
+                    "ensemble_id": "E04",
+                    "controller": "C",
+                    "candidate_id": "disagreement_05",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.23213364698475444
+                },
+                "episodes": 220,
+                "decisions": 68387,
+                "terminated": 122,
+                "runtime_seconds": 904.4435671000392,
+                "files_sha256": {
+                    "episodes.csv": "290373913ad62b851975ee6136fa4f1fb543ed671229f9443b6b8c548630fa04",
+                    "steps.csv.gz": "b0d1d41683efa967dfbe14f791628f0a021c74b7dee8e59275f76afa38daed35",
+                    "provenance.json": "0c8fa9e5fb4ead29dccf47425b03fa44a18fe849026c116159c0dd354eea7f0f"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_disagreement_10",
+                "ensemble_id": "E04",
+                "controller": "C",
+                "candidate_id": "disagreement_10",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.22572797902056677
+            },
+            "run_directory": "results/raw/EXP-3/E04_disagreement_10/20261215T052803593256Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_disagreement_10",
+                    "ensemble_id": "E04",
+                    "controller": "C",
+                    "candidate_id": "disagreement_10",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.22572797902056677
+                },
+                "episodes": 220,
+                "decisions": 68823,
+                "terminated": 121,
+                "runtime_seconds": 899.1948186000227,
+                "files_sha256": {
+                    "episodes.csv": "67b930316c4de9c64c0f6dee026633970c254198ad8fe2a38e46e806918be242",
+                    "steps.csv.gz": "37259944c447b841ef44ccc9780db65d5e33593908484bbd59b758e4bca768ba",
+                    "provenance.json": "0b38ef8c79d5385c72a8ba53b1f796e5fac5b7d31af431889e2f6fa0bb7ef818"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_disagreement_20",
+                "ensemble_id": "E04",
+                "controller": "C",
+                "candidate_id": "disagreement_20",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.21605669441801367
+            },
+            "run_directory": "results/raw/EXP-3/E04_disagreement_20/20261215T053727975680Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_disagreement_20",
+                    "ensemble_id": "E04",
+                    "controller": "C",
+                    "candidate_id": "disagreement_20",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.21605669441801367
+                },
+                "episodes": 220,
+                "decisions": 70454,
+                "terminated": 116,
+                "runtime_seconds": 913.9979624000262,
+                "files_sha256": {
+                    "episodes.csv": "9ffe666ffacfc74f080a7902ed0dd88d1e38102c688626bc5f8f7ea466becada",
+                    "steps.csv.gz": "2bb5bd6f5b3b7094f6b84f875d6f3cf8749ee95ab41ab8e9a7fe28d1dd3fbfa1",
+                    "provenance.json": "96b5eb76816ba7a4edc390e0da829cd6a48692bfbc5d9a281d66f28cb65be6cc"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_observable_risk_05",
+                "ensemble_id": "E04",
+                "controller": "G",
+                "candidate_id": "observable_risk_05",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.999998569488525
+            },
+            "run_directory": "results/raw/EXP-3/E04_observable_risk_05/20261215T054154257561Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_observable_risk_05",
+                    "ensemble_id": "E04",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_05",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.999998569488525
+                },
+                "episodes": 220,
+                "decisions": 63127,
+                "terminated": 121,
+                "runtime_seconds": 818.6706313000177,
+                "files_sha256": {
+                    "episodes.csv": "280e5c1dc2e345cbfb036096e4b1ac9ed3e77849c2bcea6960edf03517259514",
+                    "steps.csv.gz": "67907436685b659dd0b9b527f626ff9d7e466a0a17204bf172755b0058628a99",
+                    "provenance.json": "cb305611f0395fe7683b73d4b00fcec2c3fa1d18673183d1dc84dfb22f75b7c6"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_observable_risk_10",
+                "ensemble_id": "E04",
+                "controller": "G",
+                "candidate_id": "observable_risk_10",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -39.923614263534546
+            },
+            "run_directory": "results/raw/EXP-3/E04_observable_risk_10/20261215T054312484185Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_observable_risk_10",
+                    "ensemble_id": "E04",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_10",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -39.923614263534546
+                },
+                "episodes": 220,
+                "decisions": 72269,
+                "terminated": 131,
+                "runtime_seconds": 935.4427514999988,
+                "files_sha256": {
+                    "episodes.csv": "d10cf66b584cd3342f429a4ba9f093b1f5504bb65c91d42b4c301d72cebcfeb4",
+                    "steps.csv.gz": "6ea0a001ba063406c0198ad49566077618a316bc1b2fa3608ee2c41a793e6c59",
+                    "provenance.json": "1f3de8784e6b5c299a0600d8f1178d8111abc9bcf275e9eab83bd09f3e6baa1a"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_observable_risk_20",
+                "ensemble_id": "E04",
+                "controller": "G",
+                "candidate_id": "observable_risk_20",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -55.980873107910156
+            },
+            "run_directory": "results/raw/EXP-3/E04_observable_risk_20/20261215T055250849542Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_observable_risk_20",
+                    "ensemble_id": "E04",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_20",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -55.980873107910156
+                },
+                "episodes": 220,
+                "decisions": 77582,
+                "terminated": 115,
+                "runtime_seconds": 1028.9746174999746,
+                "files_sha256": {
+                    "episodes.csv": "c27d742864a9383643ec7b681a5b9e403aa0447f42a1a9088a605c0bce6cd020",
+                    "steps.csv.gz": "4f2cb4ef79a86fd1dc0b5a3452120c273befa721e6801bf69a3e510a2bc6fead",
+                    "provenance.json": "e7d9266903e36c60241c30bf3e3586c18c5799162aa7de9d1782f8fd0f90a56c"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_observable_risk_max_bracket",
+                "ensemble_id": "E04",
+                "controller": "G",
+                "candidate_id": "observable_risk_max_bracket",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.99999856948853
+            },
+            "run_directory": "results/raw/EXP-3/E04_observable_risk_max_bracket/20261215T055541100819Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_observable_risk_max_bracket",
+                    "ensemble_id": "E04",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_max_bracket",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.99999856948853
+                },
+                "episodes": 220,
+                "decisions": 71954,
+                "terminated": 132,
+                "runtime_seconds": 955.580624299997,
+                "files_sha256": {
+                    "episodes.csv": "eea04077519b4d948960e9c46cc25392d75ddb1f57d4aa9267f55db49330f956",
+                    "steps.csv.gz": "62a096c83949425244588ea1070aa10b61ef0c096682c3745b238964eda5b88e",
+                    "provenance.json": "07c31acf8ee5a9e7affb16cb7d29e9c5b7d22bc39cd5bf4cad480f75ea40ace6"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_random_05",
+                "ensemble_id": "E04",
+                "controller": "F",
+                "candidate_id": "random_05",
+                "gate_kind": "random",
+                "gate_parameter": 0.05
+            },
+            "run_directory": "results/raw/EXP-3/E04_random_05/20261215T055857377207Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_random_05",
+                    "ensemble_id": "E04",
+                    "controller": "F",
+                    "candidate_id": "random_05",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.05
+                },
+                "episodes": 220,
+                "decisions": 64597,
+                "terminated": 122,
+                "runtime_seconds": 850.2751851999783,
+                "files_sha256": {
+                    "episodes.csv": "b9fd0e77da73c774ef055f2976f1e470d4517a9a39eb05f63b7cd826f821430c",
+                    "steps.csv.gz": "63dd90ccc95ebe973ffde273ac77a1c3b426ac29922158a325f85f670148b84c",
+                    "provenance.json": "888da4f31f5ddd60e40df1a64442dd59028ad831e3c9e4431fbdcaac99d4f1e1"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_random_10",
+                "ensemble_id": "E04",
+                "controller": "F",
+                "candidate_id": "random_10",
+                "gate_kind": "random",
+                "gate_parameter": 0.1
+            },
+            "run_directory": "results/raw/EXP-3/E04_random_10/20261215T061009767662Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_random_10",
+                    "ensemble_id": "E04",
+                    "controller": "F",
+                    "candidate_id": "random_10",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.1
+                },
+                "episodes": 220,
+                "decisions": 67121,
+                "terminated": 118,
+                "runtime_seconds": 880.5286915999604,
+                "files_sha256": {
+                    "episodes.csv": "c20142c20ee5d4dc08c63f970a7c6f97dd191e72b9f1ec98692752d46cbf52e3",
+                    "steps.csv.gz": "95c823d91f761f5dd3fe6e5bb648c9ef4d54ce8bae9c159c119b14fca15f02d7",
+                    "provenance.json": "3009f919c1ce8a0f71334b3d0e8d600531e71cd17b183c0100d365a6e1e21979"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E04_random_20",
+                "ensemble_id": "E04",
+                "controller": "F",
+                "candidate_id": "random_20",
+                "gate_kind": "random",
+                "gate_parameter": 0.2
+            },
+            "run_directory": "results/raw/EXP-3/E04_random_20/20261215T061145995929Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E04_random_20",
+                    "ensemble_id": "E04",
+                    "controller": "F",
+                    "candidate_id": "random_20",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.2
+                },
+                "episodes": 220,
+                "decisions": 72190,
+                "terminated": 106,
+                "runtime_seconds": 960.0004179999814,
+                "files_sha256": {
+                    "episodes.csv": "5ec87da53f7a9ab529acc70421057221a93a93776a7ba4d2c5f477e092920eae",
+                    "steps.csv.gz": "eac03581006ea2e539958e80d575d03965ed62f56157713564cd6f1172d0797b",
+                    "provenance.json": "8e28489c545a261011ec2b92a02d9414a4a459bf24e4a2d8eac519492e02d163"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_A",
+                "ensemble_id": "E05",
+                "controller": "A",
+                "candidate_id": "A",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E05_A/20261215T061316220794Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_A",
+                    "ensemble_id": "E05",
+                    "controller": "A",
+                    "candidate_id": "A",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 48539,
+                "terminated": 175,
+                "runtime_seconds": 549.3139507999877,
+                "files_sha256": {
+                    "episodes.csv": "7e506e46f7c1b46fd8c7e0774b6332e90c519b3f1a93c06c781635f5fd80a082",
+                    "steps.csv.gz": "77913d30a577dc9d10419375cad19559537b90ab3c8a7d8c529d559226661f4c",
+                    "provenance.json": "9aff785c34aac7508044545c41a2533f5a8b4d5d92403d46d3babc4d68975cb0"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_B",
+                "ensemble_id": "E05",
+                "controller": "B",
+                "candidate_id": "B",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/E05_B/20261215T062234576573Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_B",
+                    "ensemble_id": "E05",
+                    "controller": "B",
+                    "candidate_id": "B",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 60882,
+                "terminated": 129,
+                "runtime_seconds": 756.3179391000303,
+                "files_sha256": {
+                    "episodes.csv": "b96b13fc299dbf0fb5c40928af82278e93f45561f9016c5c34db3f4b9b9a61f7",
+                    "steps.csv.gz": "5bdcc4e77d91114d7d6a3ae7e1d62d03653d53234b9206d49599206476c69709",
+                    "provenance.json": "f766a0cb5a18006520a2558878fe4d04bbfe7ce22ef895cea6b9a7a2c2eb94fa"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_disagreement_05",
+                "ensemble_id": "E05",
+                "controller": "C",
+                "candidate_id": "disagreement_05",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.29306432317797027
+            },
+            "run_directory": "results/raw/EXP-3/E05_disagreement_05/20261215T062458818046Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_disagreement_05",
+                    "ensemble_id": "E05",
+                    "controller": "C",
+                    "candidate_id": "disagreement_05",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.29306432317797027
+                },
+                "episodes": 220,
+                "decisions": 62424,
+                "terminated": 134,
+                "runtime_seconds": 829.657560099964,
+                "files_sha256": {
+                    "episodes.csv": "0be3aebbb64f7ed38c5c97a69d43dfd8a0f15d540540253d0f218b5109ae56f0",
+                    "steps.csv.gz": "c2b916570e48d09d03d110d8d0c880e758f4d3f6333d65cbb6d1d5105870659c",
+                    "provenance.json": "34374282226a18aa54f1174d8fb36cda7b92af6376087f1bebe4d08d20c8d616"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_disagreement_10",
+                "ensemble_id": "E05",
+                "controller": "C",
+                "candidate_id": "disagreement_10",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.2925031473288913
+            },
+            "run_directory": "results/raw/EXP-3/E05_disagreement_10/20261215T062755062247Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_disagreement_10",
+                    "ensemble_id": "E05",
+                    "controller": "C",
+                    "candidate_id": "disagreement_10",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.2925031473288913
+                },
+                "episodes": 220,
+                "decisions": 65676,
+                "terminated": 132,
+                "runtime_seconds": 897.2666307000327,
+                "files_sha256": {
+                    "episodes.csv": "97fa84c020374b3b13788bead01188888bab39e45ef9fa9ad2d3da8caaf212fe",
+                    "steps.csv.gz": "41eb15355f20ee07aad796cc28964f1218ac4d9126eb564a3c370058b103a74f",
+                    "provenance.json": "35fae40a14e83d750584dd382410d02f630eb5300eb7496a08f5a57d0e83f8a8"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_disagreement_20",
+                "ensemble_id": "E05",
+                "controller": "C",
+                "candidate_id": "disagreement_20",
+                "gate_kind": "disagreement",
+                "gate_parameter": 0.2875402929396689
+            },
+            "run_directory": "results/raw/EXP-3/E05_disagreement_20/20261215T063519361371Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_disagreement_20",
+                    "ensemble_id": "E05",
+                    "controller": "C",
+                    "candidate_id": "disagreement_20",
+                    "gate_kind": "disagreement",
+                    "gate_parameter": 0.2875402929396689
+                },
+                "episodes": 220,
+                "decisions": 74519,
+                "terminated": 126,
+                "runtime_seconds": 981.5566439999966,
+                "files_sha256": {
+                    "episodes.csv": "b79ec46de5954a3870e40b0f09cdab71c2f66c98f24c5db93e01b3290b58af3b",
+                    "steps.csv.gz": "64c217b7df12c7c207fc4dd799b16c5715051155ef47c5da5638b9e715ae82f9",
+                    "provenance.json": "53978336538861793799070b38ddf710cd2fbdb3225ef405d860d76d4c6f700a"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_observable_risk_05",
+                "ensemble_id": "E05",
+                "controller": "G",
+                "candidate_id": "observable_risk_05",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.999998569488525
+            },
+            "run_directory": "results/raw/EXP-3/E05_observable_risk_05/20261215T063857630169Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_observable_risk_05",
+                    "ensemble_id": "E05",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_05",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.999998569488525
+                },
+                "episodes": 220,
+                "decisions": 60882,
+                "terminated": 129,
+                "runtime_seconds": 812.3136134999804,
+                "files_sha256": {
+                    "episodes.csv": "2d74f16111b804a7ca286a379a1a54680fe10d7f2a27aa82d72e46619c2e9be3",
+                    "steps.csv.gz": "1236ecda082314c2f6de372552b4559148e6423a18cc1229e32378ccf39d4b5e",
+                    "provenance.json": "404a355852dbd6fd4a295bbb5e9ab8ac9519f43a0c5f8249fed1258070d7ac38"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_observable_risk_20",
+                "ensemble_id": "E05",
+                "controller": "G",
+                "candidate_id": "observable_risk_20",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -53.07161211967468
+            },
+            "run_directory": "results/raw/EXP-3/E05_observable_risk_20/20261215T064301892152Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_observable_risk_20",
+                    "ensemble_id": "E05",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_20",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -53.07161211967468
+                },
+                "episodes": 220,
+                "decisions": 74808,
+                "terminated": 123,
+                "runtime_seconds": 1000.2454652999877,
+                "files_sha256": {
+                    "episodes.csv": "3debcb348af159c23ae9b17b78297653293301cde8fe41cb76d63141d44640c4",
+                    "steps.csv.gz": "21146c2b07bacbbe3e52d65fe1a25105d7f4a76105bb7072e4a7bb58625a9318",
+                    "provenance.json": "ccea16ee7d06bfc547f0c3adf73a3514aff45752973e3fde8e917559123ff663"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_observable_risk_max_bracket",
+                "ensemble_id": "E05",
+                "controller": "G",
+                "candidate_id": "observable_risk_max_bracket",
+                "gate_kind": "observable_risk",
+                "gate_parameter": -38.99999856948853
+            },
+            "run_directory": "results/raw/EXP-3/E05_observable_risk_max_bracket/20261215T065150213053Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_observable_risk_max_bracket",
+                    "ensemble_id": "E05",
+                    "controller": "G",
+                    "candidate_id": "observable_risk_max_bracket",
+                    "gate_kind": "observable_risk",
+                    "gate_parameter": -38.99999856948853
+                },
+                "episodes": 220,
+                "decisions": 69250,
+                "terminated": 138,
+                "runtime_seconds": 927.4421863000025,
+                "files_sha256": {
+                    "episodes.csv": "c4e82043f27f961eccd033178e959c4dc7b4a77357d9fa8989a385b15d1199a4",
+                    "steps.csv.gz": "96d94d73940232d8d3ce6fd2cf145679a0471e4997ca9ba15765fbd0649b9796",
+                    "provenance.json": "bcb8905a28d536c0c13bd76a01d128613f26c1c37ed461e32dab210f028e4cde"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_random_05",
+                "ensemble_id": "E05",
+                "controller": "F",
+                "candidate_id": "random_05",
+                "gate_kind": "random",
+                "gate_parameter": 0.05
+            },
+            "run_directory": "results/raw/EXP-3/E05_random_05/20261215T065238435968Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_random_05",
+                    "ensemble_id": "E05",
+                    "controller": "F",
+                    "candidate_id": "random_05",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.05
+                },
+                "episodes": 220,
+                "decisions": 62337,
+                "terminated": 127,
+                "runtime_seconds": 825.6304170999792,
+                "files_sha256": {
+                    "episodes.csv": "0dbff93accff878a41aae9981605eda08d4533f91147ab76412d0cd18f5b7dfc",
+                    "steps.csv.gz": "0cc2bc7a1a84836722df1c94e85dc619563890a9fa22da0a93a55243d5129396",
+                    "provenance.json": "356afd97c280d0834ced274693581bc7b2e1c619f3b2bc6391c236df83b3ea95"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_random_10",
+                "ensemble_id": "E05",
+                "controller": "F",
+                "candidate_id": "random_10",
+                "gate_kind": "random",
+                "gate_parameter": 0.1
+            },
+            "run_directory": "results/raw/EXP-3/E05_random_10/20261215T065950776311Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_random_10",
+                    "ensemble_id": "E05",
+                    "controller": "F",
+                    "candidate_id": "random_10",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.1
+                },
+                "episodes": 220,
+                "decisions": 63666,
+                "terminated": 127,
+                "runtime_seconds": 878.4684696000186,
+                "files_sha256": {
+                    "episodes.csv": "e49e96007842c3615b0bdf4c5a5e1b0a22a259c84e649929a67aec199551d8c5",
+                    "steps.csv.gz": "e1b06449df769083fe7f7f4afcf8cc58387db0ec8d7b731711bdd944957848d1",
+                    "provenance.json": "bc433052462148af4570f3fa6787e56456395f7092a6e92c3c59558b75c834c0"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "E05_random_20",
+                "ensemble_id": "E05",
+                "controller": "F",
+                "candidate_id": "random_20",
+                "gate_kind": "random",
+                "gate_parameter": 0.2
+            },
+            "run_directory": "results/raw/EXP-3/E05_random_20/20261215T070633096978Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "E05_random_20",
+                    "ensemble_id": "E05",
+                    "controller": "F",
+                    "candidate_id": "random_20",
+                    "gate_kind": "random",
+                    "gate_parameter": 0.2
+                },
+                "episodes": 220,
+                "decisions": 69631,
+                "terminated": 121,
+                "runtime_seconds": 922.5401884000166,
+                "files_sha256": {
+                    "episodes.csv": "38d0ee6b11eb2540a366fa4c11fcba3e992eca359be4607600a31d64d4194c52",
+                    "steps.csv.gz": "2c026abd7d0292ebad258c0f38f6014effdfd37982480f4ac3ca0bf8908a5be1",
+                    "provenance.json": "e1f3573f7d486320c1a3609331953803c6a6201bb9dbdc90fa05b4bd5aeeb3ee"
+                }
+            }
+        },
+        {
+            "job": {
+                "job_id": "D_reference",
+                "ensemble_id": null,
+                "controller": "D",
+                "candidate_id": "D",
+                "gate_kind": null,
+                "gate_parameter": null
+            },
+            "run_directory": "results/raw/EXP-3/D_reference/20261215T070727315818Z",
+            "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+            "summary": {
+                "job": {
+                    "job_id": "D_reference",
+                    "ensemble_id": null,
+                    "controller": "D",
+                    "candidate_id": "D",
+                    "gate_kind": null,
+                    "gate_parameter": null
+                },
+                "episodes": 220,
+                "decisions": 105452,
+                "terminated": 2,
+                "runtime_seconds": 1127.2357970999437,
+                "files_sha256": {
+                    "episodes.csv": "070ad6d96a0294d7db690d6aeb98c0a9e29f10894ed85f0d0ee5536aa5127370",
+                    "steps.csv.gz": "d59cbb316ad51d3c5f33464fc21dd9eb5d68f1e53825f7c44f192ecc5dc813e8",
+                    "provenance.json": "7a44629c7797b9de0c64dc4f8a49b2b8fa2516d0f9182dd390a61bf900bd7963"
+                }
+            }
+        }
+    ],
+    "episodes": 12980,
+    "decisions": 4086029,
+    "terminated": 7059,
+    "worker_runtime_seconds": 52836.25822419996
+}

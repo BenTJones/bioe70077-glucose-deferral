@@ -1,0 +1,59 @@
+{
+    "analysis_script_sha256": "f20550efe479edd3ce8149a06f4974fe70893616a3597e71c76e051f454da103",
+    "runs": [
+        {
+            "seed": 1001,
+            "arm": "range_01",
+            "training_run": "results\\raw\\EXP-1\\E01_M01\\20261213T155516974900Z",
+            "evaluation_run": "results\\raw\\EXP-1\\E01_M01\\20261213T155516974900Z\\evaluation\\20261215T151609737957Z",
+            "checkpoint_sha256": "beb078c898a809d8e2c61993260f4fa944943b651762055cb75864ddac76a228",
+            "episodes_sha256": "f7f8c4223fca6bae41ca04cce52e831d67395c02064a04adb0d23f7f8a75d8b3",
+            "steps_sha256": "a4feaaea9d32b992b34ba1463f4173c31c84ee778aba16386a326cd330f4b7fb"
+        },
+        {
+            "seed": 1001,
+            "arm": "range_03",
+            "training_run": "results\\raw\\EXP-5B\\seed_1001\\20261215T122904971212Z",
+            "evaluation_run": "results\\raw\\EXP-5B\\seed_1001\\20261215T122904971212Z\\evaluation\\20261215T151609741406Z",
+            "checkpoint_sha256": "f97f8c253f0c3b12312db826c79587049657004c1c471c53c82161f4c64ca879",
+            "episodes_sha256": "e7ce2c19cc4dd0a617aa24f18888313f3449c476c6058c29b4243dd4251130e7",
+            "steps_sha256": "0075aafa6435f1f90213cdc9a3d76ac920cd12889e18b4f3f2a7ae20435798d6"
+        },
+        {
+            "seed": 1006,
+            "arm": "range_01",
+            "training_run": "results\\raw\\EXP-1\\E02_M01\\20261213T164640507730Z",
+            "evaluation_run": "results\\raw\\EXP-1\\E02_M01\\20261213T164640507730Z\\evaluation\\20261215T151609743416Z",
+            "checkpoint_sha256": "1200f049c4f2258b8bffb9602a54de2c708e7179dc28e1850988683add7a47ec",
+            "episodes_sha256": "fa6db85f37a8b5fbe62a813ee8e9b6184fc9844f7d8e2019280be8259e98e06e",
+            "steps_sha256": "b44558382b0fae33b3030c29b5e77e2ec1a68addbd316994d31a6a19e8a2fd54"
+        },
+        {
+            "seed": 1006,
+            "arm": "range_03",
+            "training_run": "results\\raw\\EXP-5B\\seed_1006\\20261215T122918070902Z",
+            "evaluation_run": "results\\raw\\EXP-5B\\seed_1006\\20261215T122918070902Z\\evaluation\\20261215T152402670018Z",
+            "checkpoint_sha256": "d559636f64d8267f5b2256de43822bdb4e0c088b65cd9c5bd939a740a9ded73c",
+            "episodes_sha256": "38558e06b3a4b7228e181ec14b36bed094df844c9766f7eff3bbc58c802b710e",
+            "steps_sha256": "eed4b8f3aaaacc597b985cec3360be0635d20534d45b02afdc62f4713decfc30"
+        },
+        {
+            "seed": 1011,
+            "arm": "range_01",
+            "training_run": "results\\raw\\EXP-1\\E03_M01\\20261213T182848382305Z",
+            "evaluation_run": "results\\raw\\EXP-1\\E03_M01\\20261213T182848382305Z\\evaluation\\20261215T153042864492Z",
+            "checkpoint_sha256": "b036b1d12fbdbcb59eac0c246eb4afa94147cb0b7ba7a5325d61b5cd69c012de",
+            "episodes_sha256": "1d34baa30bae057f7cce951781fac5acb3beef428da04cf37ccedfc595e7ca48",
+            "steps_sha256": "e77304db31bce144aa01bbdea2a336212ad67fe917d6bac0a1a268486288dc51"
+        },
+        {
+            "seed": 1011,
+            "arm": "range_03",
+            "training_run": "results\\raw\\EXP-5B\\seed_1011\\20261215T122927978837Z",
+            "evaluation_run": "results\\raw\\EXP-5B\\seed_1011\\20261215T122927978837Z\\evaluation\\20261215T153108982690Z",
+            "checkpoint_sha256": "b3ce5625d54f39b477a2ac0a17006a1b2ccef53a096cb07e1e31d6fb87d6d227",
+            "episodes_sha256": "15d82313949b5c0e7d03b53b32574ac99a488db1b383410f84ff19e0a48de6e3",
+            "steps_sha256": "c79d442663b41980400b06def266d92e4050f9f09127e77ac04f13b03493e9c2"
+        }
+    ]
+}

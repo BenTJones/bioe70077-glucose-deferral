@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "lower_mean_tbr70": true,
+        "lower_tbr70_both_seeds": false,
+        "tir_loss_at_most_5pp": true,
+        "no_increase_mean_tbr54": true,
+        "no_v2_validation_terminations": false
+    },
+    "rule_based_selection": "v1",
+    "tar250_difference_pp": 0.22395833333333331,
+    "training_seeds": [
+        101,
+        201
+    ],
+    "total_evaluation_episodes": 400,
+    "trained_ppo_episodes": 80
+}
