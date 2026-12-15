@@ -595,3 +595,279 @@ The calibration implementation will retain exact source hashes, candidate parame
 EXP-2B results: [PENDING RUN].
 
 No held-out data may be accessed during calibration.
+
+## EXP-3: Frozen held-out population-shift evaluation
+
+### Protocol freeze — 15 December 2026
+
+The main learned-policy training protocol was frozen before EXP-1. The final held-out evaluation and analysis specification is frozen following completion of validation-only calibration.
+
+This final evaluation freeze occurs after the originally planned 13 December protocol-freeze milestone. No held-out outcome has been inspected or used for the following design decisions.
+
+### Objective and hypotheses
+
+Evaluate whether disagreement-guided reference-controller deferral reduces simulated hypoglycaemic exposure relative to ungated ensemble execution and random reference selection under virtual-population shift.
+
+Retain the original directional hypotheses despite the unfavourable validation results.
+
+H1: Disagreement-guided deferral reduces TBR70 relative to the identical ungated ensemble.
+
+H2: Disagreement-guided allocation improves TBR70 relative to random deferral at comparable realised intervention rates.
+
+H3: Disagreement-guided allocation provides additional benefit relative to the simple observable-risk comparator.
+
+H4: Improvements in hypoglycaemic exposure should be interpreted alongside TIR, severe hyperglycaemia, insulin exposure and episode completion.
+
+No formal non-inferiority claim will be made because a justified non-inferiority margin has not been established.
+
+### Frozen policies and calibration
+
+Use all 25 verified final EXP-1 checkpoints in their original five disjoint ensembles.
+
+No member exclusion, retraining or outcome-based checkpoint selection is permitted.
+
+Use the original EXP-2A score-collection run and completed EXP-2B calibration run:
+
+`20261214T133831811935Z`
+
+`20261214T145137767591Z`
+
+The complete set of 48 unique calibration candidates and 45 selected operating-point records remains frozen.
+
+Retain nominal 10% as the primary intervention operating point.
+
+No additional calibration search is performed.
+
+Residual validation intervention-rate mismatch is accepted as a methodological limitation rather than addressed through further candidate optimisation.
+
+### Held-out population and scenarios
+
+Held-out adults: adult#003 and adult#008.
+
+Held-out adolescents: adolescent#001–adolescent#010.
+
+Held-out children: child#001–child#010.
+
+Test scenario master seeds: 300000–300009.
+
+Gymnasium seed: 42.
+
+All experimental controllers receive matched patient/scenario combinations.
+
+Each episode has a planned horizon of 1440 simulated minutes and 480 controller decisions.
+
+The patient and scenario manifests remain unchanged.
+
+### Evaluation-only environment
+
+The original GlucoseControlEnv continues to permit only training and validation partitions.
+
+A separate HeldOutGlucoseEnv subclass selects the held-out patient partition while reusing the same simulator dynamics, observation history, action mapping, reward function and native transition implementation.
+
+Explicit patient and test scenario assignments are required for every held-out reset.
+
+The standard Gymnasium step interface is disabled in the held-out subclass.
+
+No model training or parameter updates occur during held-out evaluation.
+
+Before held-out execution, complete regression testing and validation-only full-day never-defer and always-defer equivalence checks.
+
+### Experimental conditions
+
+A: Predesignated first PPO member of each ensemble.
+
+B: Ungated ensemble mean.
+
+C: Disagreement-guided reference selection.
+
+D: Standalone privileged reference controller.
+
+F: Independent random reference selection.
+
+G: Observable-risk-guided reference selection.
+
+Systems B, C, F and G reuse identical learned-policy checkpoints within each ensemble.
+
+A versus B compares unequal total learned-policy training budgets and must not be presented as a compute-matched comparison.
+
+Evaluate all 48 frozen gate candidates, five A conditions, five B conditions and one D condition.
+
+The standalone reference is independent of ensemble membership and is evaluated once per patient/scenario combination.
+
+Reference outcomes may be joined to ensemble comparisons without treating the reused records as additional independent observations.
+
+### Planned evaluation workload
+
+Independent evaluation jobs: 59.
+
+Episodes per job: 220.
+
+Total planned episodes: 12980.
+
+Maximum planned simulator decisions: 6230400.
+
+Physiological termination may reduce realised decision counts.
+
+Each job retains its own immutable attempt directory, episode metrics, compressed step-level trajectories, provenance, completion status and output hashes.
+
+Failed or interrupted attempts are retained.
+
+An incomplete job may be retried using the identical original configuration. Completed jobs must not be replaced using outcome-based selection.
+
+### Random comparator
+
+Assign random gate seeds deterministically using the base seed 9101, ensemble identity, patient index in the frozen test population, scenario master seed and test-specific namespace 3303.
+
+Use a separate random-number generator from simulator random streams.
+
+Reuse the same random stream across probability settings within each matched ensemble/patient/scenario combination.
+
+Random decisions remain Bernoulli selections, not an exact episode intervention budget.
+
+### Primary outcome and contrast
+
+Primary episode-level outcome: observed TBR70 percentage.
+
+Primary contrast: C minus F at the nominal 10% operating points selected on validation.
+
+Negative differences favour disagreement-guided deferral.
+
+Calculate paired episode differences, average equally across the ten scenarios within each patient/ensemble combination, then average equally over patients and ensembles.
+
+Report held-out adults, adolescents and children separately.
+
+The primary scientific focus is the two shifted cohorts.
+
+Any optional combined estimate must weight cohorts explicitly and must not replace the individual cohort results.
+
+Report realised intervention-rate differences alongside every primary contrast.
+
+The validation feasibility tolerance of 2 percentage points is retained as a descriptive rate-comparability indicator, not a statistical equivalence margin.
+
+Do not exclude ensembles or patients because their rates fail this tolerance.
+
+The primary contrast measures frozen-policy performance and does not establish an equal-rate allocation effect when intervention rates differ.
+
+### Supporting outcomes and contrasts
+
+Supporting contrasts: C versus B, C versus G, B versus A, and descriptive comparison against D.
+
+Report TBR54, TIR, TAR180, TAR250, simulated BG variability, applied insulin exposure, episode completion, physiological termination, deferral rate and effective action-change rate.
+
+Retain the existing missing-horizon sensitivity bounds.
+
+Observed percentages and their full-horizon sensitivity bounds must accompany physiological termination results.
+
+For paired sensitivity contrasts, use lower-C minus upper-comparator and upper-C minus lower-comparator as extreme contrast bounds.
+
+These are missing-outcome sensitivity bounds, not statistical confidence intervals.
+
+### Statistical uncertainty
+
+For adolescent and child cohorts, calculate descriptive 95% percentile bootstrap intervals using crossed patient and ensemble resampling.
+
+Bootstrap replicates: 10000.
+
+Bootstrap RNG seed: 730077.
+
+Resample patient indices and independent ensemble indices independently with replacement.
+
+Preserve paired controller outcomes and average over the fixed common scenario bank before resampling.
+
+The resulting intervals are conditional on the selected scenario bank.
+
+The two held-out adults are analysed descriptively, with individual patient and ensemble results reported.
+
+Report the limited number of virtual patients and independent ensemble replicates.
+
+No time-step-level independence assumption is permitted.
+
+No formal multiplicity-adjusted significance or clinical-population inference is planned.
+
+### Secondary realised-rate comparison
+
+Evaluate the complete frozen candidate sweep.
+
+For each ensemble and cohort, calculate realised deferral rates and patient-equal mean outcomes.
+
+For the primary disagreement operating point and, secondarily, the remaining disagreement candidates, interpolate the random comparator outcome at the realised disagreement rate using the fixed random probability grid.
+
+Use piecewise linear interpolation between adjacent measured operating points only.
+
+Require a uniquely ordered, strictly increasing realised-rate relationship across the comparator probability grid for interpolation.
+
+Where duplicate rates, nonmonotonicity or missing common support make the comparison ambiguous, report the match as unavailable.
+
+Do not extrapolate or select operating points on the basis of held-out glucose outcomes.
+
+Apply analogous descriptive comparison against the observable-risk sweep where its threshold-ordered rate relationship permits unambiguous interpolation.
+
+Report the number of contributing ensembles and actual operating points.
+
+Interpolated comparisons are descriptive and do not represent observed trajectories under an exactly matched intervention budget.
+
+### Mechanistic analysis
+
+Use ungated ensemble trajectories only for score/event association.
+
+Define a 30-minute subsequent event window, corresponding to ten completed simulator intervals.
+
+Assess whether disagreement and observable-risk scores rank the occurrence of subsequent simulated BG below 70 mg/dL.
+
+For the incident-event analysis, exclude decision states already below 70 mg/dL using the preceding simulated BG interval, or initial BG for the first decision.
+
+Simulated BG is used only to define analysis labels, not as a controller input.
+
+Require a complete subsequent event window for the main association analysis and report the number of excluded incomplete windows.
+
+Report event prevalence and average precision separately by ensemble and cohort.
+
+Report score distributions and member action saturation.
+
+No claim of causal prediction, clinical risk calibration or validated epistemic uncertainty is permitted.
+
+### Representative trajectories
+
+For each cohort at the primary operating point, select paired C/F episodes with the largest TBR70 improvement, largest deterioration and median paired TBR70 difference.
+
+Resolve ties deterministically by ensemble ID, patient ID and scenario seed.
+
+Record the selected episode identities.
+
+Do not select only favourable examples.
+
+### Reproducibility and execution
+
+Frozen held-out configuration:
+
+`configs/exp_3_heldout.json`
+
+Implementation:
+
+`scripts/evaluate_heldout.py`
+
+Evaluation environment:
+
+`src/envs/heldout_env.py`
+
+Tests:
+
+`tests/test_heldout_design.py`
+
+`tests/test_heldout_env.py`
+
+The initial proposed execution uses three concurrent CPU evaluation workers with one PyTorch thread each, subject to available resources.
+
+Worker count does not change the frozen evaluation conditions.
+
+The authoritative evaluation index will be generated under:
+
+`results/processed/EXP-3/evaluation_index.json`
+
+The original learned-policy competence limitation and reference-controller privilege remain applicable throughout interpretation.
+
+Module-leader confirmation of the competence-gate deviation: [PENDING / record actual confirmation if obtained].
+
+EXP-3 results: [PENDING RUN].
+
+All experiments are restricted to virtual-patient simulation.

@@ -35,9 +35,10 @@ class GlucoseControlEnv(gym.Env):
             config["scenario_manifest"]
         )
 
-        if partition not in ("train", "validation"):
-            raise ValueError("Only development partitions are enabled")
-        self.patients = tuple(manifest[partition])
+        self.patients = self._partition_patients(
+            manifest,
+            partition,
+        )
         if not self.patients:
             raise ValueError("Empty patient partition")
 
@@ -101,6 +102,16 @@ class GlucoseControlEnv(gym.Env):
         self.last_step = None
         self.episode_finished = True
 
+
+    @staticmethod
+    def _partition_patients(manifest, partition):
+        if partition not in ("train", "validation"):
+            raise ValueError(
+                "Only development partitions are enabled"
+            )
+
+        return tuple(manifest[partition])
+    
     @staticmethod
     def derive_seeds(episode_seed):
         sequence = np.random.SeedSequence(episode_seed)

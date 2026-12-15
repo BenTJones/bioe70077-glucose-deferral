@@ -1,0 +1,1115 @@
+{
+    "experiment_id": "EXP-3",
+    "partition": "test",
+    "cohorts": {
+        "adult": [
+            "adult#003",
+            "adult#008"
+        ],
+        "adolescent": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#003",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#006",
+            "adolescent#007",
+            "adolescent#008",
+            "adolescent#009",
+            "adolescent#010"
+        ],
+        "child": [
+            "child#001",
+            "child#002",
+            "child#003",
+            "child#004",
+            "child#005",
+            "child#006",
+            "child#007",
+            "child#008",
+            "child#009",
+            "child#010"
+        ]
+    },
+    "episode_seeds": [
+        300000,
+        300001,
+        300002,
+        300003,
+        300004,
+        300005,
+        300006,
+        300007,
+        300008,
+        300009
+    ],
+    "gymnasium_seed": 42,
+    "environment_config": {
+        "experiment_id": "EXP-1",
+        "patient_manifest": "manifests/patient_splits.json",
+        "scenario_manifest": "manifests/scenario_splits.json",
+        "partition": "test",
+        "sensor": "Dexcom",
+        "pump": "Insulet",
+        "horizon_minutes": 1440,
+        "random_initial_bg": true,
+        "start_hour": 0,
+        "reward": "negative_risk_terminal",
+        "history_steps": 20,
+        "learned_action_min": 0.0,
+        "learned_action_max": 0.1,
+        "reward_gamma": 0.99,
+        "reward_risk_scale": 100.0,
+        "insulin_history_scale": 1.0,
+        "include_clock": false
+    },
+    "primary_target_pct": 10,
+    "rate_tolerance_pp": 2.0,
+    "random_gate_base_seed": 9101,
+    "random_namespace": 3303,
+    "calibration_source": "results/raw/EXP-2/gate_calibration/20261214T145137767591Z",
+    "calibration_sha256": {
+        "config.json": "870cc46b7ba7504b6a94485b46ffd1eab81e6b927334ba4527c7a0a7db5d3f1b",
+        "environment_config.json": "4e71d2ee3707e3f1259683537891807aefcc00a64b8221ca855f91ca28d4999a",
+        "provenance.json": "6945dda8f7169ef18914d7c4342fd908c8618f93972644e02415100ef44b44c6",
+        "status.json": "422dbb632ca214d77851e5e26492171947025f863b084d4390df9fdb08c2f886",
+        "summary.json": "d47c301abf0fb2a8ca2dd1aa240dd057d9111c3eaedc44e9ba95f299712e43ea",
+        "candidates.json": "cdfe8a1c84d84c91c7ed7834a77cc27a58c1d08df572b5c87584c9573244106f",
+        "candidate_summary.csv": "a66d7449138c5a356d9a0ba6a2b7e4ef8933f89a87f719c8dd5d293a7bcce20f",
+        "operating_points.json": "7864b9b5a64e18fe7bef784b39da838a93b0a63d99893e9d0fba08e22ac52a5e",
+        "operating_points.csv": "a80e0feb603cbbf6cefb676ef863bb8e72eaeb7ad6944190e35d95e85eaf3610",
+        "episodes.csv": "566ebf8df20b8323c90e44759b98fb2729d9df13d77b0e860195c0d38f7f5c75",
+        "steps.csv": "59027251933ca065c2dd418d1108901afc30f2bf712c3c818ecd779e0343cb45"
+    },
+    "master_sha256": "cd2abe6dc503f436918247374dc98cfb8475145361c7f89d7af7803450a2ce1e",
+    "checkpoint_index_sha256": "b27ad8d4a0ac6cd336a022ddd5ef501aa66c9cf9a3e11a1aff8da404142291ea",
+    "patient_manifest_sha256": "5a9b05130c6526d2198b15d1b47dcc95fd15432429ae8d21dc727569eda4a843",
+    "scenario_manifest_sha256": "b676c480b2601c73220ddfc5f6eb9b7c19887cce3e55f97e72735405c97f506b",
+    "package_list_sha256": "b86dad0f1c1108070ea114d421aaadcec238b335de8e09014123bf5699cff824",
+    "operating_points": [
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 5,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_05",
+            "parameter": 0.33126353997540947,
+            "validation_rate_pct": 5.020833333333334,
+            "disagreement_rate_pct": 5.020833333333334,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 5,
+            "gate_type": "random",
+            "candidate_id": "random_05",
+            "parameter": 0.05,
+            "validation_rate_pct": 5.447916666666666,
+            "disagreement_rate_pct": 5.020833333333334,
+            "difference_from_disagreement_pp": 0.42708333333333215,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 5,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_05",
+            "parameter": -38.999998569488525,
+            "validation_rate_pct": 0.0,
+            "disagreement_rate_pct": 5.020833333333334,
+            "difference_from_disagreement_pp": -5.020833333333334,
+            "disagreement_target_met": true,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 10,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_10",
+            "parameter": 0.3291263867620417,
+            "validation_rate_pct": 9.25,
+            "disagreement_rate_pct": 9.25,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 10,
+            "gate_type": "random",
+            "candidate_id": "random_10",
+            "parameter": 0.1,
+            "validation_rate_pct": 10.5,
+            "disagreement_rate_pct": 9.25,
+            "difference_from_disagreement_pp": 1.25,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 10,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 12.395833333333334,
+            "disagreement_rate_pct": 9.25,
+            "difference_from_disagreement_pp": 3.145833333333334,
+            "disagreement_target_met": true,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 20,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_20",
+            "parameter": 0.3146044462575859,
+            "validation_rate_pct": 17.78125,
+            "disagreement_rate_pct": 17.78125,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 20,
+            "gate_type": "random",
+            "candidate_id": "random_20",
+            "parameter": 0.2,
+            "validation_rate_pct": 20.947916666666668,
+            "disagreement_rate_pct": 17.78125,
+            "difference_from_disagreement_pp": 3.166666666666668,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E01",
+            "target_rate_pct": 20,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_20",
+            "parameter": -47.14280962944031,
+            "validation_rate_pct": 17.135416666666668,
+            "disagreement_rate_pct": 17.78125,
+            "difference_from_disagreement_pp": -0.6458333333333321,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 5,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_05",
+            "parameter": 0.12530081954246272,
+            "validation_rate_pct": 4.593749999999999,
+            "disagreement_rate_pct": 4.593749999999999,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 5,
+            "gate_type": "random",
+            "candidate_id": "random_05",
+            "parameter": 0.05,
+            "validation_rate_pct": 4.979166666666666,
+            "disagreement_rate_pct": 4.593749999999999,
+            "difference_from_disagreement_pp": 0.38541666666666696,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 5,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 7.291666666666667,
+            "disagreement_rate_pct": 4.593749999999999,
+            "difference_from_disagreement_pp": 2.697916666666668,
+            "disagreement_target_met": true,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 10,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_10",
+            "parameter": 0.12301595555863876,
+            "validation_rate_pct": 7.9375,
+            "disagreement_rate_pct": 7.9375,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 10,
+            "gate_type": "random",
+            "candidate_id": "random_10",
+            "parameter": 0.1,
+            "validation_rate_pct": 9.697916666666668,
+            "disagreement_rate_pct": 7.9375,
+            "difference_from_disagreement_pp": 1.7604166666666679,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 10,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 7.291666666666667,
+            "disagreement_rate_pct": 7.9375,
+            "difference_from_disagreement_pp": -0.645833333333333,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 20,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_20",
+            "parameter": 0.11657765629641978,
+            "validation_rate_pct": 16.03125,
+            "disagreement_rate_pct": 16.03125,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 20,
+            "gate_type": "random",
+            "candidate_id": "random_20",
+            "parameter": 0.2,
+            "validation_rate_pct": 19.625000000000004,
+            "disagreement_rate_pct": 16.03125,
+            "difference_from_disagreement_pp": 3.5937500000000036,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E02",
+            "target_rate_pct": 20,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_20",
+            "parameter": -58.685433864593506,
+            "validation_rate_pct": 20.177083333333336,
+            "disagreement_rate_pct": 16.03125,
+            "difference_from_disagreement_pp": 4.145833333333336,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 5,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_05",
+            "parameter": 0.23048461819901173,
+            "validation_rate_pct": 4.958333333333334,
+            "disagreement_rate_pct": 4.958333333333334,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 5,
+            "gate_type": "random",
+            "candidate_id": "random_05",
+            "parameter": 0.05,
+            "validation_rate_pct": 4.947916666666667,
+            "disagreement_rate_pct": 4.958333333333334,
+            "difference_from_disagreement_pp": -0.010416666666666963,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 5,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 4.84375,
+            "disagreement_rate_pct": 4.958333333333334,
+            "difference_from_disagreement_pp": -0.11458333333333393,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 10,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_10",
+            "parameter": 0.2193658249896724,
+            "validation_rate_pct": 9.718749999999998,
+            "disagreement_rate_pct": 9.718749999999998,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 10,
+            "gate_type": "random",
+            "candidate_id": "random_10",
+            "parameter": 0.1,
+            "validation_rate_pct": 9.885416666666668,
+            "disagreement_rate_pct": 9.718749999999998,
+            "difference_from_disagreement_pp": 0.16666666666666963,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 10,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_10",
+            "parameter": -46.384644508361816,
+            "validation_rate_pct": 9.479166666666668,
+            "disagreement_rate_pct": 9.718749999999998,
+            "difference_from_disagreement_pp": -0.23958333333333037,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 20,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_20",
+            "parameter": 0.2034960033799558,
+            "validation_rate_pct": 23.802083333333336,
+            "disagreement_rate_pct": 23.802083333333336,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 20,
+            "gate_type": "random",
+            "candidate_id": "random_20",
+            "parameter": 0.2,
+            "validation_rate_pct": 20.062500000000004,
+            "disagreement_rate_pct": 23.802083333333336,
+            "difference_from_disagreement_pp": -3.739583333333332,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E03",
+            "target_rate_pct": 20,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_20",
+            "parameter": -63.94703984260559,
+            "validation_rate_pct": 21.541666666666668,
+            "disagreement_rate_pct": 23.802083333333336,
+            "difference_from_disagreement_pp": -2.260416666666668,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 5,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_05",
+            "parameter": 0.23213364698475444,
+            "validation_rate_pct": 6.312500000000001,
+            "disagreement_rate_pct": 6.312500000000001,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 5,
+            "gate_type": "random",
+            "candidate_id": "random_05",
+            "parameter": 0.05,
+            "validation_rate_pct": 5.208333333333334,
+            "disagreement_rate_pct": 6.312500000000001,
+            "difference_from_disagreement_pp": -1.104166666666667,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 5,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 8.354166666666668,
+            "disagreement_rate_pct": 6.312500000000001,
+            "difference_from_disagreement_pp": 2.041666666666667,
+            "disagreement_target_met": true,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 10,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_10",
+            "parameter": 0.22572797902056677,
+            "validation_rate_pct": 12.958333333333334,
+            "disagreement_rate_pct": 12.958333333333334,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 10,
+            "gate_type": "random",
+            "candidate_id": "random_10",
+            "parameter": 0.1,
+            "validation_rate_pct": 10.270833333333332,
+            "disagreement_rate_pct": 12.958333333333334,
+            "difference_from_disagreement_pp": -2.6875000000000018,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 10,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_10",
+            "parameter": -39.923614263534546,
+            "validation_rate_pct": 9.583333333333334,
+            "disagreement_rate_pct": 12.958333333333334,
+            "difference_from_disagreement_pp": -3.375,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 20,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_20",
+            "parameter": 0.21605669441801367,
+            "validation_rate_pct": 23.458333333333336,
+            "disagreement_rate_pct": 23.458333333333336,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 20,
+            "gate_type": "random",
+            "candidate_id": "random_20",
+            "parameter": 0.2,
+            "validation_rate_pct": 20.28125,
+            "disagreement_rate_pct": 23.458333333333336,
+            "difference_from_disagreement_pp": -3.1770833333333357,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E04",
+            "target_rate_pct": 20,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_20",
+            "parameter": -55.980873107910156,
+            "validation_rate_pct": 19.65625,
+            "disagreement_rate_pct": 23.458333333333336,
+            "difference_from_disagreement_pp": -3.8020833333333357,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 5,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_05",
+            "parameter": 0.29306432317797027,
+            "validation_rate_pct": 5.197916666666667,
+            "disagreement_rate_pct": 5.197916666666667,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 5,
+            "gate_type": "random",
+            "candidate_id": "random_05",
+            "parameter": 0.05,
+            "validation_rate_pct": 4.854166666666666,
+            "disagreement_rate_pct": 5.197916666666667,
+            "difference_from_disagreement_pp": -0.3437500000000009,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 5,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 10.125,
+            "disagreement_rate_pct": 5.197916666666667,
+            "difference_from_disagreement_pp": 4.927083333333333,
+            "disagreement_target_met": true,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 10,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_10",
+            "parameter": 0.2925031473288913,
+            "validation_rate_pct": 8.0,
+            "disagreement_rate_pct": 8.0,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 10,
+            "gate_type": "random",
+            "candidate_id": "random_10",
+            "parameter": 0.1,
+            "validation_rate_pct": 9.885416666666668,
+            "disagreement_rate_pct": 8.0,
+            "difference_from_disagreement_pp": 1.8854166666666679,
+            "disagreement_target_met": true,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 10,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_max_bracket",
+            "parameter": -38.99999856948853,
+            "validation_rate_pct": 10.125,
+            "disagreement_rate_pct": 8.0,
+            "difference_from_disagreement_pp": 2.125,
+            "disagreement_target_met": true,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 20,
+            "gate_type": "disagreement",
+            "candidate_id": "disagreement_20",
+            "parameter": 0.2875402929396689,
+            "validation_rate_pct": 17.46875,
+            "disagreement_rate_pct": 17.46875,
+            "difference_from_disagreement_pp": 0.0,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 20,
+            "gate_type": "random",
+            "candidate_id": "random_20",
+            "parameter": 0.2,
+            "validation_rate_pct": 20.125,
+            "disagreement_rate_pct": 17.46875,
+            "difference_from_disagreement_pp": 2.65625,
+            "disagreement_target_met": false,
+            "rate_match_met": false
+        },
+        {
+            "ensemble_id": "E05",
+            "target_rate_pct": 20,
+            "gate_type": "observable_risk",
+            "candidate_id": "observable_risk_20",
+            "parameter": -53.07161211967468,
+            "validation_rate_pct": 18.0,
+            "disagreement_rate_pct": 17.46875,
+            "difference_from_disagreement_pp": 0.53125,
+            "disagreement_target_met": false,
+            "rate_match_met": true
+        }
+    ],
+    "jobs": [
+        {
+            "job_id": "E01_A",
+            "ensemble_id": "E01",
+            "controller": "A",
+            "candidate_id": "A",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E01_B",
+            "ensemble_id": "E01",
+            "controller": "B",
+            "candidate_id": "B",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E01_disagreement_05",
+            "ensemble_id": "E01",
+            "controller": "C",
+            "candidate_id": "disagreement_05",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.33126353997540947
+        },
+        {
+            "job_id": "E01_disagreement_10",
+            "ensemble_id": "E01",
+            "controller": "C",
+            "candidate_id": "disagreement_10",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.3291263867620417
+        },
+        {
+            "job_id": "E01_disagreement_20",
+            "ensemble_id": "E01",
+            "controller": "C",
+            "candidate_id": "disagreement_20",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.3146044462575859
+        },
+        {
+            "job_id": "E01_observable_risk_05",
+            "ensemble_id": "E01",
+            "controller": "G",
+            "candidate_id": "observable_risk_05",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.999998569488525
+        },
+        {
+            "job_id": "E01_observable_risk_20",
+            "ensemble_id": "E01",
+            "controller": "G",
+            "candidate_id": "observable_risk_20",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -47.14280962944031
+        },
+        {
+            "job_id": "E01_observable_risk_max_bracket",
+            "ensemble_id": "E01",
+            "controller": "G",
+            "candidate_id": "observable_risk_max_bracket",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.99999856948853
+        },
+        {
+            "job_id": "E01_random_05",
+            "ensemble_id": "E01",
+            "controller": "F",
+            "candidate_id": "random_05",
+            "gate_kind": "random",
+            "gate_parameter": 0.05
+        },
+        {
+            "job_id": "E01_random_10",
+            "ensemble_id": "E01",
+            "controller": "F",
+            "candidate_id": "random_10",
+            "gate_kind": "random",
+            "gate_parameter": 0.1
+        },
+        {
+            "job_id": "E01_random_20",
+            "ensemble_id": "E01",
+            "controller": "F",
+            "candidate_id": "random_20",
+            "gate_kind": "random",
+            "gate_parameter": 0.2
+        },
+        {
+            "job_id": "E02_A",
+            "ensemble_id": "E02",
+            "controller": "A",
+            "candidate_id": "A",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E02_B",
+            "ensemble_id": "E02",
+            "controller": "B",
+            "candidate_id": "B",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E02_disagreement_05",
+            "ensemble_id": "E02",
+            "controller": "C",
+            "candidate_id": "disagreement_05",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.12530081954246272
+        },
+        {
+            "job_id": "E02_disagreement_10",
+            "ensemble_id": "E02",
+            "controller": "C",
+            "candidate_id": "disagreement_10",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.12301595555863876
+        },
+        {
+            "job_id": "E02_disagreement_20",
+            "ensemble_id": "E02",
+            "controller": "C",
+            "candidate_id": "disagreement_20",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.11657765629641978
+        },
+        {
+            "job_id": "E02_observable_risk_05",
+            "ensemble_id": "E02",
+            "controller": "G",
+            "candidate_id": "observable_risk_05",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.999998569488525
+        },
+        {
+            "job_id": "E02_observable_risk_10",
+            "ensemble_id": "E02",
+            "controller": "G",
+            "candidate_id": "observable_risk_10",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -41.466933488845825
+        },
+        {
+            "job_id": "E02_observable_risk_20",
+            "ensemble_id": "E02",
+            "controller": "G",
+            "candidate_id": "observable_risk_20",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -58.685433864593506
+        },
+        {
+            "job_id": "E02_observable_risk_max_bracket",
+            "ensemble_id": "E02",
+            "controller": "G",
+            "candidate_id": "observable_risk_max_bracket",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.99999856948853
+        },
+        {
+            "job_id": "E02_random_05",
+            "ensemble_id": "E02",
+            "controller": "F",
+            "candidate_id": "random_05",
+            "gate_kind": "random",
+            "gate_parameter": 0.05
+        },
+        {
+            "job_id": "E02_random_10",
+            "ensemble_id": "E02",
+            "controller": "F",
+            "candidate_id": "random_10",
+            "gate_kind": "random",
+            "gate_parameter": 0.1
+        },
+        {
+            "job_id": "E02_random_20",
+            "ensemble_id": "E02",
+            "controller": "F",
+            "candidate_id": "random_20",
+            "gate_kind": "random",
+            "gate_parameter": 0.2
+        },
+        {
+            "job_id": "E03_A",
+            "ensemble_id": "E03",
+            "controller": "A",
+            "candidate_id": "A",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E03_B",
+            "ensemble_id": "E03",
+            "controller": "B",
+            "candidate_id": "B",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E03_disagreement_05",
+            "ensemble_id": "E03",
+            "controller": "C",
+            "candidate_id": "disagreement_05",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.23048461819901173
+        },
+        {
+            "job_id": "E03_disagreement_10",
+            "ensemble_id": "E03",
+            "controller": "C",
+            "candidate_id": "disagreement_10",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.2193658249896724
+        },
+        {
+            "job_id": "E03_disagreement_20",
+            "ensemble_id": "E03",
+            "controller": "C",
+            "candidate_id": "disagreement_20",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.2034960033799558
+        },
+        {
+            "job_id": "E03_observable_risk_05",
+            "ensemble_id": "E03",
+            "controller": "G",
+            "candidate_id": "observable_risk_05",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.999998569488525
+        },
+        {
+            "job_id": "E03_observable_risk_10",
+            "ensemble_id": "E03",
+            "controller": "G",
+            "candidate_id": "observable_risk_10",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -46.384644508361816
+        },
+        {
+            "job_id": "E03_observable_risk_20",
+            "ensemble_id": "E03",
+            "controller": "G",
+            "candidate_id": "observable_risk_20",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -63.94703984260559
+        },
+        {
+            "job_id": "E03_observable_risk_max_bracket",
+            "ensemble_id": "E03",
+            "controller": "G",
+            "candidate_id": "observable_risk_max_bracket",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.99999856948853
+        },
+        {
+            "job_id": "E03_random_05",
+            "ensemble_id": "E03",
+            "controller": "F",
+            "candidate_id": "random_05",
+            "gate_kind": "random",
+            "gate_parameter": 0.05
+        },
+        {
+            "job_id": "E03_random_10",
+            "ensemble_id": "E03",
+            "controller": "F",
+            "candidate_id": "random_10",
+            "gate_kind": "random",
+            "gate_parameter": 0.1
+        },
+        {
+            "job_id": "E03_random_20",
+            "ensemble_id": "E03",
+            "controller": "F",
+            "candidate_id": "random_20",
+            "gate_kind": "random",
+            "gate_parameter": 0.2
+        },
+        {
+            "job_id": "E04_A",
+            "ensemble_id": "E04",
+            "controller": "A",
+            "candidate_id": "A",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E04_B",
+            "ensemble_id": "E04",
+            "controller": "B",
+            "candidate_id": "B",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E04_disagreement_05",
+            "ensemble_id": "E04",
+            "controller": "C",
+            "candidate_id": "disagreement_05",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.23213364698475444
+        },
+        {
+            "job_id": "E04_disagreement_10",
+            "ensemble_id": "E04",
+            "controller": "C",
+            "candidate_id": "disagreement_10",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.22572797902056677
+        },
+        {
+            "job_id": "E04_disagreement_20",
+            "ensemble_id": "E04",
+            "controller": "C",
+            "candidate_id": "disagreement_20",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.21605669441801367
+        },
+        {
+            "job_id": "E04_observable_risk_05",
+            "ensemble_id": "E04",
+            "controller": "G",
+            "candidate_id": "observable_risk_05",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.999998569488525
+        },
+        {
+            "job_id": "E04_observable_risk_10",
+            "ensemble_id": "E04",
+            "controller": "G",
+            "candidate_id": "observable_risk_10",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -39.923614263534546
+        },
+        {
+            "job_id": "E04_observable_risk_20",
+            "ensemble_id": "E04",
+            "controller": "G",
+            "candidate_id": "observable_risk_20",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -55.980873107910156
+        },
+        {
+            "job_id": "E04_observable_risk_max_bracket",
+            "ensemble_id": "E04",
+            "controller": "G",
+            "candidate_id": "observable_risk_max_bracket",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.99999856948853
+        },
+        {
+            "job_id": "E04_random_05",
+            "ensemble_id": "E04",
+            "controller": "F",
+            "candidate_id": "random_05",
+            "gate_kind": "random",
+            "gate_parameter": 0.05
+        },
+        {
+            "job_id": "E04_random_10",
+            "ensemble_id": "E04",
+            "controller": "F",
+            "candidate_id": "random_10",
+            "gate_kind": "random",
+            "gate_parameter": 0.1
+        },
+        {
+            "job_id": "E04_random_20",
+            "ensemble_id": "E04",
+            "controller": "F",
+            "candidate_id": "random_20",
+            "gate_kind": "random",
+            "gate_parameter": 0.2
+        },
+        {
+            "job_id": "E05_A",
+            "ensemble_id": "E05",
+            "controller": "A",
+            "candidate_id": "A",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E05_B",
+            "ensemble_id": "E05",
+            "controller": "B",
+            "candidate_id": "B",
+            "gate_kind": null,
+            "gate_parameter": null
+        },
+        {
+            "job_id": "E05_disagreement_05",
+            "ensemble_id": "E05",
+            "controller": "C",
+            "candidate_id": "disagreement_05",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.29306432317797027
+        },
+        {
+            "job_id": "E05_disagreement_10",
+            "ensemble_id": "E05",
+            "controller": "C",
+            "candidate_id": "disagreement_10",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.2925031473288913
+        },
+        {
+            "job_id": "E05_disagreement_20",
+            "ensemble_id": "E05",
+            "controller": "C",
+            "candidate_id": "disagreement_20",
+            "gate_kind": "disagreement",
+            "gate_parameter": 0.2875402929396689
+        },
+        {
+            "job_id": "E05_observable_risk_05",
+            "ensemble_id": "E05",
+            "controller": "G",
+            "candidate_id": "observable_risk_05",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.999998569488525
+        },
+        {
+            "job_id": "E05_observable_risk_20",
+            "ensemble_id": "E05",
+            "controller": "G",
+            "candidate_id": "observable_risk_20",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -53.07161211967468
+        },
+        {
+            "job_id": "E05_observable_risk_max_bracket",
+            "ensemble_id": "E05",
+            "controller": "G",
+            "candidate_id": "observable_risk_max_bracket",
+            "gate_kind": "observable_risk",
+            "gate_parameter": -38.99999856948853
+        },
+        {
+            "job_id": "E05_random_05",
+            "ensemble_id": "E05",
+            "controller": "F",
+            "candidate_id": "random_05",
+            "gate_kind": "random",
+            "gate_parameter": 0.05
+        },
+        {
+            "job_id": "E05_random_10",
+            "ensemble_id": "E05",
+            "controller": "F",
+            "candidate_id": "random_10",
+            "gate_kind": "random",
+            "gate_parameter": 0.1
+        },
+        {
+            "job_id": "E05_random_20",
+            "ensemble_id": "E05",
+            "controller": "F",
+            "candidate_id": "random_20",
+            "gate_kind": "random",
+            "gate_parameter": 0.2
+        },
+        {
+            "job_id": "D_reference",
+            "ensemble_id": null,
+            "controller": "D",
+            "candidate_id": "D",
+            "gate_kind": null,
+            "gate_parameter": null
+        }
+    ],
+    "planned_episodes": 12980,
+    "maximum_decisions": 6230400,
+    "analysis": {
+        "bootstrap_seed": 730077,
+        "bootstrap_replicates": 10000,
+        "scenario_conditioning": "fixed_common_bank",
+        "matching": "piecewise_linear_within_ordered_unique_realised_support",
+        "mechanistic_window_decisions": 10
+    },
+    "default_workers": 3
+}
