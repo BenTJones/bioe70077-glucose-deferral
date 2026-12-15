@@ -4163,12 +4163,8 @@ The proposed recovery must:
 - Use a separate experiment identifier and protocol amendment.
 - Treat any further experiments involving previously inspected held-out patients as follow-up analyses, not independent untouched confirmation.
 
-Proposed go/no-go date: 22 December 2026.
-
 No new recovery configuration or training run has yet been approved.
 
 Baseline-recovery results: [PENDING].
-
-Module-leader confirmation of the baseline competence deviation: [PENDING].
 
 The immediate priority remains completion of the original mechanistic analysis and the research paper's methodological foundation.

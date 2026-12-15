@@ -1,0 +1,9 @@
+{
+  "evaluation_commit": "d312898cf6b9606e7fa133319f2cfc61202167e0",
+  "config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+  "partition": "validation",
+  "episodes": 8,
+  "decisions": 3840,
+  "runtime_seconds": 40.5862741000019,
+  "equivalence_passed": true
+}

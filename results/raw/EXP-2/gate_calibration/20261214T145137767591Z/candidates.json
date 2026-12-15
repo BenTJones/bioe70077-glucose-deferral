@@ -1,0 +1,474 @@
+[
+  {
+    "ensemble_id": "E01",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_05",
+    "parameter": 0.33126353997540947,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_10",
+    "parameter": 0.3291263867620417,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_20",
+    "parameter": 0.3146044462575859,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_05",
+    "parameter": -38.999998569488525,
+    "nominal_targets_pct": [
+      5,
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_20",
+    "parameter": -47.14280962944031,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_max_bracket",
+    "parameter": -38.99999856948853,
+    "nominal_targets_pct": [],
+    "source": "strict_threshold_tie_bracket"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "random",
+    "candidate_id": "random_05",
+    "parameter": 0.05,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "random",
+    "candidate_id": "random_10",
+    "parameter": 0.1,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E01",
+    "gate_type": "random",
+    "candidate_id": "random_20",
+    "parameter": 0.2,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_05",
+    "parameter": 0.12530081954246272,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_10",
+    "parameter": 0.12301595555863876,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_20",
+    "parameter": 0.11657765629641978,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_05",
+    "parameter": -38.999998569488525,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_10",
+    "parameter": -41.466933488845825,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_20",
+    "parameter": -58.685433864593506,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_max_bracket",
+    "parameter": -38.99999856948853,
+    "nominal_targets_pct": [],
+    "source": "strict_threshold_tie_bracket"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "random",
+    "candidate_id": "random_05",
+    "parameter": 0.05,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "random",
+    "candidate_id": "random_10",
+    "parameter": 0.1,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E02",
+    "gate_type": "random",
+    "candidate_id": "random_20",
+    "parameter": 0.2,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_05",
+    "parameter": 0.23048461819901173,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_10",
+    "parameter": 0.2193658249896724,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_20",
+    "parameter": 0.2034960033799558,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_05",
+    "parameter": -38.999998569488525,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_10",
+    "parameter": -46.384644508361816,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_20",
+    "parameter": -63.94703984260559,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_max_bracket",
+    "parameter": -38.99999856948853,
+    "nominal_targets_pct": [],
+    "source": "strict_threshold_tie_bracket"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "random",
+    "candidate_id": "random_05",
+    "parameter": 0.05,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "random",
+    "candidate_id": "random_10",
+    "parameter": 0.1,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E03",
+    "gate_type": "random",
+    "candidate_id": "random_20",
+    "parameter": 0.2,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_05",
+    "parameter": 0.23213364698475444,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_10",
+    "parameter": 0.22572797902056677,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_20",
+    "parameter": 0.21605669441801367,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_05",
+    "parameter": -38.999998569488525,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_10",
+    "parameter": -39.923614263534546,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_20",
+    "parameter": -55.980873107910156,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_max_bracket",
+    "parameter": -38.99999856948853,
+    "nominal_targets_pct": [],
+    "source": "strict_threshold_tie_bracket"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "random",
+    "candidate_id": "random_05",
+    "parameter": 0.05,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "random",
+    "candidate_id": "random_10",
+    "parameter": 0.1,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E04",
+    "gate_type": "random",
+    "candidate_id": "random_20",
+    "parameter": 0.2,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_05",
+    "parameter": 0.29306432317797027,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_10",
+    "parameter": 0.2925031473288913,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "disagreement",
+    "candidate_id": "disagreement_20",
+    "parameter": 0.2875402929396689,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_05",
+    "parameter": -38.999998569488525,
+    "nominal_targets_pct": [
+      5,
+      10
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_20",
+    "parameter": -53.07161211967468,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "ungated_quantile"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "observable_risk",
+    "candidate_id": "observable_risk_max_bracket",
+    "parameter": -38.99999856948853,
+    "nominal_targets_pct": [],
+    "source": "strict_threshold_tie_bracket"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "random",
+    "candidate_id": "random_05",
+    "parameter": 0.05,
+    "nominal_targets_pct": [
+      5
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "random",
+    "candidate_id": "random_10",
+    "parameter": 0.1,
+    "nominal_targets_pct": [
+      10
+    ],
+    "source": "fixed_probability_grid"
+  },
+  {
+    "ensemble_id": "E05",
+    "gate_type": "random",
+    "candidate_id": "random_20",
+    "parameter": 0.2,
+    "nominal_targets_pct": [
+      20
+    ],
+    "source": "fixed_probability_grid"
+  }
+]

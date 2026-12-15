@@ -1,0 +1,33 @@
+{
+  "experiment_id": "EXP-2B",
+  "source_run": "results/raw/EXP-2/score_collection/20261214T133831811935Z",
+  "partition": "validation",
+  "patients": [
+    "adult#004",
+    "adult#005"
+  ],
+  "episode_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004,
+    200005,
+    200006,
+    200007,
+    200008,
+    200009
+  ],
+  "gymnasium_seed": 42,
+  "target_rates_pct": [
+    5,
+    10,
+    20
+  ],
+  "primary_target_pct": 10,
+  "rate_tolerance_pp": 2.0,
+  "random_gate_base_seed": 9101,
+  "selection_rule": "nearest_C_to_target_then_F_G_to_C_rate",
+  "tie_rule": "strict_greater_than_with_maximum_bracket",
+  "output_directory": "results/raw/EXP-2/gate_calibration"
+}

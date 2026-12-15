@@ -1,0 +1,19 @@
+{
+  "job": {
+    "job_id": "E03_random_05",
+    "ensemble_id": "E03",
+    "controller": "F",
+    "candidate_id": "random_05",
+    "gate_kind": "random",
+    "gate_parameter": 0.05
+  },
+  "episodes": 220,
+  "decisions": 73845,
+  "terminated": 99,
+  "runtime_seconds": 962.4191650000284,
+  "files_sha256": {
+    "episodes.csv": "8454644428e22d7e6b6071bc5a58f8fedd1524d72382c258a44aab713f7787d3",
+    "steps.csv.gz": "2b6aa6c7cce6ee13b3097d7a36a51222e0c9cb7161a49e2fefdd06ce3704acc0",
+    "provenance.json": "9396aa971d7644d7ef6da3fa53bd67c512020b7f51f0cce9ced4bb1eaecd0e16"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-2A",
+  "checkpoint_index": "results/processed/EXP-1/checkpoint_index.json",
+  "partition": "validation",
+  "patients": [
+    "adult#004",
+    "adult#005"
+  ],
+  "episode_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004,
+    200005,
+    200006,
+    200007,
+    200008,
+    200009
+  ],
+  "gymnasium_seed": 42,
+  "target_rates_pct": [
+    5,
+    10,
+    20
+  ],
+  "primary_target_pct": 10,
+  "weighting": "equal_patient_equal_episode_equal_step_within_episode",
+  "quantile_rule": "weighted_inverse_cdf_strict_greater_than",
+  "output_directory": "results/raw/EXP-2/score_collection"
+}

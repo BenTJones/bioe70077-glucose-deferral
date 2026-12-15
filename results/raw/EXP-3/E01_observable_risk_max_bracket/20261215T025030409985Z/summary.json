@@ -1,0 +1,19 @@
+{
+  "job": {
+    "job_id": "E01_observable_risk_max_bracket",
+    "ensemble_id": "E01",
+    "controller": "G",
+    "candidate_id": "observable_risk_max_bracket",
+    "gate_kind": "observable_risk",
+    "gate_parameter": -38.99999856948853
+  },
+  "episodes": 220,
+  "decisions": 65336,
+  "terminated": 144,
+  "runtime_seconds": 855.1189392999804,
+  "files_sha256": {
+    "episodes.csv": "f52de632d86491262aea0755fcbd585e965213cbdfb4727210978010240388cb",
+    "steps.csv.gz": "cceb63bd8ee5657fd2a109564f8aace8f5b64b464c06ee42de011e11af7562e2",
+    "provenance.json": "7892353d455983bb84cf25696d2c6f4df47a74c818705c797a09a2cf06f2348a"
+  }
+}

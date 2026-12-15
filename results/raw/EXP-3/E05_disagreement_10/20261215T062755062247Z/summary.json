@@ -1,0 +1,19 @@
+{
+  "job": {
+    "job_id": "E05_disagreement_10",
+    "ensemble_id": "E05",
+    "controller": "C",
+    "candidate_id": "disagreement_10",
+    "gate_kind": "disagreement",
+    "gate_parameter": 0.2925031473288913
+  },
+  "episodes": 220,
+  "decisions": 65676,
+  "terminated": 132,
+  "runtime_seconds": 897.2666307000327,
+  "files_sha256": {
+    "episodes.csv": "97fa84c020374b3b13788bead01188888bab39e45ef9fa9ad2d3da8caaf212fe",
+    "steps.csv.gz": "41eb15355f20ee07aad796cc28964f1218ac4d9126eb564a3c370058b103a74f",
+    "provenance.json": "35fae40a14e83d750584dd382410d02f630eb5300eb7496a08f5a57d0e83f8a8"
+  }
+}

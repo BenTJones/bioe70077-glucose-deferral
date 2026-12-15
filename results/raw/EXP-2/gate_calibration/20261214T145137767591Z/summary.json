@@ -1,0 +1,9 @@
+{
+  "evaluation_id": "20261214T145137767591Z",
+  "partition": "validation",
+  "candidates": 48,
+  "episodes": 960,
+  "decisions": 460800,
+  "operating_points": 45,
+  "runtime_seconds": 7523.815746699984
+}

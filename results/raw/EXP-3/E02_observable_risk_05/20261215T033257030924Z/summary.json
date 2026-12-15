@@ -1,0 +1,19 @@
+{
+  "job": {
+    "job_id": "E02_observable_risk_05",
+    "ensemble_id": "E02",
+    "controller": "G",
+    "candidate_id": "observable_risk_05",
+    "gate_kind": "observable_risk",
+    "gate_parameter": -38.999998569488525
+  },
+  "episodes": 220,
+  "decisions": 65538,
+  "terminated": 119,
+  "runtime_seconds": 840.8960698000155,
+  "files_sha256": {
+    "episodes.csv": "8e49e5ae02aa7c1033f0b428e97349f192c6fa2c00116f9ae7f08f41e9ee0268",
+    "steps.csv.gz": "4c24b467694494dfd06f3252453c1de91ec74c0f808b6282be4d5a9eaeb8cc65",
+    "provenance.json": "4312ed80f6206a1a3b868c610a030926dd4d10385a11fc2541dd35a60b4d1b03"
+  }
+}

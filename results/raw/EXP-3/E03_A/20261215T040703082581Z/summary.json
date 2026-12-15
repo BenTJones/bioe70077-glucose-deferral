@@ -1,0 +1,19 @@
+{
+  "job": {
+    "job_id": "E03_A",
+    "ensemble_id": "E03",
+    "controller": "A",
+    "candidate_id": "A",
+    "gate_kind": null,
+    "gate_parameter": null
+  },
+  "episodes": 220,
+  "decisions": 59650,
+  "terminated": 141,
+  "runtime_seconds": 666.2579798000224,
+  "files_sha256": {
+    "episodes.csv": "e1e7ac75dc87c35b4396db94ed0df00f0dd9772c8c15af4cfc69e91a94da330c",
+    "steps.csv.gz": "fbc285d310338555c96faa74260a92ecdb3307a91c41bb25501957925936300b",
+    "provenance.json": "197f7b0407a586d591c3fe527b38dee9dd2d3251e513ef9ab562e634444ee766"
+  }
+}

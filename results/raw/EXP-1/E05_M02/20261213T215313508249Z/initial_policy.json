@@ -1,0 +1,9 @@
+{
+    "normalised_mean": 0.0049791885539889336,
+    "normalised_std": 0.3678794503211975,
+    "deterministic_action": 0.0049791885539889336,
+    "initial_action_rate": null,
+    "actor_output_bias": [
+        0.0
+    ]
+}
