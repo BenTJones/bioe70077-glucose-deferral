@@ -3691,3 +3691,103 @@ EXP-3 held-out population-shift evaluation: PENDING.
 
 No held-out evaluation has been performed.
 
+### EXP-5A — Exploratory reference-controller action-authority ablation (15 December 2026)
+
+#### Objective
+
+Investigate whether unequal simulator action authority contributes to the substantial performance difference between the learned PPO policies and inherited reference controller.
+
+This diagnostic was introduced after the main held-out evaluation and is therefore classified as exploratory, post-hoc analysis.
+
+#### Experimental design
+
+Six training adults and five training scenario master seeds (100000–100004) were evaluated under three reference-controller variants.
+
+Each condition contained 30 matched episodes, giving 90 episodes overall.
+
+Conditions:
+
+- Original inherited basal-bolus reference controller.
+- Reference controller with bolus contribution removed.
+- Reference controller with combined requested basal and bolus rate capped at 0.1 U/min and delivered through the basal channel.
+
+Patient-specific reference parameters and permitted meal information remained available in all conditions.
+
+#### Results
+
+| Condition | TIR (%) | TBR70 (%) | TAR180 (%) | Completion (%) |
+|---|---:|---:|---:|---:|
+| Original reference | 95.791667 | 0.402778 | 3.805556 | 100 |
+| No bolus | 40.159722 | 0.000000 | 59.840278 | 100 |
+| Combined rate capped at 0.1 U/min | 41.277778 | 0.000000 | 58.722222 | 100 |
+
+Removing bolus delivery reduced mean TIR by 55.631945 percentage points.
+
+Imposing the learned action-rate cap reduced mean TIR by 54.513889 percentage points.
+
+All conditions achieved full episode completion.
+
+#### Interpretation
+
+The inherited reference controller's performance was highly sensitive to restriction of its action authority.
+
+The frozen learned-policy action range therefore represents a substantial asymmetry in direct comparisons against the unrestricted reference.
+
+The diagnostic does not establish that increasing the PPO action range would improve learned-policy performance.
+
+The restricted reference exhibited increased hyperglycaemic exposure, whereas previously observed learned-policy failures included substantial hypoglycaemic exposure. These findings indicate that action restriction alone cannot explain all learned-policy failure modes.
+
+Comparisons between disagreement, random and observable-risk deferral retain identical reference-controller access.
+
+No frozen main-study policies, configurations or held-out results were modified.
+
+#### Evidence
+
+Run ID: `20261215T120711178342Z`
+
+Raw episode results:
+
+`results/raw/EXP-0/action_cap_diagnostic/20261215T120711178342Z/episodes.csv`
+
+Diagnostic script path: [PENDING].
+
+Execution commit: [PENDING].
+
+Exact resolved environment configuration and hashes: [PENDING].
+
+Runtime and software provenance: [PENDING].
+
+The diagnostic remains restricted to virtual-patient simulation.
+
+### EXP-5B — Exploratory PPO action-range sensitivity (15 December 2026)
+
+Following EXP-5A, which demonstrated substantial deterioration of reference-controller performance under the learned-policy action-rate restriction, conduct a bounded exploratory PPO retraining experiment.
+
+Three training seeds are selected by predefined member identity: 1001, 1006 and 1011, corresponding to E01_M01, E02_M01 and E03_M01 respectively.
+
+Changes relative to the frozen EXP-1 learning configuration:
+
+- Maximum learned simulator action rate: 0.1 to 0.3 U/min.
+- Initial Gaussian log standard deviation: -1.0 to -2.3.
+
+All other learning hyperparameters, observation features, reward settings, patient assignments and transition budgets remain unchanged.
+
+Each policy is trained from random initialisation for 250000 requested transitions.
+
+The proposed configuration approximately preserves the initial exploration scale in simulator action units, reducing its theoretical pre-clipping standard deviation from 0.01839 to 0.01504 U/min.
+
+However, the nominal initial action midpoint increases from 0.05 to 0.15 U/min because the actor initial-action-rate setting remains unchanged.
+
+Consequently, this experiment investigates the combined configuration change rather than isolating the causal effect of action-range expansion.
+
+Evaluation uses the original validation adults and matched validation scenario seeds only.
+
+Compare all three new final checkpoints against their corresponding original EXP-1 checkpoints.
+
+Report TIR, TBR70, TBR54, TAR180, TAR250, episode completion, physiological termination and action saturation.
+
+No favourable seed selection or intermediate checkpoint selection is permitted.
+
+This experiment was introduced after held-out evaluation and is classified as exploratory and post-hoc. The original EXP-1, EXP-2 and EXP-3 results remain unchanged.
+
+Results: [PENDING RUN: EXP-5B].
