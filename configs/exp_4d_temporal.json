@@ -1,0 +1,16 @@
+{
+    "experiment_id": "EXP-4D",
+    "stage": "temporal",
+    "episode_analysis_directory": "results/processed/EXP-4/failure_mechanisms/20261215T211334335620Z",
+    "evaluation_index": "results/processed/EXP-3/evaluation_index.json",
+    "evaluation_config": "configs/exp_3_heldout.json",
+    "sample_time_minutes": 3,
+    "window_minutes": 30,
+    "cgm_low_threshold": 70.0,
+    "cgm_high_threshold": 180.0,
+    "expected_ungated_episodes": 1100,
+    "expected_ungated_decisions": 317673,
+    "expected_ungated_terminations": 610,
+    "expected_selected_cases": 9,
+    "output_directory": "results/processed/EXP-4/failure_trajectories"
+}
