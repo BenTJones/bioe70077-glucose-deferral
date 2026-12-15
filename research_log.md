@@ -4048,7 +4048,39 @@ No held-out outcome was used to replace the validation-selected primary operatin
 
 Interpolation, extrapolation rejection and duplicate-rate rejection tests passed.
 
-The separate nonmonotonic-rejection test remains [PENDING VERIFICATION], because the pasted terminal history contains a repeated extrapolation test instead.
+### EXP-4B — Final regression verification and evidence archival (15 December 2026)
+
+Completed the outstanding nonmonotonic-rate rejection test for `interpolate_match()` in `scripts/analyse_rate_matching.py`.
+
+Synthetic test inputs:
+
+- Realised comparator intervention rates: [5, 15, 10].
+- Corresponding outcome values: [30, 25, 20].
+- Target intervention rate: 12.
+
+Observed output:
+
+```text
+(None, 'nonmonotonic_or_duplicate')
+PASS: nonmonotonic rates rejected
+```
+
+The function correctly rejects nonmonotonic realised-rate relationships rather than sorting the points and concealing the nonmonotonicity.
+
+Together with the previously verified interpolation, duplicate-rate rejection and extrapolation rejection tests, this completes the outstanding EXP-4B regression verification.
+
+No experimental results, operating points, checkpoints or analysis outputs were modified. No simulator execution or policy training was required.
+
+Evidence archival:
+
+- Processed experimental results: commit `84d671e`.
+- Lightweight raw episode results and experimental training records: commit `244bfdc`.
+- Both commits confirmed present in local `main` and `origin/main`.
+- Complete external experimental archive verification: [PENDING].
+
+EXP-4B status: complete.
+
+Next experiment: EXP-4C — disagreement informativeness using existing ungated ensemble trajectories.
 
 EXP-4B analysis: COMPLETE.
 
@@ -4168,3 +4200,206 @@ No new recovery configuration or training run has yet been approved.
 Baseline-recovery results: [PENDING].
 
 The immediate priority remains completion of the original mechanistic analysis and the research paper's methodological foundation.
+### EXP-4B — Final interpolation verification and evidence archival (15 December 2026)
+
+The previously outstanding nonmonotonic-rate rejection test was executed using synthetic realised comparator rates of 5%, 15% and 10%, with corresponding outcomes of 30%, 25% and 20%, and a target rate of 12%.
+
+The interpolation function returned `(None, "nonmonotonic_or_duplicate")`, confirming rejection of a nonmonotonic realised-rate relationship.
+
+No experimental outcomes were recalculated, no comparator operating points were changed, and no additional simulator evaluations were performed.
+
+Evidence archival commits:
+
+- `84d671e`: processed experimental results and statistical analyses.
+- `244bfdc`: lightweight raw episode results and experimental training records.
+
+Both commits were confirmed in the local Git history and reported remote-tracking branch.
+
+Complete external archive integrity remains [PENDING ARCHIVE VERIFICATION].
+
+The original EXP-4B interpolated estimates remain descriptive comparisons within measured comparator support, rather than exact equal-intervention-budget causal estimates.
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>python -m unittest discover -s tests -p "test_rate_matching.py" -v
+test_duplicate_rates_rejected (test_rate_matching.TestRateMatching.test_duplicate_rates_rejected) ... ok
+test_exact_operating_point (test_rate_matching.TestRateMatching.test_exact_operating_point) ... ok
+test_extrapolation_rejected (test_rate_matching.TestRateMatching.test_extrapolation_rejected) ... ok
+test_insufficient_points (test_rate_matching.TestRateMatching.test_insufficient_points) ... ok
+test_invalid_outcomes (test_rate_matching.TestRateMatching.test_invalid_outcomes) ... ok
+test_invalid_rates (test_rate_matching.TestRateMatching.test_invalid_rates) ... ok
+test_linear_interpolation (test_rate_matching.TestRateMatching.test_linear_interpolation) ... ok
+test_nonmonotonic_rates_rejected (test_rate_matching.TestRateMatching.test_nonmonotonic_rates_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>notepad configs\exp_4c_disagreement.json
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>notepad scripts\analyse_disagreement.py
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>python -m unittest discover -s tests -p "test_disagreement_analysis.py" -v
+test_all_positive_events (test_disagreement_analysis.TestAveragePrecision.test_all_positive_events) ... ok
+test_constant_score_equals_prevalence (test_disagreement_analysis.TestAveragePrecision.test_constant_score_equals_prevalence) ... ok     
+test_empty_input (test_disagreement_analysis.TestAveragePrecision.test_empty_input) ... ok
+test_invalid_labels (test_disagreement_analysis.TestAveragePrecision.test_invalid_labels) ... ok
+test_invalid_scores (test_disagreement_analysis.TestAveragePrecision.test_invalid_scores) ... ok
+test_known_example (test_disagreement_analysis.TestAveragePrecision.test_known_example) ... ok
+test_no_positive_events (test_disagreement_analysis.TestAveragePrecision.test_no_positive_events) ... ok
+test_perfect_ranking (test_disagreement_analysis.TestAveragePrecision.test_perfect_ranking) ... ok
+test_reversed_ranking (test_disagreement_analysis.TestAveragePrecision.test_reversed_ranking) ... ok
+test_tie_order_invariance (test_disagreement_analysis.TestAveragePrecision.test_tie_order_invariance) ... ok
+test_current_row_is_first_future_outcome (test_disagreement_analysis.TestPredictionWindows.test_current_row_is_first_future_outcome) ...ok
+test_episode_boundaries (test_disagreement_analysis.TestPredictionWindows.test_episode_boundaries) ... ok
+test_full_episode_window_count (test_disagreement_analysis.TestPredictionWindows.test_full_episode_window_count) ... ok
+test_future_window_alignment (test_disagreement_analysis.TestPredictionWindows.test_future_window_alignment) ... ok
+test_incident_eligibility (test_disagreement_analysis.TestPredictionWindows.test_incident_eligibility) ... ok
+test_incomplete_episode (test_disagreement_analysis.TestPredictionWindows.test_incomplete_episode) ... ok
+test_initial_low_glucose (test_disagreement_analysis.TestPredictionWindows.test_initial_low_glucose) ... ok
+test_invalid_bg (test_disagreement_analysis.TestPredictionWindows.test_invalid_bg) ... ok
+test_strict_event_threshold (test_disagreement_analysis.TestPredictionWindows.test_strict_event_threshold) ... ok
+test_all_state_and_incident_accounting (test_disagreement_analysis.TestWindowAccounting.test_all_state_and_incident_accounting) ... ok   
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.125s
+
+OK
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git add configs\exp_4c_disagreement.json scripts\analyse_disagreement.py tests\test_disagreement_analysis.py
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git commit -m "Implement frozen disagreement informativeness analysis"
+[main d6e4847] Implement frozen disagreement informativeness analysis
+ 3 files changed, 1127 insertions(+)
+ create mode 100644 configs/exp_4c_disagreement.json
+ create mode 100644 scripts/analyse_disagreement.py
+ create mode 100644 tests/test_disagreement_analysis.py
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git push origin main
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 20 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (8/8), 7.20 KiB | 1.03 MiB/s, done.
+Total 8 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+To https://github.com/BenTJones/bioe70077-glucose-deferral.git
+   244bfdc..d6e4847  main -> main
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git add scripts\test_rate_matching.py
+fatal: pathspec 'scripts\test_rate_matching.py' did not match any files
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git add tests\test_rate_matching.py  
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git commit -m "Rate matching regression verification"
+[main 53cdd75] Rate matching regression verification
+ 1 file changed, 85 insertions(+)
+ create mode 100644 tests/test_rate_matching.py
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>git push origin main
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 20 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 872 bytes | 872.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/BenTJones/bioe70077-glucose-deferral.git
+   d6e4847..53cdd75  main -> main
+
+(.venv) C:\Users\benjo\Documents\Projects\rl_coursework\bioe70077-glucose-deferral>python -m scripts.analyse_disagreement --config configs\exp_4c_disagreement.json
+Analysing: E01_B
+Analysing: E02_B
+Analysing: E03_B
+Analysing: E04_B
+Analysing: E05_B
+
+COVERAGE
+            decisions  complete_windows  incomplete_windows  incident_complete_windows  incident_incomplete_windows
+cohort
+adolescent     195879            191379                4500                     127308                         1083
+adult           47828             46928                 900                      35173                          567
+child           73966             69466                4500                      29234                           38
+
+ENSEMBLE SUMMARY
+ensemble_id     cohort   analysis  complete_windows  event_prevalence  ap_disagreement  ap_observable_risk  ap_difference
+        E01 adolescent all_states             34968            0.4524           0.9082              0.9757        -0.0675
+        E01 adolescent   incident             21268            0.1065           0.1719              0.5107        -0.3388
+        E01      adult all_states              9248            0.4575           0.9642              0.9802        -0.0160
+        E01      adult   incident              5414            0.0789           0.3095              0.4705        -0.1611
+        E01      child all_states             10498            0.6957           0.9507              0.9951        -0.0444
+        E01      child   incident              4321            0.2638           0.2358              0.8024        -0.5666
+        E02 adolescent all_states             39252            0.3840           0.6002              0.9625        -0.3622
+        E02 adolescent   incident             26535            0.0955           0.2722              0.4796        -0.2075
+        E02      adult all_states              9420            0.2506           0.2660              0.8822        -0.6162
+        E02      adult   incident              7456            0.0581           0.0505              0.3162        -0.2657
+        E02      child all_states             14886            0.6654           0.8942              0.9871        -0.0929
+        E02      child   incident              6412            0.2308           0.6455              0.5889         0.0566
+        E03 adolescent all_states             42664            0.3338           0.6212              0.9421        -0.3209
+        E03 adolescent   incident             30663            0.0787           0.2982              0.3125        -0.0143
+        E03      adult all_states              9420            0.0577           0.2146              0.5770        -0.3624
+        E03      adult   incident              8989            0.0139           0.0774              0.0978        -0.0204
+        E03      child all_states             17368            0.6688           0.8301              0.9884        -0.1583
+        E03      child   incident              7298            0.2203           0.5703              0.5902        -0.0199
+        E04 adolescent all_states             38040            0.3973           0.2554              0.9637        -0.7082
+        E04 adolescent   incident             25254            0.0990           0.0589              0.4719        -0.4130
+        E04      adult all_states              9420            0.3036           0.2232              0.9091        -0.6859
+        E04      adult   incident              7035            0.0735           0.0551              0.3975        -0.3423
+        E04      child all_states             13687            0.6740           0.4764              0.9865        -0.5101
+        E04      child   incident              5806            0.2382           0.1395              0.5549        -0.4154
+        E05 adolescent all_states             36455            0.4156           0.8387              0.9666        -0.1280
+        E05 adolescent   incident             23588            0.1038           0.1403              0.4775        -0.3372
+        E05      adult all_states              9420            0.3842           0.9042              0.9539        -0.0497
+        E05      adult   incident              6279            0.0825           0.2509              0.4577        -0.2068
+        E05      child all_states             13027            0.6869           0.9149              0.9885        -0.0737
+        E05      child   incident              5397            0.2505           0.1899              0.6080        -0.4181
+
+COHORT SUMMARY
+    cohort   analysis  total_ensembles  valid_ensembles  complete_windows  excluded_incomplete_windows  mean_event_prevalence  mean_ap_disagreement  mean_ap_observable_risk  mean_ap_difference  sd_ap_difference
+adolescent all_states                5                5            191379                         4500                 0.3966            
+    0.6447                   0.9621             -0.3174            0.2515
+adolescent   incident                5                5            127308                         1083                 0.0967            
+    0.1883                   0.4505             -0.2622            0.1571
+     adult all_states                5                5             46928                          900                 0.2907            
+    0.5144                   0.8605             -0.3460            0.3104
+     adult   incident                5                5             35173                          567                 0.0614            
+    0.1487                   0.3480             -0.1993            0.1208
+     child all_states                5                5             69466                         4500                 0.6781            
+    0.8133                   0.9891             -0.1759            0.1914
+     child   incident                5                5             29234                           38                 0.2407            
+    0.3562                   0.6289             -0.2727            0.2740
+
+SCORE SUMMARY
+ensemble_id     cohort  decisions  disagreement_mean  disagreement_sd  disagreement_p05  disagreement_median  disagreement_p95  any_member_saturation_pct  member_saturation_pct
+        E01 adolescent      35868            0.21899          0.07125           0.13694              0.19036           0.33126           
+             0.0                    0.0
+        E01      adult       9428            0.22613          0.07452           0.13816              0.21142           0.33126           
+             0.0                    0.0
+        E01      child      11398            0.24337          0.07801           0.13744              0.25414           0.33126           
+             0.0                    0.0
+        E02 adolescent      40152            0.09610          0.02376           0.05593              0.09942           0.12530           
+             0.0                    0.0
+        E02      adult       9600            0.09484          0.01557           0.06771              0.09508           0.11934           
+             0.0                    0.0
+        E02      child      15786            0.10852          0.02062           0.06807              0.11622           0.12839           
+             0.0                    0.0
+        E03 adolescent      43564            0.18827          0.03110           0.13626              0.18938           0.23433           
+             0.0                    0.0
+        E03      adult       9600            0.18066          0.03133           0.12609              0.18233           0.22541           
+             0.0                    0.0
+        E03      child      18268            0.19311          0.02817           0.15896              0.18848           0.24345           
+             0.0                    0.0
+        E04 adolescent      38940            0.18470          0.03327           0.12717              0.17695           0.24467           
+             0.0                    0.0
+        E04      adult       9600            0.18269          0.02163           0.15735              0.17719           0.22193           
+             0.0                    0.0
+        E04      child      14587            0.16803          0.03664           0.12697              0.16603           0.25069           
+             0.0                    0.0
+        E05 adolescent      37355            0.20337          0.07756           0.06502              0.20582           0.29262           
+             0.0                    0.0
+        E05      adult       9600            0.19624          0.08037           0.06390              0.20772           0.29171           
+             0.0                    0.0
+        E05      child      13927            0.23263          0.07817           0.06191              0.28268           0.29454           
+             0.0                    0.0
+
+Runtime: 13.19374900002731
+Saved: results\processed\EXP-4\disagreement\20261215T205651516660Z

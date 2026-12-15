@@ -1,0 +1,73 @@
+{
+    "experiment_id": "EXP-4C",
+    "run_id": "20261215T205651516660Z",
+    "git_commit": "53cdd7594801198af984623e1166a2888ad8a543",
+    "git_status": "M research_log.md",
+    "config_sha256": "ee2634d7eab28d8c32abad0dce9ea0ea1183c4a88d79d063737c270bbb0364c2",
+    "evaluation_config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+    "evaluation_index_sha256": "31ddf6eebd8641cca0347c7f3d7ec0b56216e164ac3fe6328e6102220bfa403d",
+    "analysis_script_sha256": "0a1762ce4645f405696e6802564c6caf45b65acaae9974016a989da112384419",
+    "source_jobs": [
+        {
+            "job_id": "E01_B",
+            "run_directory": "results/raw/EXP-3/E01_B/20261215T022430943703Z",
+            "files_sha256": {
+                "episodes.csv": "da68a69fa5b64c6851ce1fd0db7264699639cc8dfcd8ecf341f00425bcd7142b",
+                "steps.csv.gz": "d9ccc1ddbe2cd6d14d817b1b044cea843fd526cf89f7845d5fec759cf56dd5ec",
+                "provenance.json": "b7bf9b31afcf21d8721a6e23983b50434b00505a9604d6e01c003124fb3c8f18"
+            }
+        },
+        {
+            "job_id": "E02_B",
+            "run_directory": "results/raw/EXP-3/E02_B/20261215T031647892803Z",
+            "files_sha256": {
+                "episodes.csv": "76515bb064a0c950afa1ae858d00aa313d408cc4e73e5f40a90a6060cffef9a6",
+                "steps.csv.gz": "b29fcc9668e9f3ef937151e95903dacacf14aee55694b9647d89b678de5dd608",
+                "provenance.json": "345f61e03bd808cc26c1050f475c40ddeaf53ba25d520569f4d10edbf279c04c"
+            }
+        },
+        {
+            "job_id": "E03_B",
+            "run_directory": "results/raw/EXP-3/E03_B/20261215T041817448718Z",
+            "files_sha256": {
+                "episodes.csv": "9c50f5249ae17aabbcc2ba13d102b67763da0ad2105f712ae5c87420596fc50c",
+                "steps.csv.gz": "65e5c90d07c44330782c008fe8cf9e71a05cff3ba2c142978a99f63219b0686c",
+                "provenance.json": "f49f9f318236c7ee96e601ea2010c1adbb949310bd5922f863109a3bbaa2e9bd"
+            }
+        },
+        {
+            "job_id": "E04_B",
+            "run_directory": "results/raw/EXP-3/E04_B/20261215T052421089744Z",
+            "files_sha256": {
+                "episodes.csv": "b3c631400dc62da85f4d39f11f42eaeaefc43f19d11cc0e963e5ce5faedfe6d1",
+                "steps.csv.gz": "b8877cb35f4ebf5883b9013bba14d091ca00207a961a86f737c88f613a61e4c5",
+                "provenance.json": "2ed227d4b09d87cf4f02ac4a28cf2c6f1009845b0b4fcfd4149d5bec3e07e012"
+            }
+        },
+        {
+            "job_id": "E05_B",
+            "run_directory": "results/raw/EXP-3/E05_B/20261215T062234576573Z",
+            "files_sha256": {
+                "episodes.csv": "b96b13fc299dbf0fb5c40928af82278e93f45561f9016c5c34db3f4b9b9a61f7",
+                "steps.csv.gz": "5bdcc4e77d91114d7d6a3ae7e1d62d03653d53234b9206d49599206476c69709",
+                "provenance.json": "f766a0cb5a18006520a2558878fe4d04bbfe7ce22ef895cea6b9a7a2c2eb94fa"
+            }
+        }
+    ],
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.3",
+    "episodes": 1100,
+    "decisions": 317673,
+    "complete_windows": 307773,
+    "runtime_seconds": 13.19374900002731,
+    "output_sha256": {
+        "episode_coverage.csv": "dc1aa8a4df008f3b692de605337592613b84aa41e71adcd954ccdd5bfd1553ae",
+        "ensemble_summary.csv": "4ec4b6d6392374290bf73cfb6a0057e05b42dfc912cb5af0d4194a8517195eb4",
+        "cohort_summary.csv": "8b07571506343bfb064dc319ba9465662a40df3c5edf561431362dac92ecadde",
+        "score_summary.csv": "82f3ac0cb4053f3a24d77849b0696a1fd8bae74a0fd2a225b0da9ce8dabe7e00",
+        "config.json": "23ea0e40edfcdb7ef7ff4470136f6eef456ef46fd21d25d95a83c422bcfadc99"
+    }
+}
