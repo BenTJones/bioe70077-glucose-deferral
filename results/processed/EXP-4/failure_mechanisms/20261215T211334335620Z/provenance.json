@@ -1,0 +1,162 @@
+{
+    "experiment_id": "EXP-4D",
+    "stage": "episode_level",
+    "run_id": "20261215T211334335620Z",
+    "git_commit": "57bdffe6686f82836b3699b4982c97a5f42f6e56",
+    "git_status": "",
+    "config_sha256": "3375ae6c672cef91a47e0f3abc598b1e932bde9988acf75c6716bb604b32f53f",
+    "evaluation_config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+    "evaluation_index_sha256": "31ddf6eebd8641cca0347c7f3d7ec0b56216e164ac3fe6328e6102220bfa403d",
+    "population_config_sha256": "ee2634d7eab28d8c32abad0dce9ea0ea1183c4a88d79d063737c270bbb0364c2",
+    "analysis_script_sha256": "a15b2c951191798f222fc73f7ee9154b64c318b9b857fb529b885f419766e51a",
+    "source_jobs": [
+        {
+            "job_id": "E01_A",
+            "run_directory": "results/raw/EXP-3/E01_A/20261215T022430813947Z",
+            "episodes_sha256": "ffc9cff3780a458596b8ed71e4249a3f06b8e39d0db2b7a8db67916c00f5e574"
+        },
+        {
+            "job_id": "E01_B",
+            "run_directory": "results/raw/EXP-3/E01_B/20261215T022430943703Z",
+            "episodes_sha256": "da68a69fa5b64c6851ce1fd0db7264699639cc8dfcd8ecf341f00425bcd7142b"
+        },
+        {
+            "job_id": "E01_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E01_disagreement_10/20261215T023635410414Z",
+            "episodes_sha256": "44d0b537003aa1d9e67f3053b9d7dbd95b0463c56f04c29d3734a7ece887d19c"
+        },
+        {
+            "job_id": "E01_observable_risk_max_bracket",
+            "run_directory": "results/raw/EXP-3/E01_observable_risk_max_bracket/20261215T025030409985Z",
+            "episodes_sha256": "f52de632d86491262aea0755fcbd585e965213cbdfb4727210978010240388cb"
+        },
+        {
+            "job_id": "E01_random_10",
+            "run_directory": "results/raw/EXP-3/E01_random_10/20261215T030353025758Z",
+            "episodes_sha256": "674b3da6a8a188d355811e85d233dfbcb83f27b58832785838211f4a61c0e1ee"
+        },
+        {
+            "job_id": "E02_A",
+            "run_directory": "results/raw/EXP-3/E02_A/20261215T030537475976Z",
+            "episodes_sha256": "03cb78c955d61b91fc886b70f73dc6a023952d3151ad9ce65dc1155eeb3004f4"
+        },
+        {
+            "job_id": "E02_B",
+            "run_directory": "results/raw/EXP-3/E02_B/20261215T031647892803Z",
+            "episodes_sha256": "76515bb064a0c950afa1ae858d00aa313d408cc4e73e5f40a90a6060cffef9a6"
+        },
+        {
+            "job_id": "E02_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E02_disagreement_10/20261215T031920362869Z",
+            "episodes_sha256": "12f8f6f9102c7ca0049c90d41f35ca2d7a7cc73aff31cf552839d2800ee155c6"
+        },
+        {
+            "job_id": "E02_observable_risk_max_bracket",
+            "run_directory": "results/raw/EXP-3/E02_observable_risk_max_bracket/20261215T034833920641Z",
+            "episodes_sha256": "6553ef29a9918989833c598f7f1c5109600855d8efd3c7ad52f9cbcb672e57f4"
+        },
+        {
+            "job_id": "E02_random_10",
+            "run_directory": "results/raw/EXP-3/E02_random_10/20261215T040442637028Z",
+            "episodes_sha256": "6eed8e33c904c90e2da428ce221a08fcfb2be8fc99952daf67df6c5f8bf1a5d9"
+        },
+        {
+            "job_id": "E03_A",
+            "run_directory": "results/raw/EXP-3/E03_A/20261215T040703082581Z",
+            "episodes_sha256": "e1e7ac75dc87c35b4396db94ed0df00f0dd9772c8c15af4cfc69e91a94da330c"
+        },
+        {
+            "job_id": "E03_B",
+            "run_directory": "results/raw/EXP-3/E03_B/20261215T041817448718Z",
+            "episodes_sha256": "9c50f5249ae17aabbcc2ba13d102b67763da0ad2105f712ae5c87420596fc50c"
+        },
+        {
+            "job_id": "E03_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E03_disagreement_10/20261215T042105958551Z",
+            "episodes_sha256": "9d8008242af84181b823f6d1fc7faffc69a29939ed1633a3f590400182f35a1b"
+        },
+        {
+            "job_id": "E03_observable_risk_10",
+            "run_directory": "results/raw/EXP-3/E03_observable_risk_10/20261215T043804896280Z",
+            "episodes_sha256": "4f7d5b55c102d954beb070cc8ccdd1645547bf3dde542fe134d9bdef1c455221"
+        },
+        {
+            "job_id": "E03_random_10",
+            "run_directory": "results/raw/EXP-3/E03_random_10/20261215T051000268830Z",
+            "episodes_sha256": "022814ff849b414677e830acec0116261bd3a79d675db47927a5f2d170a05968"
+        },
+        {
+            "job_id": "E04_A",
+            "run_directory": "results/raw/EXP-3/E04_A/20261215T051216736862Z",
+            "episodes_sha256": "633a9885b054816e2d8450752e5da4cf0d9ea02eac5913f88e4a55ec44fdd001"
+        },
+        {
+            "job_id": "E04_B",
+            "run_directory": "results/raw/EXP-3/E04_B/20261215T052421089744Z",
+            "episodes_sha256": "b3c631400dc62da85f4d39f11f42eaeaefc43f19d11cc0e963e5ce5faedfe6d1"
+        },
+        {
+            "job_id": "E04_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E04_disagreement_10/20261215T052803593256Z",
+            "episodes_sha256": "67b930316c4de9c64c0f6dee026633970c254198ad8fe2a38e46e806918be242"
+        },
+        {
+            "job_id": "E04_observable_risk_10",
+            "run_directory": "results/raw/EXP-3/E04_observable_risk_10/20261215T054312484185Z",
+            "episodes_sha256": "d10cf66b584cd3342f429a4ba9f093b1f5504bb65c91d42b4c301d72cebcfeb4"
+        },
+        {
+            "job_id": "E04_random_10",
+            "run_directory": "results/raw/EXP-3/E04_random_10/20261215T061009767662Z",
+            "episodes_sha256": "c20142c20ee5d4dc08c63f970a7c6f97dd191e72b9f1ec98692752d46cbf52e3"
+        },
+        {
+            "job_id": "E05_A",
+            "run_directory": "results/raw/EXP-3/E05_A/20261215T061316220794Z",
+            "episodes_sha256": "7e506e46f7c1b46fd8c7e0774b6332e90c519b3f1a93c06c781635f5fd80a082"
+        },
+        {
+            "job_id": "E05_B",
+            "run_directory": "results/raw/EXP-3/E05_B/20261215T062234576573Z",
+            "episodes_sha256": "b96b13fc299dbf0fb5c40928af82278e93f45561f9016c5c34db3f4b9b9a61f7"
+        },
+        {
+            "job_id": "E05_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E05_disagreement_10/20261215T062755062247Z",
+            "episodes_sha256": "97fa84c020374b3b13788bead01188888bab39e45ef9fa9ad2d3da8caaf212fe"
+        },
+        {
+            "job_id": "E05_observable_risk_max_bracket",
+            "run_directory": "results/raw/EXP-3/E05_observable_risk_max_bracket/20261215T065150213053Z",
+            "episodes_sha256": "c4e82043f27f961eccd033178e959c4dc7b4a77357d9fa8989a385b15d1199a4"
+        },
+        {
+            "job_id": "E05_random_10",
+            "run_directory": "results/raw/EXP-3/E05_random_10/20261215T065950776311Z",
+            "episodes_sha256": "e49e96007842c3615b0bdf4c5a5e1b0a22a259c84e649929a67aec199551d8c5"
+        },
+        {
+            "job_id": "D_reference",
+            "run_directory": "results/raw/EXP-3/D_reference/20261215T070727315818Z",
+            "episodes_sha256": "070ad6d96a0294d7db690d6aeb98c0a9e29f10894ed85f0d0ee5536aa5127370"
+        }
+    ],
+    "episodes": 5720,
+    "paired_episodes": 1100,
+    "selected_cases": 9,
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.3",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "runtime_seconds": 2.6109328999882564,
+    "output_sha256": {
+        "failure_episodes.csv": "e5b401e454346aa67862010f42940ca63909007738c3941d9babbe337f387e1f",
+        "cohort_summary.csv": "d11f337461a0db25b15b7b5705b33ea0615e4e6523960b1b6748c1e7b0ebecaf",
+        "ensemble_summary.csv": "392d79eedd664bf6eb08437322a11729e5d136580eea8f84f98e783ebd254701",
+        "patient_summary.csv": "4dd08c56c9ec8c3a9c2d7369e4ec2923b0a26fcc496dd9e749243095879e8c31",
+        "paired_cf_episodes.csv": "9bb9fce275b4b4c2d93622cdcead633c77b6e8023980691daf0b934fa22d45d7",
+        "selected_cases.csv": "c4b55af63090edb2fa48875077c26a5ccb15b9d77539e7eecbe3222722d39c3d",
+        "config.json": "3375ae6c672cef91a47e0f3abc598b1e932bde9988acf75c6716bb604b32f53f"
+    }
+}

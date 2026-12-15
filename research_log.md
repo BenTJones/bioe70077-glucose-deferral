@@ -4403,3 +4403,145 @@ ensemble_id     cohort  decisions  disagreement_mean  disagreement_sd  disagreem
 
 Runtime: 13.19374900002731
 Saved: results\processed\EXP-4\disagreement\20261215T205651516660Z
+
+
+### EXP-4D — Stage 1: Episode-level failure mechanisms (15 December 2026)
+
+**Status:** Episode-level analysis complete.
+
+**Objective:** Characterise physiological termination direction, timing, insulin exposure, patient heterogeneity and representative paired C/F episodes using the frozen primary experimental conditions.
+
+**Implementation and provenance**
+
+- Configuration: `configs/exp_4d_failure.json`.
+- Analysis: `scripts/analyse_failure_mechanisms.py`.
+- Tests: `tests/test_failure_mechanisms.py`.
+- Implementation commit: `57bdffe`, push confirmed.
+- Regression tests: 12/12 passed in 0.049 seconds.
+- Run ID: `20261215T211334335620Z`.
+- Output: `results/processed/EXP-4/failure_mechanisms/20261215T211334335620Z/`.
+- Analysis runtime: 2.610933 seconds.
+
+Direct inspection of installed `T1DSimEnv.step()` reconfirmed the inherited physiological termination condition: interval-averaged BG below 10 or above 600 mg/dL, using strict inequalities.
+
+**Data coverage**
+
+All 5720 primary-condition episodes were included, comprising 1100 episodes each for A, B, C, F and G, and 220 standalone reference episodes.
+
+All 3145 physiological terminations were lower-bound failures. No upper-bound or unclassified terminations occurred.
+
+| Controller | Lower-bound failures | Nonterminated episodes |
+|---|---:|---:|
+| A | 694 | 406 |
+| B | 610 | 490 |
+| C | 610 | 490 |
+| D | 2 | 218 |
+| F | 587 | 513 |
+| G | 642 | 458 |
+
+**Ungated ensemble and reference comparison**
+
+| Cohort | B mean applied rate (U/min) | D mean applied rate (U/min) | B termination (%) | B completion (%) |
+|---|---:|---:|---:|---:|
+| Adult | 0.0437 | 0.0335 | 1.0 | 99.6417 |
+| Adolescent | 0.0440 | 0.0273 | 30.0 | 81.6162 |
+| Child | 0.0428 | 0.0152 | 91.8 | 30.8192 |
+
+The ungated ensemble exhibited similar mean applied rates across the three cohorts, whereas the privileged reference exhibited substantially lower mean rates in younger virtual populations.
+
+This is consistent with inadequate learned adaptation to physiological heterogeneity. It does not establish a causal dosing mechanism or prove that learned actions are constant. Differences in information access, action authority and observed episode duration confound comparisons with the reference.
+
+Eight of ten virtual children experienced physiological termination in all 50 ungated episodes per patient. Adolescent#003 also terminated in all 50 ungated episodes. Failure therefore persisted across independent ensembles and scenarios for particular virtual patients.
+
+**Representative trajectory selection**
+
+Nine paired C/F cases were selected using the frozen minimum, maximum and median-nearest observed TBR70 difference rule, with deterministic tie resolution.
+
+| Cohort | Case | Ensemble | Patient | Scenario | C−F TBR70 (pp) |
+|---|---|---|---|---|---:|
+| Adult | Minimum | E04 | adult#008 | 300005 | -21.8750 |
+| Adult | Median | E02 | adult#003 | 300009 | +3.1250 |
+| Adult | Maximum | E05 | adult#008 | 300008 | +31.6667 |
+| Adolescent | Minimum | E01 | adolescent#001 | 300003 | -23.9583 |
+| Adolescent | Median | E01 | adolescent#009 | 300009 | +1.4572 |
+| Adolescent | Maximum | E05 | adolescent#001 | 300005 | +32.9167 |
+| Child | Minimum | E03 | child#007 | 300006 | -24.6091 |
+| Child | Median | E01 | child#005 | 300003 | +0.0890 |
+| Child | Maximum | E02 | child#007 | 300008 | +26.5917 |
+
+Extreme child cases exhibited unequal episode completion between C and F. The child median case terminated under both controllers and exhibited a realised C−F deferral difference of +32.5121 percentage points.
+
+Representative cases are illustrative and must not be interpreted independently of intervention-rate mismatch or termination-related outcome censoring.
+
+**Interpretation and next steps**
+
+The dominant terminal failure mode is simulated hypoglycaemia. Combined with EXP-4C's absence of deterministic exact-boundary action saturation and EXP-5B's unsuccessful action-range expansion, the evidence motivates investigation of action parameterisation, temporal responsiveness and patient-specific feasibility rather than further arbitrary expansion of action authority.
+
+Time-resolved action behaviour, disagreement preceding failure and representative trajectory extraction remain pending under EXP-4D stage 2.
+
+No additional simulation, policy training, gate calibration or checkpoint selection was performed. Original frozen experimental outcomes remain unchanged. All findings are restricted to virtual-patient simulation.
+
+### EXP-4D — Stage 2: Temporal policy failure diagnostics (15 December 2026)
+
+**Status:** Complete.
+
+**Objective:** Characterise temporal action variability, observable-glucose-dependent policy behaviour and pretermination dynamics, and extract the nine previously selected paired C/F representative cases.
+
+**Implementation and provenance**
+
+- Configuration: `configs/exp_4d_temporal.json`.
+- Analysis: `scripts/analyse_failure_trajectories.py`.
+- Tests: `tests/test_failure_trajectories.py`.
+- Implementation commit: `a696b1d`, push confirmed.
+- Regression tests: 10/10 passed in 0.005 seconds.
+- Run ID: `20261215T212631943622Z`.
+- Output: `results/processed/EXP-4/failure_trajectories/20261215T212631943622Z/`.
+- Runtime: 16.050712 seconds.
+
+**Coverage**
+
+The analysis included all five accepted ungated ensemble jobs, comprising 1100 episodes and 317673 decisions.
+
+All 610 terminated ungated episodes contained sufficient observations for two consecutive 30-minute pretermination windows. No short terminated episodes were excluded.
+
+All 18 representative C/F trajectories corresponding to the nine previously selected cases were extracted.
+
+**Action responsiveness**
+
+Mean within-episode coefficients of variation, averaged across ensembles, were approximately 8.76%, 11.57% and 13.72% for adults, adolescents and children, respectively.
+
+E01 exhibited the lowest action variability across all cohorts, while E03 exhibited the highest.
+
+All 15 ensemble–cohort groups exhibited positive mean within-episode high-minus-low observable-CGM action contrasts. However, only 22 adult, 271 adolescent and 65 child episodes contained both glucose categories.
+
+The ensemble policies therefore exhibited observable-glucose-dependent behaviour rather than universally constant actions. The magnitude of this responsiveness varied substantially between ensembles.
+
+**Pretermination dynamics**
+
+Across the 11 ensemble–cohort groups containing physiological terminations, the absolute change in mean applied insulin rate between the consecutive 30-minute pretermination windows did not exceed approximately 0.000237 U/min, based on the rounded reported output.
+
+Disagreement changes varied in direction between ensembles. There was no consistent increase in disagreement immediately before physiological failure.
+
+Mean observable-CGM changes between the windows were small. Sensor measurement clipping is a candidate explanation requiring verification against the installed sensor parameters and recorded trajectories.
+
+**Interpretation**
+
+The temporal findings are consistent with insufficient adaptation of learned actions during deteriorating physiological states. They do not establish an isolated causal failure mechanism.
+
+The results motivate investigation of action representation, policy initialisation, partial observability and temporal credit assignment using documented published PPO implementations.
+
+**Limitations**
+
+State-action associations are descriptive and conditional on observed closed-loop trajectories. Episodes without both low and high CGM observations do not contribute to the paired state-action contrast.
+
+Pretermination analyses are retrospectively aligned to observed failure times and do not establish prospective predictive capability.
+
+Small mean changes may conceal heterogeneous individual episode responses. No optimal action is available to directly quantify correlated policy errors.
+
+These temporal diagnostics are exploratory extensions, while representative-case extraction follows the frozen evaluation protocol.
+
+No additional simulation, policy training, checkpoint selection or gate calibration was performed. The original main-study results remain unchanged.
+
+EXP-4B, EXP-4C and both EXP-4D regression suites have cumulatively passed all 50 tests. Full-precision results are retained in the saved CSV files.
+
+**Next:** Audit the published RL4T1D PPO implementation before defining a bounded baseline-recovery protocol.

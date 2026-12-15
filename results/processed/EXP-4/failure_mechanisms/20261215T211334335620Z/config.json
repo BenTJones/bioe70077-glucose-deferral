@@ -1,0 +1,12 @@
+{
+    "experiment_id": "EXP-4D",
+    "evaluation_config": "configs/exp_3_heldout.json",
+    "evaluation_index": "results/processed/EXP-3/evaluation_index.json",
+    "population_config": "configs/exp_4c_disagreement.json",
+    "terminal_bg_lower": 10.0,
+    "terminal_bg_upper": 600.0,
+    "horizon_minutes": 1440,
+    "expected_steps": 480,
+    "expected_episodes": 5720,
+    "output_directory": "results/processed/EXP-4/failure_mechanisms"
+}

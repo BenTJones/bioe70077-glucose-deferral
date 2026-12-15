@@ -1,0 +1,105 @@
+{
+    "experiment_id": "EXP-4D",
+    "stage": "temporal",
+    "run_id": "20261215T212631943622Z",
+    "git_commit": "a696b1d274180cda052ce56377ec48815a211909",
+    "git_status": "M research_log.md",
+    "config_sha256": "4c8f520f01c721b9c3b501c34bed6a57830555fb81ccc5f9bb7a8d3753ba9878",
+    "evaluation_index_sha256": "31ddf6eebd8641cca0347c7f3d7ec0b56216e164ac3fe6328e6102220bfa403d",
+    "evaluation_config_sha256": "35090507ae07288324cd0159564febcc20d4314855b31d7a1bf3cf8627ad34e2",
+    "stage_1_provenance_sha256": "87483aafae424c30bb9741c82a53c74cf04486b6934399c7739ec286acd10664",
+    "analysis_script_sha256": "b654429d09ff2885b47445859a6a5e50fbec4736d01afe096f28aa64defcf0ca",
+    "source_jobs": [
+        {
+            "job_id": "E01_B",
+            "run_directory": "results/raw/EXP-3/E01_B/20261215T022430943703Z",
+            "steps_sha256": "d9ccc1ddbe2cd6d14d817b1b044cea843fd526cf89f7845d5fec759cf56dd5ec"
+        },
+        {
+            "job_id": "E01_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E01_disagreement_10/20261215T023635410414Z",
+            "steps_sha256": "54fb61fd4bf2ca3b42b6bfd6e47f8c70be9b9b172eb614ae603aa19d5b021a7f"
+        },
+        {
+            "job_id": "E01_random_10",
+            "run_directory": "results/raw/EXP-3/E01_random_10/20261215T030353025758Z",
+            "steps_sha256": "9d94a553967538cfef2b4ad6acd8de904cec642363571b6518e3f990e815f877"
+        },
+        {
+            "job_id": "E02_B",
+            "run_directory": "results/raw/EXP-3/E02_B/20261215T031647892803Z",
+            "steps_sha256": "b29fcc9668e9f3ef937151e95903dacacf14aee55694b9647d89b678de5dd608"
+        },
+        {
+            "job_id": "E02_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E02_disagreement_10/20261215T031920362869Z",
+            "steps_sha256": "288cee5e6580b76977ad77012c582dc4c9fa00f2bd750ec0519975833cd2ad43"
+        },
+        {
+            "job_id": "E02_random_10",
+            "run_directory": "results/raw/EXP-3/E02_random_10/20261215T040442637028Z",
+            "steps_sha256": "9ed5216cbbe0f00714e30760074a7f1953bc122ba553fe4db5d516fab2b6b290"
+        },
+        {
+            "job_id": "E03_B",
+            "run_directory": "results/raw/EXP-3/E03_B/20261215T041817448718Z",
+            "steps_sha256": "65e5c90d07c44330782c008fe8cf9e71a05cff3ba2c142978a99f63219b0686c"
+        },
+        {
+            "job_id": "E03_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E03_disagreement_10/20261215T042105958551Z",
+            "steps_sha256": "d674a32c70d8687596cd3c753af4c2d2b143ee60cd66d89406b857b57b8ea6a1"
+        },
+        {
+            "job_id": "E03_random_10",
+            "run_directory": "results/raw/EXP-3/E03_random_10/20261215T051000268830Z",
+            "steps_sha256": "d5e028be8f0ffa1ca23c7e41d9a099f15e3eb9228807bfed4d6b9b2bdcae875c"
+        },
+        {
+            "job_id": "E04_B",
+            "run_directory": "results/raw/EXP-3/E04_B/20261215T052421089744Z",
+            "steps_sha256": "b8877cb35f4ebf5883b9013bba14d091ca00207a961a86f737c88f613a61e4c5"
+        },
+        {
+            "job_id": "E04_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E04_disagreement_10/20261215T052803593256Z",
+            "steps_sha256": "37259944c447b841ef44ccc9780db65d5e33593908484bbd59b758e4bca768ba"
+        },
+        {
+            "job_id": "E04_random_10",
+            "run_directory": "results/raw/EXP-3/E04_random_10/20261215T061009767662Z",
+            "steps_sha256": "95c823d91f761f5dd3fe6e5bb648c9ef4d54ce8bae9c159c119b14fca15f02d7"
+        },
+        {
+            "job_id": "E05_B",
+            "run_directory": "results/raw/EXP-3/E05_B/20261215T062234576573Z",
+            "steps_sha256": "5bdcc4e77d91114d7d6a3ae7e1d62d03653d53234b9206d49599206476c69709"
+        },
+        {
+            "job_id": "E05_disagreement_10",
+            "run_directory": "results/raw/EXP-3/E05_disagreement_10/20261215T062755062247Z",
+            "steps_sha256": "41eb15355f20ee07aad796cc28964f1218ac4d9126eb564a3c370058b103a74f"
+        },
+        {
+            "job_id": "E05_random_10",
+            "run_directory": "results/raw/EXP-3/E05_random_10/20261215T065950776311Z",
+            "steps_sha256": "e1b06449df769083fe7f7f4afcf8cc58387db0ec8d7b731711bdd944957848d1"
+        }
+    ],
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.3",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "ungated_episodes": 1100,
+    "ungated_decisions": 317673,
+    "selected_trajectories": 18,
+    "runtime_seconds": 16.050712000054773,
+    "output_sha256": {
+        "ungated_episode_diagnostics.csv": "5588b4d68e6966d90f4be444df89aa1d4ab780a7774cc13453553ae80959353b",
+        "ensemble_summary.csv": "63278022353d0669d6b7958f5b19f763f1a7b3401ba0a2c10ba17208d4d06a8a",
+        "selected_trajectories.csv.gz": "46671121ddba14c5fecff2d9fc45a7f1c9d412a3be7836d13794e3b7d6e543cd",
+        "selected_cases.csv": "c816db91fb4e7fc021d697d20d65563a856775c8a03b93da711a51c025561f3e",
+        "config.json": "4c8f520f01c721b9c3b501c34bed6a57830555fb81ccc5f9bb7a8d3753ba9878"
+    }
+}
