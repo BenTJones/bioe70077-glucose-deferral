@@ -3895,3 +3895,280 @@ Do not perform further PPO hyperparameter tuning within the current coursework i
 EXP-5B remains an exploratory post-hoc sensitivity experiment, restricted to the development population.
 
 Return to the prespecified EXP-4 statistical and mechanistic analyses.
+
+### EXP-3 — Completed held-out evaluation audit (15 December 2026)
+
+The frozen held-out evaluation completed all 59 planned jobs.
+
+Evaluation commit:
+
+`d312898cf6b9606e7fa133319f2cfc61202167e0`
+
+Evaluation index:
+
+`results/processed/EXP-3/evaluation_index.json`
+
+| Quantity | Recorded value |
+|---|---:|
+| Evaluation jobs | 59 |
+| Evaluation episodes | 12980 |
+| Maximum planned decisions | 6230400 |
+| Realised decisions | 4086029 |
+| Physiological terminations | 7059 |
+| Missing planned decisions | 2144371 |
+| Realised decision coverage (%) | 65.5821 |
+| Pooled termination rate (%) | 54.3837 |
+| Sum of worker runtimes (s) | 52836.25822419996 |
+
+The pooled termination rate describes the complete candidate sweep and is not the failure probability of a single controller.
+
+All planned evaluation jobs are present in the verified evaluation index.
+
+Early physiological termination substantially reduced observed simulation duration, particularly in the child cohort.
+
+Consequently, observed glucose-range metrics require interpretation alongside episode completion, termination and full-horizon sensitivity bounds.
+
+The original held-out evaluation is complete and must remain immutable.
+
+### EXP-4A — Primary statistical analysis completed (15 December 2026)
+
+Implementation:
+
+`scripts/analyse_heldout.py`
+
+Processed results:
+
+`results/processed/EXP-4/primary/20261215T150439276023Z/`
+
+The episode-level integrity checks passed.
+
+The constant-effect bootstrap test passed.
+
+The bootstrap reproducibility test passed.
+
+Primary comparisons use the nominal 10% operating points selected on validation, not thresholds selected on held-out outcomes.
+
+The crossed bootstrap uses 10000 replicates, seed 730077, independent patient and ensemble resampling and a fixed scenario bank.
+
+The two held-out adults are reported descriptively.
+
+#### Primary C−F results
+
+| Cohort | TBR70 difference (pp) | Bootstrap lower | Bootstrap upper | Deferral difference (pp) | Termination difference (pp) | Completion difference (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Adult | +3.2714 | N/A | N/A | -3.9624 | +1.0 | -0.3812 |
+| Adolescent | +1.4896 | -0.9529 | +3.8785 | +3.7504 | +4.2 | +0.7275 |
+| Child | -0.4629 | -4.6469 | +2.8268 | +11.1602 | +0.2 | +3.6917 |
+
+Negative TBR70 contrasts favour disagreement.
+
+The adolescent and child bootstrap intervals span zero.
+
+The disagreement gate intervenes substantially more frequently than random selection in the shifted cohorts, particularly children.
+
+#### Extreme missing-horizon sensitivity bounds
+
+| Cohort | Lower C−F TBR70 difference (pp) | Upper C−F TBR70 difference (pp) |
+|---|---:|---:|
+| Adult | +2.9979 | +3.4625 |
+| Adolescent | -13.4154 | +16.3846 |
+| Child | -62.4337 | +63.6671 |
+
+These bounds represent extreme assumptions concerning unobserved post-termination intervals. They are not statistical confidence intervals.
+
+The particularly wide child bounds substantially limit inference based on observed TBR70.
+
+#### Realised intervention rates
+
+| Cohort | Disagreement (%) | Random (%) | Observable risk (%) |
+|---|---:|---:|---:|
+| Adult | 6.2289 | 10.1913 | 4.0896 |
+| Adolescent | 13.6370 | 9.8866 | 16.3410 |
+| Child | 21.1215 | 9.9613 | 37.5277 |
+
+The frozen nominal intervention targets do not maintain equivalent realised rates under population shift.
+
+The original directional superiority hypothesis is not convincingly supported by the primary frozen-policy comparisons.
+
+These results do not establish equivalence or general ineffectiveness of disagreement-guided allocation.
+
+EXP-4A: COMPLETE.
+
+### EXP-4B — Descriptive realised-rate matching completed (15 December 2026)
+
+Implementation:
+
+`scripts/analyse_rate_matching.py`
+
+Processed results:
+
+`results/processed/EXP-4/rate_matching/20261215T155626380054Z/`
+
+The analysis performs piecewise linear interpolation within each ensemble/cohort comparator's measured realised-rate support.
+
+Interpolation requires a strictly increasing realised-rate relationship across ordered comparator settings.
+
+Extrapolation and ambiguous duplicate or nonmonotonic rate relationships are prohibited.
+
+Total attempted matches: 90.
+
+Primary attempted matches: 30.
+
+#### Primary matched results
+
+| Cohort | Contrast | Matched ensembles | TBR70 difference (pp) | TBR54 difference (pp) | TIR difference (pp) | Termination difference (pp) | Completion difference (pp) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Adult | C−F | 2/5 | +2.7542 | +4.0997 | -1.8271 | +2.5000 | -0.9634 |
+| Adolescent | C−F | 5/5 | +2.2124 | +1.1316 | -1.8300 | +6.0059 | -0.9605 |
+| Child | C−F | 4/5 | -1.8753 | -1.4647 | +1.9647 | +0.8469 | -0.9659 |
+| Adult | C−G | 4/5 | -1.4853 | -0.4915 | +1.2686 | +2.3184 | -0.4636 |
+| Adolescent | C−G | 5/5 | -2.9790 | -1.4960 | +2.4094 | -1.8293 | -1.5271 |
+| Child | C−G | 5/5 | -1.3052 | -1.0148 | +1.0816 | -3.9576 | +1.6106 |
+
+The adolescent disagreement disadvantage relative to random deferral persists after interpolation, with all five independent ensembles contributing.
+
+The child interpolated estimate favours disagreement among four matched ensembles. However, incomplete support, severe early termination and heterogeneous effects limit interpretation.
+
+E02 in the child cohort achieved 36.0117% disagreement deferral at the primary operating point, outside its random comparator support.
+
+All candidate-sweep matches:
+
+| Cohort | Contrast | Matched | Outside support |
+|---|---|---:|---:|
+| Adult | C−F | 6 | 9 |
+| Adult | C−G | 11 | 4 |
+| Adolescent | C−F | 11 | 4 |
+| Adolescent | C−G | 15 | 0 |
+| Child | C−F | 9 | 6 |
+| Child | C−G | 15 | 0 |
+
+The interpolated estimates are descriptive and must not be interpreted as observed equal-budget interventions.
+
+No held-out outcome was used to replace the validation-selected primary operating points.
+
+Interpolation, extrapolation rejection and duplicate-rate rejection tests passed.
+
+The separate nonmonotonic-rejection test remains [PENDING VERIFICATION], because the pasted terminal history contains a repeated extrapolation test instead.
+
+EXP-4B analysis: COMPLETE.
+
+Final test and Git commit: [PENDING].
+
+### EXP-5A — Reference action-authority diagnostic (record if not already present)
+
+This exploratory diagnostic was introduced after the main held-out evaluation.
+
+Six training adults and five training scenarios were evaluated under three reference-controller variants.
+
+Run:
+
+`results/raw/EXP-0/action_cap_diagnostic/20261215T120711178342Z/episodes.csv`
+
+| Variant | TIR (%) | TBR70 (%) | TAR180 (%) | Completion (%) |
+|---|---:|---:|---:|---:|
+| Original reference | 95.791667 | 0.402778 | 3.805556 | 100 |
+| Bolus removed | 40.159722 | 0 | 59.840278 | 100 |
+| Total requested rate capped at 0.1 U/min | 41.277778 | 0 | 58.722222 | 100 |
+
+Removing bolus contribution reduced TIR by 55.631945 pp.
+
+Imposing the learned-policy action cap reduced TIR by 54.513889 pp.
+
+The experiment demonstrates substantial reference-controller sensitivity to available simulator action authority.
+
+It does not establish that wider action authority would improve learned PPO control.
+
+The diagnostic retained the reference controller's privileged information.
+
+The exact script path, execution commit, resolved configuration, runtime and software provenance remain to be audited where recoverable.
+
+### EXP-5B — Supplementary training and failure audit (15 December 2026)
+
+This entry extends the previously recorded EXP-5B results.
+
+All three expanded-action PPO training runs completed.
+
+| Seed | Requested transitions | Actual transitions | Training runtime (s) | Steps/s |
+|---|---:|---:|---:|---:|
+| 1001 | 250000 | 251904 | 9284.086798 | 27.132879 |
+| 1006 | 250000 | 251904 | 9146.962837 | 27.539633 |
+| 1011 | 250000 | 251904 | 9289.745495 | 27.116351 |
+
+Total actual training transitions: 755712.
+
+Sum of worker training runtimes: 27720.795130 seconds (7.7002 worker-hours).
+
+The substantially lower training throughput relative to the original EXP-1 runs is observed, but its cause has not been established.
+
+#### Duration-normalised insulin exposure
+
+| Metric | Original range | Expanded range |
+|---|---:|---:|
+| Mean applied rate (U/min) | 0.04479 | 0.15900 |
+| Mean elapsed minutes | 1440.0 | 284.0 |
+| Mean total insulin (U) | 64.49779 | 45.16158 |
+| Mean final BG (mg/dL) | 88.29999 | 9.62561 |
+| Mean minimum BG (mg/dL) | 55.73276 | 9.62561 |
+| Mean maximum BG (mg/dL) | 181.99778 | 148.83064 |
+
+Despite lower observed total insulin exposure, the expanded policies delivered approximately 3.55 times the original mean applied insulin rate.
+
+The lower total exposure reflects substantially shorter episodes.
+
+All 60 expanded final-policy validation episodes terminated physiologically.
+
+#### Missing-horizon sensitivity
+
+| Metric | Original | Expanded |
+|---|---:|---:|
+| Observed TBR70 (%) | 29.7222 | 48.8009 |
+| TBR70 lower bound (%) | 29.7222 | 9.3819 |
+| TBR70 upper bound (%) | 29.7222 | 89.6597 |
+| Observed TIR (%) | 62.7257 | 51.1991 |
+| TIR lower bound (%) | 62.7257 | 10.3403 |
+| TIR upper bound (%) | 62.7257 | 90.6181 |
+
+The expanded configuration exhibited substantial control failure and is rejected.
+
+Its failure cannot be attributed uniquely to action-range expansion, because the initial physical action midpoint and exploration distribution also changed.
+
+The original learned-policy action cap is a structural limitation relative to the reference, but the absence of observed exact-boundary saturation and the failure of EXP-5B weaken the explanation that direct clipping alone caused poor learned control.
+
+Processed evidence:
+
+`results/processed/EXP-5B/20261215T154120246898Z/`
+
+### Development feasibility review and proposed recovery strategy (15 December 2026)
+
+The original coursework task remains unchanged.
+
+The published feasibility of RL glucose control does not establish the feasibility of the particular feedforward PPO configuration, action parameterisation, observation representation and training budget used in the current study.
+
+The applied baseline failed the original competence gate. Proceeding to full ensemble evaluation despite this limitation is an acknowledged methodological deviation.
+
+The existing main study remains complete and its negative results will be retained.
+
+A bounded literature-backed baseline-recovery attempt is being considered because time remains before the submission deadline and substantial reusable infrastructure is available.
+
+This proposal supersedes the earlier blanket recommendation against all further PPO development, but does not authorise unrestricted tuning.
+
+The proposed recovery must:
+
+- Begin with verification of a successful published applied implementation.
+- Establish source provenance, licence and exact learning/environment configuration.
+- Use development patients and scenarios.
+- Define the training budget and competence gate before execution.
+- Retain the original main-study artefacts.
+- Record all attempted configurations and unsuccessful runs.
+- Use a separate experiment identifier and protocol amendment.
+- Treat any further experiments involving previously inspected held-out patients as follow-up analyses, not independent untouched confirmation.
+
+Proposed go/no-go date: 22 December 2026.
+
+No new recovery configuration or training run has yet been approved.
+
+Baseline-recovery results: [PENDING].
+
+Module-leader confirmation of the baseline competence deviation: [PENDING].
+
+The immediate priority remains completion of the original mechanistic analysis and the research paper's methodological foundation.
