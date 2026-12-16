@@ -4696,3 +4696,50 @@ The original study remains frozen. No clinical conclusions or claims of reproduc
 
 Full trajectory integrity and training provenance audit: [PENDING].
 
+### EXP-7B — Full trajectory and optimisation audit (16 December 2026)
+
+The complete evaluation archive from `results/raw/EXP-7B/evaluation/20261216T160556002168Z` was inspected.
+
+All eight recorded output SHA-256 hashes matched. The archive contained 180 unique episodes and 86400 unique decision records, with 480 decisions per episode. All episodes reached the full horizon without physiological termination.
+
+TIR, TBR70 and mean applied insulin were independently recalculated from the decision-level trajectories and agreed with the episode metrics. Paired initial glucose, component seeds and meal disturbances matched.
+
+Both training runs and evaluation recorded Git revision `4eda248e33abe966d7ffbe5955f046e52832c65c`.
+
+Both progress files contained 123 PPO rollout summaries. The mean logged episode reward across the final 20 rollouts was -13.5970 for R0 and -10.9215 for R1.
+
+Mean within-episode Pearson correlations between pre-action CGM and applied insulin for R0 were -0.7783, -0.9098 and -0.6265 for adult#001, adult#004 and adult#005, respectively. Corresponding R1 correlations were +0.9817, +0.9920 and +0.9855.
+
+The correlation was negative in all 30 R0 final-policy episodes and positive in all 30 R1 final-policy episodes.
+
+Mean within-episode insulin-rate coefficients of variation were 5.94%, 10.58% and 4.06% for R0, and 16.36%, 39.40% and 17.83% for R1.
+
+These exploratory findings indicate a different observation-dependent action strategy in the LSTM candidate. Closed-loop associations do not establish causal policy responsiveness or isolate the contribution of temporal memory.
+
+Both models remain insufficiently competent across the two validation patients. Independent-seed multi-patient training is proposed before further action-space or reward modifications.
+
+Bulk raw trajectory files are to be excluded from ordinary Git tracking but retained in verified external archives and the required supplementary research materials.
+
+Local regeneration of the new trajectory statistics: [PENDING].
+
+### EXP-7D — Population-level architectural recovery
+
+Following the single-patient feasibility findings from EXP-7B, the MLP and fixed-history LSTM architectures will be compared under the original six-adult training distribution.
+
+The experiment uses five matched training-seed pairs (7201–7205), with 251904 transitions per policy and a total budget of 2519040 transitions.
+
+The observation representation, affine action mapping, terminal-corrected reward and PPO hyperparameters remain unchanged. The single-training-patient restriction is removed. The final checkpoint is designated in advance.
+
+Evaluation uses adult#004 and adult#005 with validation scenario seeds 200000–200009. These scenarios constitute reused development data.
+
+Population competence requires pooled mean TBR70 no greater than 10%, each patient's mean TBR70 no greater than 20%, pooled mean TIR of at least 70%, no physiological terminations, full completion, and improved pooled TIR relative to initial and random policies.
+
+Competence will be reported separately for every independent training seed. Consistent individual-policy competence requires all five seeds to pass. No policies will be excluded on the basis of performance.
+
+The complete five-member ensemble may additionally be assessed on validation data without excluding unsuccessful members.
+
+This is an exploratory follow-up to the original frozen study. No original held-out outcomes will be used to select recovery hyperparameters or checkpoints.
+
+Configuration: `configs/exp_7d_population.json`.
+
+Results: [PENDING RUN: EXP-7D].
