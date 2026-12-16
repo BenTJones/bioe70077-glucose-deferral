@@ -4664,3 +4664,35 @@ The MLP contained 16387 trainable policy parameters, while the LSTM-based policy
 No recovery training outcomes informed this amendment. The original experimental study remains frozen.
 
 Recovery training results: [PENDING RUN: EXP-7B].
+
+### EXP-7B — Matched single-patient architectural feasibility results (16 December 2026)
+
+Both the MLP (R0) and fixed-history LSTM (R1) PPO policies completed 251904 training transitions using adult#001 and training seed 7101.
+
+Training run identifiers:
+
+- R0: `20261216T141627682054Z`
+- R1: `20261216T141634479982Z`
+
+Training runtimes were 5165.425 and 5312.474 seconds, respectively. The run timestamps indicate overlapping execution; throughput is therefore not an isolated architectural runtime comparison.
+
+The paired evaluation comprised 180 episodes and 86400 realised simulator decisions. All episodes completed the full 1440-minute horizon without physiological termination.
+
+Both candidates passed the prespecified single-patient feasibility criteria.
+
+On adult#001, R0 achieved 98.333% TIR and 1.125% TBR70, while R1 achieved 96.500% TIR and 0.333% TBR70.
+
+Across the two validation patients, R0 achieved 53.219% mean TIR and 35.969% mean TBR70. R1 achieved 71.573% mean TIR and 18.604% mean TBR70.
+
+On adult#004, the LSTM improved TIR by 29.208 percentage points and reduced TBR70 by 34.729 percentage points. The direction of improvement was consistent across all ten paired scenarios. Mean applied insulin delivery was approximately 42% lower than for the MLP.
+
+Neither architecture satisfied the original population-level competence requirements. The LSTM represents a promising recovery candidate, rather than an established competent population controller.
+
+The results remain exploratory because only one independent training seed per architecture was evaluated and the validation scenarios were previously used in development.
+
+The apparent advantage may reflect temporal representation learning, altered mean insulin exposure, or both. A constant-action comparator and temporal responsiveness analysis are proposed before further architectural changes.
+
+The original study remains frozen. No clinical conclusions or claims of reproduced RL4T1D performance are made.
+
+Full trajectory integrity and training provenance audit: [PENDING].
+

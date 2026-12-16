@@ -1,0 +1,33 @@
+{
+    "evaluation_id": "20261211T215848661721Z",
+    "training_run": "20261211T010537510107Z",
+    "training_commit": "fa1069303089ff84c046f0c2871fe1bd3d2c755e",
+    "evaluation_commit": "f8e00db3bcf620f1c5a94a4011abffe73cea3429",
+    "git_status": "M scripts/evaluate_glucose.py\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/",
+    "checkpoint_sha256": "4c776107e85664d447361fe5a6d7e085299702df60c7077ffe2fc172292a3b45",
+    "initial_checkpoint_sha256": "c243e109309d1b8ca77d74ca97b8a4b9e4a3ff3628f501dce5d78477c3e9ff41",
+    "validation_config": {
+        "partition": "train",
+        "episode_seeds": [
+            100001,
+            100003,
+            100011,
+            100012,
+            100013,
+            100014,
+            100015,
+            100016,
+            100018,
+            100019
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference",
+            "zero"
+        ]
+    }
+}

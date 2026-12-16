@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "20261214T145137767591Z",
+  "evaluation_commit": "672bc9afd382601ed1366ed04a0fa64d72a1c819",
+  "git_status": "?? results/processed/EXP-0-ID/\n?? results/processed/EXP-0-OBS/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/\n?? results/raw/EXP-0/observation_v1_seed_201/\n?? results/raw/EXP-0/observation_v2_seed_101/\n?? results/raw/EXP-0/observation_v2_seed_201/\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/\n?? results/raw/EXP-1/\n?? results/raw/EXP-2/",
+  "config_sha256": "bd7430318ea2e3e603029eb2045bd42f34ede4390a60ff8788bc92dc81a8d1bf",
+  "master_sha256": "cd2abe6dc503f436918247374dc98cfb8475145361c7f89d7af7803450a2ce1e",
+  "checkpoint_index_sha256": "b27ad8d4a0ac6cd336a022ddd5ef501aa66c9cf9a3e11a1aff8da404142291ea",
+  "package_list_sha256": "b86dad0f1c1108070ea114d421aaadcec238b335de8e09014123bf5699cff824",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "torch_version": "2.3.1+cpu",
+  "torch_threads": 1,
+  "patient_manifest_sha256": "5a9b05130c6526d2198b15d1b47dcc95fd15432429ae8d21dc727569eda4a843",
+  "scenario_manifest_sha256": "b676c480b2601c73220ddfc5f6eb9b7c19887cce3e55f97e72735405c97f506b",
+  "source_sha256": {
+    "config.json": "a590f4c589733dd6fd04a78c45837ad099a44e186f7c007acb2882141061b3cd",
+    "environment_config.json": "4e71d2ee3707e3f1259683537891807aefcc00a64b8221ca855f91ca28d4999a",
+    "status.json": "422dbb632ca214d77851e5e26492171947025f863b084d4390df9fdb08c2f886",
+    "summary.json": "91d60ff9746e982ef97e8a9ebbb8d17ae28c760341712c78e5bcbff8e7523bfd",
+    "provenance.json": "a928be20fbfb5d12e2cb73a8e5e31c471833f4ef27e58d4715df22a25d7730c8",
+    "steps.csv": "fd24e48ad340e44e72695434579de560e1097ba04df424f81a577eb248e61be6",
+    "episodes.csv": "d1f8c86b93b285f0c02a0489c5fa8ae1007f928937e13eda4f76c4c80fa249ee",
+    "candidate_thresholds.csv": "3f59a77baebcdd7e1d75c12ed6fb2d821a0e4151bfffec7bbb8551eeffa17526"
+  }
+}

@@ -5,3 +5,17 @@ results/checkpoints/
 scratch/
 *.zip
 .vscode/
+# Large generated experiment trajectories
+/results/raw/**/steps.csv
+/results/raw/**/steps.csv.gz
+
+# Generated model checkpoints
+/results/**/checkpoints/
+/results/**/*.zip
+/results/**/*.pt
+/results/**/*.pth
+
+# TensorBoard and temporary output
+/results/**/events.out.tfevents.*
+/results/**/*.tmp
+/results/**/*.log.tmp

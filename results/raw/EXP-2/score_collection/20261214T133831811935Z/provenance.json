@@ -1,0 +1,14 @@
+{
+  "evaluation_id": "20261214T133831811935Z",
+  "evaluation_commit": "60f1bc1c0263fd58efcbbba45af9c741f91e1f73",
+  "git_status": "?? results/processed/EXP-0-ID/\n?? results/processed/EXP-0-OBS/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/\n?? results/raw/EXP-0/observation_v1_seed_201/\n?? results/raw/EXP-0/observation_v2_seed_101/\n?? results/raw/EXP-0/observation_v2_seed_201/\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/\n?? results/raw/EXP-1/\n?? results/raw/EXP-2/",
+  "config_sha256": "e544d1e527b29a7c8e30a701fd7c4f17c958ef794db13941d5f44ddc7acbea80",
+  "master_sha256": "cd2abe6dc503f436918247374dc98cfb8475145361c7f89d7af7803450a2ce1e",
+  "checkpoint_index_sha256": "b27ad8d4a0ac6cd336a022ddd5ef501aa66c9cf9a3e11a1aff8da404142291ea",
+  "patient_manifest_sha256": "5a9b05130c6526d2198b15d1b47dcc95fd15432429ae8d21dc727569eda4a843",
+  "scenario_manifest_sha256": "b676c480b2601c73220ddfc5f6eb9b7c19887cce3e55f97e72735405c97f506b",
+  "package_list_sha256": "b86dad0f1c1108070ea114d421aaadcec238b335de8e09014123bf5699cff824",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "torch_version": "2.3.1+cpu",
+  "torch_threads": 1
+}

@@ -1,0 +1,33 @@
+{
+    "evaluation_id": "20261215T153042864492Z",
+    "training_run": "20261213T182848382305Z",
+    "training_commit": "1048c789ff019f890f27c28e5fba896af1fe0677",
+    "evaluation_commit": "710103c11649e3ac428bba7529afa9847f2c1b67",
+    "git_status": "?? results/processed/EXP-0-ID/\n?? results/processed/EXP-0-OBS/\n?? results/processed/EXP-3/\n?? results/processed/EXP-4/\n?? results/raw/EXP-0/action_cap_diagnostic/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/\n?? results/raw/EXP-0/observation_v1_seed_201/\n?? results/raw/EXP-0/observation_v2_seed_101/\n?? results/raw/EXP-0/observation_v2_seed_201/\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/\n?? results/raw/EXP-1/\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/candidates.json\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/config.json\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/environment_config.json\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/episodes.csv\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/provenance.json\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/status.json\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/steps.csv\n?? results/raw/EXP-2/gate_calibration/20261214T145137767591Z/summary.json\n?? results/raw/EXP-2/heldout_interface_smoke/\n?? results/raw/EXP-2/score_collection/\n?? results/raw/EXP-3/\n?? results/raw/EXP-5B/\n?? scripts/analyse_heldout.py\n?? scripts/check_action_caps.py\n?? scripts/compare_action_ranges.py",
+    "checkpoint_sha256": "b036b1d12fbdbcb59eac0c246eb4afa94147cb0b7ba7a5325d61b5cd69c012de",
+    "initial_checkpoint_sha256": "c4c356607714974547f75c12b4d5edf034d0fb9544fff5f114e9f0ab4b30812f",
+    "validation_config": {
+        "partition": "validation",
+        "episode_seeds": [
+            200000,
+            200001,
+            200002,
+            200003,
+            200004,
+            200005,
+            200006,
+            200007,
+            200008,
+            200009
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference",
+            "zero"
+        ]
+    }
+}
