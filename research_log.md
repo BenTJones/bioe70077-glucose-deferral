@@ -4545,3 +4545,100 @@ No additional simulation, policy training, checkpoint selection or gate calibrat
 EXP-4B, EXP-4C and both EXP-4D regression suites have cumulatively passed all 50 tests. Full-precision results are retained in the saved CSV files.
 
 **Next:** Audit the published RL4T1D PPO implementation before defining a bounded baseline-recovery protocol.
+
+### EXP-7A — Literature-informed LSTM architecture development (15 December 2026)
+
+**Status:** Component implementation verified; PPO optimisation integration test pending.
+
+RL4T1D was inspected at upstream revision `ea9e1723b1d0961474887af3de2f683c941881bd` under its MIT licence.
+
+Inspection of `agents/models/feature_extracter.py`, `actor_critic.py`, `policy.py` and `agents/algorithm/ppo.py` confirmed that the upstream PPO formulation uses fixed-history LSTM feature extraction rather than recurrent hidden states retained across environment decisions.
+
+Separate actor and critic LSTM encoders are used upstream. Its policy also differs from standard SB3 PPO through state-dependent Gaussian standard deviation, bounded mean outputs, dense network architecture and optimisation settings.
+
+The recovery implementation retains SB3 PPO and the existing SimGlucose environment. A new fixed-history feature extractor was implemented in `src/agents/history_lstm.py`, transforming the existing 61-dimensional observation into a chronological 21 × 3 representation.
+
+The candidate architecture uses a single unidirectional LSTM layer with 16 hidden units. Separate actor and critic encoders and the original dense network widths are proposed for integration.
+
+All seven initial component tests passed in 3.032 seconds, covering temporal alignment, reset-padding representation, output dimensions, batch independence, gradient propagation and checkpoint compatibility.
+
+Implementation commit `334595e` was pushed successfully.
+
+This is a literature-informed architectural adaptation, not an exact reproduction of RL4T1D. No physiological simulation training or competence assessment has yet been performed.
+
+The original experimental study remains frozen. Nonlinear action representation, policy initialisation, reward formulation and temporal credit assignment will be investigated separately before recovery training begins.
+
+### EXP-7A — PPO optimiser integration verification
+
+All eight LSTM regression and integration tests passed in 2.320 seconds.
+
+The synthetic PPO optimisation test confirmed successful parameter updates in both independently instantiated LSTM encoders:
+
+- Actor maximum absolute parameter change: 0.00093109.
+- Critic maximum absolute parameter change: 0.00241790.
+
+Optimiser integration test committed and pushed under `303ae7d`.
+
+These results establish technical compatibility between the custom fixed-history LSTM feature extractor and the existing SB3 PPO implementation. They do not establish physiological control competence.
+
+Inspection of RL4T1D's reward normaliser established that its average mode centres rewards by subtracting a running reward mean, without variance scaling. Its complete advantage-estimation formulation remains under investigation.
+
+The initial recovery comparison will retain the existing reward formulation to avoid confounding architectural changes with altered learning objectives.
+
+Original experimental configurations, checkpoints and results remain unchanged.
+
+### EXP-7A — Glucose environment and PPO architecture integration (16 December 2026)
+
+Configuration-driven selection of the fixed-history LSTM architecture was integrated into the existing SB3 PPO trainer. The original MLP remains the default architecture.
+
+An optional single-training-patient restriction was added to the development environment, subject to existing patient and scenario partition safeguards.
+
+All eight recovery integration tests passed in 2.512 seconds. All eight LSTM component and optimisation tests subsequently passed in 1.660 seconds.
+
+The complete regression suite passed all 251 tests in 33.625 seconds.
+
+Integration commit `d7f9709` was pushed successfully.
+
+RL4T1D remains a methodological reference at revision `ea9e1723b1d0961474887af3de2f683c941881bd`. Its PPO implementation is not currently an execution dependency. The recovery controller uses inherited SB3 PPO, SimGlucose and a custom fixed-history LSTM feature extractor informed by the published architecture.
+
+No recovery glucose-policy training or competence assessment has yet been completed.
+
+Next: implement an evaluation-only adapter separating scenario generalisation from patient generalisation, followed by a matched single-patient MLP versus LSTM feasibility experiment.
+
+The original study, checkpoints, evaluation results and primary deferral hypothesis remain unchanged. Recovery experiments are exploratory follow-up work undertaken after inspection of the original results.
+
+### EXP-7A — Development evaluation adapter (16 December 2026)
+
+An evaluation-only environment adapter was implemented to evaluate the predesignated training patient using validation scenarios while retaining the existing simulator dynamics and scenario-partition safeguards.
+
+All eight adapter tests passed in 0.062 seconds. The full regression suite passed 259 tests in 21.082 seconds.
+
+Implementation commit `b711f04` was pushed successfully.
+
+The adapter supports explicit patient and scenario selection, rejects held-out patients and forbidden scenario seeds, and disables the ordinary Gymnasium training interface.
+
+### EXP-7B — Matched architectural feasibility experiment
+
+**Objective:** Determine whether the fixed-history LSTM architecture improves single-patient PPO learning relative to the original MLP under matched training conditions.
+
+The original SB3 implementation, simulator dynamics, affine action representation, observation information and terminal-corrected reward remain unchanged.
+
+Both candidates train on adult#001 with seed 7101 for 102400 transitions. Final checkpoints are designated in advance for evaluation.
+
+Evaluation separates scenario generalisation on adult#001 from patient generalisation on adult#004 and adult#005. Each patient is evaluated using validation scenario seeds 200000–200009.
+
+The original validation scenarios have previously been used in development. This is exploratory recovery work, not an untouched confirmatory experiment.
+
+The primary feasibility criteria are mean observed-time TIR of at least 70%, mean TBR70 no greater than 10%, zero physiological terminations, full episode completion, and higher mean TIR than both the initial policy and random comparator.
+
+These criteria are simulator-specific research criteria, not evidence of clinical safety.
+
+Configuration: `configs/exp_7b_feasibility.json`.
+
+Matched training configurations: `configs/exp_7b_r0.json` and `configs/exp_7b_r1.json`.
+
+Initial exploration diagnostics and paired evaluation are implemented separately.
+
+RL4T1D is a methodological reference, not a directly inherited PPO execution dependency. The original coursework contribution remains uncertainty-guided policy deferral.
+
+**Results:** [PENDING RUN: EXP-7B]
