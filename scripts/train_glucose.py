@@ -18,6 +18,7 @@ from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.logger import configure
 from stable_baselines3.common.monitor import Monitor
 from src.envs.simglucose_env import GlucoseControlEnv
+from src.agents.history_lstm import HistoryLSTMExtractor
 
 root = Path(__file__).resolve().parents[1]
 
@@ -77,6 +78,19 @@ def load_experiment(config_path):
     if policy["activation"] != "tanh":
         raise ValueError("Unsupported activation")
 
+    build_policy_kwargs(policy)
+
+    if policy.get("architecture", "mlp") == "lstm_history":
+        if env_config.get("include_clock", False):
+            raise ValueError(
+                "LSTM history encoder does not support clock features"
+            )
+
+        if policy["lstm"]["history_steps"] != env_config["history_steps"]:
+            raise ValueError(
+                "LSTM and environment history lengths must match"
+            )
+
     if experiment["validation"]["partition"] != "validation":
         raise ValueError("Invalid validation partition")
 
@@ -88,8 +102,14 @@ def load_experiment(config_path):
     return experiment, env_config, env_path
 
 
-def build_model(env, training):
-    policy = training["policy"]
+def build_policy_kwargs(policy):
+    architecture = policy.get("architecture", "mlp")
+
+    if architecture not in ("mlp", "lstm_history"):
+        raise ValueError(
+            f"Unsupported architecture: {architecture}"
+        )
+
     policy_kwargs = {
         "net_arch": {
             "pi": policy["actor_layers"],
@@ -98,6 +118,63 @@ def build_model(env, training):
         "activation_fn": torch.nn.Tanh,
         "log_std_init": policy["log_std_init"]
     }
+
+    if architecture == "mlp":
+        if "lstm" in policy:
+            raise ValueError(
+                "LSTM settings supplied for MLP architecture"
+            )
+
+        return policy_kwargs
+
+    settings = policy.get("lstm")
+
+    required = {
+        "history_steps",
+        "hidden_size",
+        "n_layers",
+    }
+
+    if not isinstance(settings, dict):
+        raise ValueError("Missing LSTM settings")
+
+    if set(settings) != required:
+        raise ValueError("Invalid LSTM configuration keys")
+
+    for name in required:
+        value = settings[name]
+
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int)
+            or value < 1
+        ):
+            raise ValueError(
+                f"Invalid LSTM setting: {name}"
+            )
+
+    policy_kwargs.update({
+        "features_extractor_class":
+            HistoryLSTMExtractor,
+
+        "features_extractor_kwargs":
+            dict(settings),
+
+        "share_features_extractor":
+            False,
+    })
+
+    return policy_kwargs
+
+
+def build_model(env, training):
+    policy = training["policy"]
+
+    policy_kwargs = build_policy_kwargs(policy)
+
+    architecture = policy.get("architecture", "mlp")
+
+    print("Policy architecture:", architecture)
 
     return PPO(
         "MlpPolicy",

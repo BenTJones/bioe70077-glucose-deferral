@@ -39,8 +39,31 @@ class GlucoseControlEnv(gym.Env):
             manifest,
             partition,
         )
+
         if not self.patients:
             raise ValueError("Empty patient partition")
+
+        training_patient = config.get("training_patient")
+
+        if training_patient is not None:
+            if partition != "train":
+                raise ValueError(
+                    "Training-patient restriction requires "
+                    "the training partition"
+                )
+
+            if not isinstance(training_patient, str):
+                raise ValueError(
+                    "Training patient must be a string"
+                )
+
+            if training_patient not in self.patients:
+                raise ValueError(
+                    "Requested patient is outside "
+                    "the training partition"
+                )
+
+            self.patients = (training_patient,)
 
         self.horizon_minutes = int(config["horizon_minutes"])
         if self.horizon_minutes <= 0:
