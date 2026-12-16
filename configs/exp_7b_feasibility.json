@@ -3,7 +3,7 @@
     "base_training_config": "configs/exp_1_members/E01_M01.json",
     "training_patient": "adult#001",
     "training_seed": 7101,
-    "total_timesteps": 102400,
+    "total_timesteps": 251904,
     "lstm": {
         "history_steps": 20,
         "hidden_size": 16,

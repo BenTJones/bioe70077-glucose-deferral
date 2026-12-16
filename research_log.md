@@ -4642,3 +4642,25 @@ Initial exploration diagnostics and paired evaluation are implemented separately
 RL4T1D is a methodological reference, not a directly inherited PPO execution dependency. The original coursework contribution remains uncertainty-guided policy deferral.
 
 **Results:** [PENDING RUN: EXP-7B]
+
+### EXP-7B — Prospective training-budget amendment (16 December 2026)
+
+The initial feasibility experiment specified 102400 transitions per candidate. Before recovery training commenced, the budget was increased to 251904 transitions per candidate, corresponding to 123 complete PPO rollouts of 2048 transitions.
+
+This matches the actual per-policy training budget of the original EXP-1 experiment and reduces the risk of prematurely rejecting the LSTM architecture because of insufficient training.
+
+Both architectures receive identical environmental interaction and nominal optimisation budgets. The patient, training seed, observation representation, reward, action mapping, PPO hyperparameters, evaluation scenarios, competence criteria and final-checkpoint selection rule remain unchanged.
+
+The initial configuration was preserved in commit `55f0a0e`.
+
+All six feasibility tests passed in 0.019 seconds before the budget amendment.
+
+Initial policy diagnostics were recorded in `results/processed/EXP-7B/preflight/20261216T140334762475Z`.
+
+Both architectures exhibited an initial normalised Gaussian standard deviation of 0.367879 and approximately 0.656% combined action-boundary probability on the three inspected initial observations.
+
+The MLP contained 16387 trainable policy parameters, while the LSTM-based policy contained 13315, representing approximately 18.75% fewer parameters.
+
+No recovery training outcomes informed this amendment. The original experimental study remains frozen.
+
+Recovery training results: [PENDING RUN: EXP-7B].
