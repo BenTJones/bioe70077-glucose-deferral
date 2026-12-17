@@ -1,9 +1,10 @@
 import numpy as np
 from gymnasium import spaces
 from simglucose.controller.base import Action
+from src.envs.action_transform import ActionTransform
 
 class ActionMapping:
-    def __init__(self, minimum, maximum):
+    def __init__(self, minimum, maximum, curvature=0.0):
         self.minimum = float(minimum)
         self.maximum = float(maximum)
 
@@ -18,6 +19,14 @@ class ActionMapping:
 
         if self.maximum <= self.minimum:
             raise ValueError("Invalid action range")
+        
+        self.curvature = float(curvature)
+
+        self.transform = ActionTransform(
+            minimum=self.minimum,
+            maximum=self.maximum,
+            curvature=self.curvature,
+        )
 
         self.action_space = spaces.Box(
             low=-1.0,
@@ -42,6 +51,8 @@ class ActionMapping:
         if not -1.0 <= z <= 1.0:
             raise ValueError("Action outside normalised range")
 
+        if self.curvature != 0.0:
+            return self.transform.to_rate(z)
         fraction = (z + 1.0) / 2.0
 
         return (
@@ -65,6 +76,12 @@ class ActionMapping:
 
         if not self.minimum <= rate <= self.maximum:
             raise ValueError("Rate outside learned bounds")
+
+        if self.curvature != 0.0:
+            return np.array(
+                [self.transform.from_rate(rate)],
+                dtype=np.float32,
+            )
 
         fraction = (
             (rate - self.minimum)

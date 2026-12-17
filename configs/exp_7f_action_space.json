@@ -1,0 +1,34 @@
+{
+    "experiment_id": "EXP-7F",
+    "source_spec": "configs/exp_7d_population.json",
+    "training_seeds": [
+        7201,
+        7202,
+        7203
+    ],
+    "variants": {
+        "F1": {
+            "maximum": 0.1,
+            "curvature": 4.0
+        },
+        "F2": {
+            "maximum": 0.3,
+            "curvature": 0.0
+        },
+        "F3": {
+            "maximum": 0.3,
+            "curvature": 4.0
+        }
+    },
+    "preflight": {
+        "episode_seeds": [100000, 100001, 100002],
+        "observation_steps": [0, 10, 20],
+        "quantile_nodes": 1024,
+        "maximum_median_difference": 0.0025,
+        "minimum_sd_ratio": 0.75,
+        "maximum_sd_ratio": 1.25,
+        "maximum_boundary_probability": 0.05
+    },
+    "config_directory": "configs/exp_7f_members",
+    "output_directory": "results/raw/EXP-7F"
+}

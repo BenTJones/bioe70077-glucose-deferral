@@ -92,7 +92,8 @@ class GlucoseControlEnv(gym.Env):
 
         self.action_mapping = ActionMapping(
             minimum=config["learned_action_min"],
-            maximum=config["learned_action_max"]
+            maximum=config["learned_action_max"],
+            curvature=config.get("learned_action_curvature", 0.0),
         )
 
         if self.action_mapping.minimum < float(
