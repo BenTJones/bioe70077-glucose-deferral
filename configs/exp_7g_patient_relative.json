@@ -1,0 +1,9 @@
+{
+    "experiment_id": "EXP-7G",
+    "source_spec": "configs/exp_7d_population.json",
+    "architecture": "mlp",
+    "training_seeds": [7201, 7202, 7203],
+    "action_mode": "patient_relative",
+    "config_directory": "configs/exp_7g_members",
+    "output_directory": "results/raw/EXP-7G"
+}

@@ -4743,3 +4743,236 @@ This is an exploratory follow-up to the original frozen study. No original held-
 Configuration: `configs/exp_7d_population.json`.
 
 Results: [PENDING RUN: EXP-7D].
+
+### EXP-7D — Population-level architectural comparison (17 December 2026)
+
+All ten PPO policies completed their prescribed 251904 training transitions, giving a combined training budget of 2519040 transitions across five matched training-seed pairs.
+
+Training commit: `0906c351aaa0908ee35b2934cdcab97fd64fe69a`.
+
+Evaluation runner implementation commit: `4649750`.
+
+The evaluation comprised 800 episodes and 384000 simulator decisions. All episodes reached 100% completion.
+
+Preliminary aggregation of the rounded terminal metrics indicated mean validation TIR of approximately 64.86% for MLP and 60.92% for LSTM, with corresponding mean TBR70 of 28.94% and 33.94%.
+
+The LSTM produced lower pooled TIR in all five matched seed comparisons and lower pooled TBR70 in only one of five comparisons.
+
+Neither architecture satisfied the prespecified population competence requirements. None of the five trained LSTM policies improved pooled TIR over the random comparator.
+
+The favourable single-patient LSTM results from EXP-7B therefore did not generalise to the population-training experiment.
+
+The findings motivate further investigation of policy responsiveness, patient-specific training exposure, temporal credit assignment and observation-feature scaling.
+
+A configuration-only GAE lambda modification from 0.95 to 0.97 is proposed, subject to review of the complete training diagnostics.
+
+The original study and all completed recovery runs remain preserved. No unsuccessful seeds will be excluded.
+
+Exact CSV-based aggregation and learning-mechanism audit: [PENDING].
+
+### EXP-7D — Complete training and action-responsiveness audit (17 December 2026)
+
+The population summary and diagnostic archives were inspected. All five processed-output SHA-256 hashes and all 40 recorded raw-evidence hashes matched.
+
+All ten progress files contained 123 PPO rollout summaries. Evaluation trajectories contained 384000 decisions across 800 unique episodes, with complete episode horizons. TIR, TBR70 and mean applied insulin were independently recalculated and agreed with the recorded episode metrics.
+
+The monitor logs contained 2622 MLP and 2629 LSTM completed or terminated training episodes. Eight MLP and 32 LSTM episodes ended before the full horizon.
+
+All recorded training patients and scenario seeds belonged to the intended training partitions. Patient-level transition exposure was reasonably balanced, ranging from approximately 15.7% to 17.9% across the six adults.
+
+Mean logged episode rewards across the first and final 20 rollout summaries were -33.7882 and -32.5707 for the MLP, and -35.2128 and -38.4945 for the LSTM.
+
+The population-trained LSTM exhibited substantially reduced action variability compared with the single-patient feasibility policy. Mean within-episode applied-action CV on adult#004 was 1.5063% for LSTM and 17.7238% for MLP. On adult#005, corresponding values were 1.1973% and 8.4368%.
+
+All five population-trained LSTM policies exhibited low action variability on adult#004, with seed-level means between approximately 0.68% and 2.50%.
+
+No exact learned-action-boundary saturation was observed in the 48000 final-LSTM evaluation decisions.
+
+The results indicate weak action modulation and inadequate population-level learning. Balanced patient exposure makes gross sampling imbalance an unlikely explanation, although representational limitations and conflicting patient-specific learning objectives remain possible.
+
+The diagnostic statistics were calculated from the supplied experimental archives with AI assistance. Local regeneration through a version-controlled analysis script remains pending. The original checkpoint binaries were not independently rehashed during this archive audit.
+
+### EXP-7E — Training execution (17 December 2026)
+
+All three fixed-history LSTM PPO candidates using GAE lambda 0.97 completed their prescribed 251904 training transitions.
+
+Training run identifiers:
+
+- Seed 7201: `20261217T134436986257Z`
+- Seed 7202: `20261217T134440907299Z`
+- Seed 7203: `20261217T134452752823Z`
+
+Training runtimes were 11096.543, 11203.646 and 11128.184 seconds, respectively.
+
+The total additional interaction budget was 755712 transitions, with approximately 9.29 aggregate worker-hours of training.
+
+The corresponding EXP-7D lambda-0.95 control policies are retained without modification.
+
+Their mean pooled validation TIR across the three matched seeds was 61.938%, with mean TBR70 of 32.833%.
+
+Successful execution does not establish physiological competence or improved learning.
+
+Candidate validation results: [PENDING RUN: EXP-7E EVALUATION].
+
+Matched configuration, checkpoint and runtime-environment audit: [PENDING].
+
+All conclusions remain specific to the research simulator.
+
+### EXP-7E — GAE recovery outcome (17 December 2026)
+
+All three lambda-0.97 candidates completed their prescribed training and validation evaluations. Both uploaded analysis archives passed ZIP integrity checks, and all seven recorded processed-output SHA-256 hashes matched.
+
+Relative to the matched lambda-0.95 controls, mean pooled TBR70 decreased by 4.354 percentage points and mean TBR54 decreased by 4.913 percentage points. Mean TIR decreased by 0.024 percentage points, while mean TAR180 increased by 4.378 percentage points.
+
+All three seeds reduced pooled TBR70 without additional evaluation terminations. However, the mean TIR improvement requirement was not satisfied. No candidate met the population competence criteria.
+
+The prespecified advancement decision is therefore negative.
+
+Seed 7203 exhibited the largest reduction in hypoglycaemia and increased action variability, whereas seeds 7201 and 7202 exhibited reduced action variability. The beneficial response was not consistently replicated.
+
+The complete comparison is preserved in `results/processed/EXP-7E/gae_comparison/20261217T224732057099Z`.
+
+The next proposed recovery intervention is a literature-informed nonlinear action representation, motivated by the constrained physical action range and inefficient exploration of the affine representation.
+
+GAE lambda will revert to 0.95. Insulin-history scaling, reward formulation and LSTM architecture will remain unchanged.
+
+The action-mapping and action-ceiling effects will be investigated separately. Simulator action units, native pump limits, initial exploration distributions and nonlinear ensemble aggregation must be audited before training.
+
+EXP-7F implementation and results: [PENDING].
+
+### EXP-7F — Action representation and simulator interface audit
+
+The proposed zero-preserving exponential transformation was implemented in `src/envs/action_transform.py`. All eight mathematical tests passed.
+
+Inspection of the installed SimGlucose Insulet pump confirmed minimum basal and bolus rates of zero, maximum basal and bolus rates of 30 U/min, and an effective quantisation increment of approximately 8.3333e-6 U/min for both channels.
+
+Requested basal rates of 0, 0.1 and 0.3 U/min were applied without clipping. A zero bolus request produced zero bolus delivery.
+
+The simulator combines separately quantised basal and bolus rates into one insulin input at each internal minute. These properties apply to the installed research simulator and do not establish clinical dosing equivalence or safety.
+
+A factorial recovery experiment is proposed using affine and exponential mappings at original and expanded experimental action ceilings of 0.1 and 0.3 U/min.
+
+Exponential curvature is fixed at 4.0. The LSTM architecture, reward, history representation and PPO parameters remain unchanged except for deterministic initialisation calibration. GAE lambda returns to 0.95.
+
+Three matched training seeds, 7201–7203, are retained. Existing EXP-7D LSTM policies constitute the F0 controls. Nine additional policies are planned, with a combined training budget of 2267136 transitions.
+
+Initialisation calibration matches the original nominal physical-action median and approximate local exploration scale, but does not imply equality of complete physical exploration distributions.
+
+Affine backward compatibility, simulator integration, configuration equivalence and actual actor exploration distributions must be verified before training.
+
+Nonlinear ensemble aggregation remains outside this implementation stage.
+
+Integration tests: [PENDING].
+
+Initialisation preflight: [PENDING].
+
+Training and validation outcomes: [PENDING RUN: EXP-7F].
+
+### EXP-7F — Exponential mapping integration and factorial preparation
+
+The optional exponential action mapping was integrated into the existing environment wrapper while retaining the original affine arithmetic as the default.
+
+All eight mathematical transformation tests, 18 original action-mapping tests, nine exponential integration tests and four configuration-generator tests passed.
+
+The complete 306-test regression suite passed in 30.120 seconds.
+
+Nine candidate training configurations were generated with a combined interaction budget of 2267136 transitions. Configuration comparisons confirmed the intended representation, ceiling, initialisation and experiment-identifier differences.
+
+The preflight will examine the actual saved F0 initial checkpoints and newly constructed F1–F3 initial policies using matched observations from all six training patients, training scenario seeds 100000–100002, and observation-history steps 0, 10 and 20.
+
+Initial physical-action distributions will be approximated using 1024 deterministic Gaussian quantile nodes and the installed simulator pump.
+
+The proposed initialisation-comparability criteria are an absolute median difference no greater than 0.0025 U/min, physical exploration SD ratio between 0.75 and 1.25, boundary probability no greater than 0.05, and identical policy parameter counts and diagnostic observations.
+
+These are engineering comparability criteria, not clinical safety thresholds.
+
+Candidate advancement requires all three predetermined seeds to pass population competence. Learning improvement will be assessed against each policy's initial checkpoint and the common F0 random comparator, with condition-specific random comparisons also retained.
+
+If multiple conditions qualify, lower mean validation TBR70 takes precedence, followed by higher mean TIR.
+
+The original held-out results remain frozen. EXP-7F is an exploratory development experiment.
+
+Initialisation preflight outcome: [PENDING].
+
+Final implementation revision: [PENDING].
+
+Training and evaluation results: [PENDING RUN: EXP-7F].
+### EXP-7F — Initialisation preflight and training launch
+
+All 311 regression tests passed in 31.104 seconds.
+
+Implementation commit: `446c270`.
+
+Preflight run: `20261217T234320078182Z`.
+
+All 648 conditional action distributions were evaluated using training-only diagnostic observations.
+
+All prespecified initialisation checks passed, including matched median physical actions, comparable physical exploration scales, identical parameter counts and bounded normalised-action clipping probabilities.
+
+F3 retained a comparable initial physical-action distribution while expanding the available simulator action range.
+
+Training will use two concurrent CPU workers, selected on the basis of previously observed aggregate throughput. Each of the nine candidate policies retains its prescribed 251904-transition budget.
+
+No learning configurations, checkpoint-selection rules or evaluation criteria are changed by the worker scheduling decision.
+
+Training outcomes: [PENDING RUN: EXP-7F].
+
+### EXP-7F — Factorial action-space recovery outcome (18 December 2026)
+
+All nine candidate LSTM PPO policies completed their prescribed 251904-transition budgets, contributing 2267136 additional training transitions and 7.242 aggregate worker-hours.
+
+Training implementation commit: `446c270dc81a3694ef27720e847a04ca6a587ed2`.
+
+Evaluation and analysis commit: `9fd4d9c0c938a03819a0d771825d6ab8f5ce99dd`.
+
+Results directory: `results/processed/EXP-7F/factorial_comparison/20261218T140248810426Z`.
+
+The factorial comparison comprised 960 episodes and 437236 observed simulator decisions, including the three historical F0 controls.
+
+Mean validation TIR was 61.9375%, 61.6389%, 55.4144% and 61.0417% for F0–F3, respectively. Corresponding TBR70 values were 32.8333%, 26.1736%, 36.4640% and 30.2118%.
+
+F1 reduced mean TBR70 by 6.6597 percentage points relative to F0 but reduced mean TIR by 0.2986 percentage points. F3 reduced mean TBR70 by 2.6215 percentage points but reduced mean TIR by 0.8958 percentage points.
+
+Four physiological terminations occurred in F2 seed 7203. Missing-horizon sensitivity bounds did not reverse the conclusion that F2 produced greater hypoglycaemic exposure than F0.
+
+No policy met the population competence criteria under either the original or common-random comparator definition. The prespecified advancement decision was negative.
+
+Trajectory inspection established that none of the 57358 final-policy decisions from the expanded-action F2 and F3 conditions exceeded the original action ceiling. No final-policy exact boundary saturation was observed across the twelve policies.
+
+Mean within-episode action CV on adult#004 was 2.0005%, 2.4713%, 1.6493% and 0.8957% for F0–F3. The expanded exponential representation therefore did not resolve the weak action-modulation problem.
+
+F1 exhibited improved logged training rewards and fewer shortened training episodes, but validation results indicated a patient-specific hypoglycaemia–hyperglycaemia trade-off rather than successful population recovery.
+
+Both diagnostic archives passed integrity checks. All eight processed-output hashes and 24 raw episode/trajectory hashes, including historical controls, matched. Episode TIR, TBR70 and mean applied insulin were independently recalculated from trajectories with AI assistance.
+
+Further action-space expansion is not supported by the observed final-policy behaviour.
+
+The original held-out experiment remains frozen. EXP-7F is an exploratory recovery experiment and does not establish clinical efficacy or simulator controller safety.
+
+Local version-controlled regeneration of additional mechanism diagnostics: [PENDING].
+
+### EXP-7G — Patient-relative action recovery (18 December 2026)
+
+The EXP-7F factorial investigation established that none of the expanded-action final-policy validation decisions exceeded the original action ceiling. This motivates investigating patient-specific action calibration rather than further expansion of action authority.
+
+EXP-7G introduces a patient-relative affine action representation using a static nominal basal derived from the installed simulator's virtual-patient parameters.
+
+The nominal setting is rebound at each patient reset. No dynamic hidden physiological states, meal information or glucose outcomes are used to estimate this setting.
+
+The nominal setting constitutes additional privileged simulator-derived information and changes the controller's information assumptions relative to the original study.
+
+The relative multiplier range is fixed at zero to two, with the normalised midpoint corresponding to the nominal basal. The original absolute-action ceiling is retained as an experimental guard.
+
+The original EXP-7D MLP policies with seeds 7201–7203 serve as matched controls. Architecture, observation representation, reward, PPO hyperparameters, patient/scenario partitions and checkpoint-selection rules remain unchanged.
+
+Three new policies are planned, each with 251904 training transitions, for a combined budget of 755712 transitions.
+
+The original population competence criteria are retained. A constant nominal-basal comparator will additionally establish whether learning contributes beyond static patient-specific calibration.
+
+Advancement requires competence across all three predetermined seeds and higher TIR without increased TBR70 relative to the constant nominal-basal comparator.
+
+The original held-out experiments remain frozen. No new test-cohort evaluations will be conducted if this recovery experiment fails its validation advancement criteria.
+
+Static parameter audit, implementation tests and configuration verification: [PENDING].
+
+Training and evaluation: [PENDING RUN: EXP-7G].

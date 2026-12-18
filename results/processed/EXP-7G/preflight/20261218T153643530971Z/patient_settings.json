@@ -1,0 +1,69 @@
+{
+    "specification_sha256": "da5c5f85da7cae61a92b40d58ad79788eeb138600ba270c73c173290bb20b2a9",
+    "patient_manifest_sha256": "5a9b05130c6526d2198b15d1b47dcc95fd15432429ae8d21dc727569eda4a843",
+    "config_sha256": {
+        "PR_MLP_7201": "d4c688d0e8efc738067b8566ec0f3530d81019f4dc11faa2b8379ebcc8cf6090",
+        "PR_MLP_7202": "1fa0dea0f2d915ca479dfb8ddc009f54b44575096f7abcae3b6d26d2845a4eaa",
+        "PR_MLP_7203": "694affab321673d0759c4562e0ba666b747e83840993d098b7cec4d2e91f2bc6"
+    },
+    "settings": [
+        {
+            "partition": "train",
+            "patient_name": "adult#001",
+            "nominal_basal": 0.02112267499992533,
+            "relative_maximum": 0.04224534999985066,
+            "midpoint_rate": 0.02112267499992533
+        },
+        {
+            "partition": "train",
+            "patient_name": "adult#002",
+            "nominal_basal": 0.022825539499994,
+            "relative_maximum": 0.045651078999988,
+            "midpoint_rate": 0.022825539499994
+        },
+        {
+            "partition": "train",
+            "patient_name": "adult#006",
+            "nominal_basal": 0.028742228666635828,
+            "relative_maximum": 0.057484457333271656,
+            "midpoint_rate": 0.028742228666635828
+        },
+        {
+            "partition": "train",
+            "patient_name": "adult#007",
+            "nominal_basal": 0.022858123833300104,
+            "relative_maximum": 0.04571624766660021,
+            "midpoint_rate": 0.022858123833300104
+        },
+        {
+            "partition": "train",
+            "patient_name": "adult#009",
+            "nominal_basal": 0.018896863133377337,
+            "relative_maximum": 0.037793726266754674,
+            "midpoint_rate": 0.018896863133377337
+        },
+        {
+            "partition": "train",
+            "patient_name": "adult#010",
+            "nominal_basal": 0.01697815740005382,
+            "relative_maximum": 0.03395631480010764,
+            "midpoint_rate": 0.01697815740005382
+        },
+        {
+            "partition": "validation",
+            "patient_name": "adult#004",
+            "nominal_basal": 0.014797182203265,
+            "relative_maximum": 0.02959436440653,
+            "midpoint_rate": 0.014797182203265
+        },
+        {
+            "partition": "validation",
+            "patient_name": "adult#005",
+            "nominal_basal": 0.01966383496660751,
+            "relative_maximum": 0.03932766993321502,
+            "midpoint_rate": 0.01966383496660751
+        }
+    ],
+    "training_transitions": 0,
+    "simulator_decisions": 0
+}

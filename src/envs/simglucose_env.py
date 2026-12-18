@@ -17,6 +17,10 @@ from src.envs.scenario_seeds import (
     validate_episode_seed,
     derive_component_seeds
 )
+from src.envs.patient_calibration import (
+    nominal_basal_from_patient,
+    patient_relative_mapping,
+)
 from src.envs.observation_history import ObservationHistory
 from src.envs.action_mapping import ActionMapping
 from simglucose.simulation.env import risk_index
@@ -90,6 +94,28 @@ class GlucoseControlEnv(gym.Env):
         self.max_basal = float(pump._params["max_basal"])
         self.max_bolus = float(pump._params["max_bolus"])
 
+        self.action_mode = config.get(
+            "learned_action_mode", "absolute"
+        )
+
+        if self.action_mode not in (
+            "absolute",
+            "patient_relative",
+        ):
+            raise ValueError("Unsupported action mode")
+
+        self.nominal_basal = None
+
+        if self.action_mode == "patient_relative":
+
+            if config["learned_action_min"] != 0.0:
+                raise ValueError(
+                    "Patient-relative mapping requires zero minimum"
+                )
+
+            if config.get("learned_action_curvature", 0.0) != 0.0:
+                raise ValueError("Patient-relative mapping requires affine actions")        
+        
         self.action_mapping = ActionMapping(
             minimum=config["learned_action_min"],
             maximum=config["learned_action_max"],
@@ -203,7 +229,21 @@ class GlucoseControlEnv(gym.Env):
             random_init_bg=self.config["random_initial_bg"],
             seed=self.component_seeds["patient"]
         )
+        if self.action_mode == "patient_relative":
 
+            basal = nominal_basal_from_patient(patient)
+
+            mapping = patient_relative_mapping(
+                nominal_basal=basal,
+                absolute_maximum=min(
+                    self.config["learned_action_max"],
+                    self.max_basal,
+                ),
+            )
+
+            self.nominal_basal = basal
+            self.action_mapping = mapping
+            
         sensor = CGMSensor.withName(
             self.config["sensor"],
             seed=self.component_seeds["sensor"]
@@ -261,9 +301,23 @@ class GlucoseControlEnv(gym.Env):
             "component_seeds": dict(self.component_seeds),
             "elapsed_minutes": self.elapsed_minutes
         })
+        if self.action_mode == "patient_relative":
+            info["nominal_basal"] = self.nominal_basal
+            info["learned_action_maximum"] = (
+                self.action_mapping.maximum
+            )
+        
         return info
 
     def step(self, action):
+
+        if self.action_mode == "patient_relative":
+
+            if self.nominal_basal is None or self.episode_finished:
+                raise RuntimeError(
+                    "Patient calibration requires an active episode"
+                )
+
         native_action = self.action_mapping.to_native(action)
 
         return self.step_native(native_action)
@@ -377,4 +431,5 @@ class GlucoseControlEnv(gym.Env):
             self.sim.render(close=True)
             self.sim = None
 
+        self.nominal_basal = None
         self.episode_finished = True
