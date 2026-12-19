@@ -1,0 +1,3 @@
+patient_name,mean_tir_pct,mean_tbr70_pct,mean_tbr54_pct,terminations,mean_completion_pct
+adult#004,32.8125,0.0,0.0,0,100.0
+adult#005,35.0,0.0,0.0,0,100.0

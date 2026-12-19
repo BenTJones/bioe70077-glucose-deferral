@@ -1,0 +1,91 @@
+{
+    "config_sha256": "da5c5f85da7cae61a92b40d58ad79788eeb138600ba270c73c173290bb20b2a9",
+    "preflight_sha256": "47f0e3560df13d5bbaf71aa93f45f5d54bc413aaa8a194e348e2821a3f8632cb",
+    "analysis_commit": "054a48d29d49ee5c179c28adbb758c0e2b6838df",
+    "sources": [
+        {
+            "condition": "absolute",
+            "training_seed": 7201,
+            "training_run": "results\\raw\\EXP-7D\\MLP_7201\\20261216T222811912809Z",
+            "evaluation_run": "results\\raw\\EXP-7D\\MLP_7201\\20261216T222811912809Z\\evaluation\\20261217T121617164244Z",
+            "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "ea6801e2cd1bebc6dfd48aeb45ea031f24c7400137c4dd9a254fea908f824e03",
+            "initial_checkpoint_sha256": "4406b09c535220780c87f1f302d9343f9ce54e8a6153123e6e10071e0a2c7f69",
+            "episodes_sha256": "e00ea7bc0af71078597a6b33cd9109973a4ed2e23846fad42f88cf6e63136b32",
+            "steps_sha256": "bc51590070d1df5c5bd54a2fea35f8f205e7f09c9dca63a7e498d00ef5c4bb33"
+        },
+        {
+            "condition": "relative",
+            "training_seed": 7201,
+            "training_run": "results\\raw\\EXP-7G\\PR_MLP_7201\\20261218T153813149610Z",
+            "evaluation_run": "results\\raw\\EXP-7G\\PR_MLP_7201\\20261218T153813149610Z\\evaluation\\20261218T230240959396Z",
+            "training_commit": "b7668328d8b95a5051b0a1a7140840b60d631967",
+            "evaluation_commit": "054a48d29d49ee5c179c28adbb758c0e2b6838df",
+            "checkpoint_sha256": "92c9fca7a89be8dded1acd996ed668c51db2a86e9d9cb4d03b56414555bb30b6",
+            "initial_checkpoint_sha256": "49eaa939b83cee11ea4bf7794ef547f6412f131c5cb1728be9fdbd9e8cd948b9",
+            "episodes_sha256": "f2cbd20365ff720696d9761e1519df8d0d999832d3f32684036553dd4f5e42ae",
+            "steps_sha256": "18d29537d7cfabf22b7bda1f2f9d41d6f5727397163ff908697dfb88dca84904"
+        },
+        {
+            "condition": "absolute",
+            "training_seed": 7202,
+            "training_run": "results\\raw\\EXP-7D\\MLP_7202\\20261216T222835859911Z",
+            "evaluation_run": "results\\raw\\EXP-7D\\MLP_7202\\20261216T222835859911Z\\evaluation\\20261217T122145255777Z",
+            "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "12659d074d1cf2b37fab44069e34422439e616cc4ca993e3ec8f6c7323b83ad6",
+            "initial_checkpoint_sha256": "6559cda61c9626a73f8b84118faa8b3ad861720094eff54f14d9046a09b42abb",
+            "episodes_sha256": "20ff126d79f46126ad99a68581c5a161895b23168aa328ae02d6e10f2af17899",
+            "steps_sha256": "2cb6437c8d2897b18f398be8d1b9135f90743fb0b5013de2514fb43358ce9cec"
+        },
+        {
+            "condition": "relative",
+            "training_seed": 7202,
+            "training_run": "results\\raw\\EXP-7G\\PR_MLP_7202\\20261218T153824286677Z",
+            "evaluation_run": "results\\raw\\EXP-7G\\PR_MLP_7202\\20261218T153824286677Z\\evaluation\\20261218T230811740529Z",
+            "training_commit": "b7668328d8b95a5051b0a1a7140840b60d631967",
+            "evaluation_commit": "054a48d29d49ee5c179c28adbb758c0e2b6838df",
+            "checkpoint_sha256": "f63e002d69768861b49c86180ad1ff38b28e5016a6022064e6bcb989882b19e3",
+            "initial_checkpoint_sha256": "e4028fe556d7aebcce8045afd436355bd68bd5b598e6d36365afa8b048f694cb",
+            "episodes_sha256": "1cfdc2a26c7077b6a3f458c36156b1e7d57f1094169d5c922d07285df630c0d9",
+            "steps_sha256": "6bd2a1d243445a9d98bb53e65bde1d3427e358aba0d8d407ab540e60a5303cfe"
+        },
+        {
+            "condition": "absolute",
+            "training_seed": 7203,
+            "training_run": "results\\raw\\EXP-7D\\MLP_7203\\20261217T012053051365Z",
+            "evaluation_run": "results\\raw\\EXP-7D\\MLP_7203\\20261217T012053051365Z\\evaluation\\20261217T122712375336Z",
+            "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "71e340f0f52d52bcecb025171542c8e6098a96cd2c10461d733e39d42e95fe83",
+            "initial_checkpoint_sha256": "428715ec37095d8fe0cc648cfbd3455edf3e6180f93b8c1d668095fe7d142c6d",
+            "episodes_sha256": "fffef79bea359499ddaefb9914d25629527586b176dd21d3e8380ee3060a1f8d",
+            "steps_sha256": "b08ee85916db6d6211d39c70799ea81eddb0e51d7b93efebf02c2c30469252c7"
+        },
+        {
+            "condition": "relative",
+            "training_seed": 7203,
+            "training_run": "results\\raw\\EXP-7G\\PR_MLP_7203\\20261218T183639726448Z",
+            "evaluation_run": "results\\raw\\EXP-7G\\PR_MLP_7203\\20261218T183639726448Z\\evaluation\\20261218T231307908213Z",
+            "training_commit": "b7668328d8b95a5051b0a1a7140840b60d631967",
+            "evaluation_commit": "054a48d29d49ee5c179c28adbb758c0e2b6838df",
+            "checkpoint_sha256": "51b0965ceb6df349ebb43fc2f92d97a9b32a6d1dbfcbfaf03658839c6ec6562e",
+            "initial_checkpoint_sha256": "af46b0e05bf39c83507c4fe2d101ab52e62aae628a054525d771352b040be56c",
+            "episodes_sha256": "af15689c536ff7af5bd45896050d37f9e28c4b0493818bae023760831ed02146",
+            "steps_sha256": "fedb1315f31a146225d0153ded1244fa254d481ca32a1ff373fbf858544cd826"
+        }
+    ],
+    "nominal_episode_count": 20,
+    "nominal_decisions": 9600,
+    "output_sha256": {
+        "policy_comparison.csv": "9778c84b564b093d20ec723afe0fccbd1071d67bb14ac4d2bcbe555bef8b14f0",
+        "patient_summary.csv": "046fca97f15e7ae9cedc3655a906f4cc3d2d307bda5cdffa6449780d30be24a8",
+        "episodes.csv": "168d61bf1fe45e582c4ad728199fd8d7b0fff44734b917a3b76acf5072ce2400",
+        "action_statistics.csv": "7d5587da65c980b650819cc5e05bc6b0f881339590aa587df869c1ca6a987a40",
+        "nominal_episodes.csv": "3a42ea2d753376f0f944c77311e4630c4b2ff956e62bf52385e3e8d7edccb9be",
+        "nominal_steps.csv": "9b454b69d63a718b8204ddd1fa93732f0be96432c7b081230e43d7a135796602",
+        "nominal_summary.csv": "7dfac66ecf692e4a741187a5fb1d7d9904497a53c03f9fa7af6855d2660a0179",
+        "decision.json": "93b99fd51beb54a87befe0147b5fc151c0e4432e9f341e228ca97e79ec3205d4"
+    }
+}

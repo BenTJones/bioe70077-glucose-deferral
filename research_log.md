@@ -4976,3 +4976,41 @@ The original held-out experiments remain frozen. No new test-cohort evaluations 
 Static parameter audit, implementation tests and configuration verification: [PENDING].
 
 Training and evaluation: [PENDING RUN: EXP-7G].
+
+### EXP-7G — Patient-relative action recovery outcome (19 December 2026)
+
+All three patient-relative MLP PPO candidates completed their prescribed 251904-transition training budgets, contributing 755712 additional transitions and 8.48196 aggregate worker-hours.
+
+Training commit: `b7668328d8b95a5051b0a1a7140840b60d631967`.
+
+Evaluation and analysis commit: `054a48d29d49ee5c179c28adbb758c0e2b6838df`.
+
+Results directory: `results/processed/EXP-7G/patient_relative_comparison/20261218T234424535617Z`.
+
+The comparison contained 500 episodes and 237005 observed simulator decisions, including historical absolute-action controls and 20 independently executed constant nominal-basal episodes.
+
+Patient-relative PPO achieved mean observed-time validation TIR of 49.0286%, compared with 64.9028% for matched absolute-action PPO and 33.9063% for constant nominal-basal control.
+
+Observed TBR70 and TBR54 were zero for all three patient-relative policies. However, mean TAR180 increased to 50.9714%, and ten physiological terminations occurred under seed 7202.
+
+Seeds 7201 and 7203 improved TIR relative to the constant nominal comparator by 30.5000 and 21.4896 percentage points, respectively, without increasing observed TBR70.
+
+Seed 7202 reduced TIR relative to nominal control by 6.6227 percentage points and terminated all ten validation episodes on adult#004 due to simulated BG exceeding the upper termination boundary.
+
+The missing-horizon sensitivity analysis yielded pooled relative-policy TIR bounds of 46.0972–56.4965% and TBR70 bounds of 0–10.3993%.
+
+Mean relative action multipliers were similar across the two validation patients within each training seed. Seeds 7201 and 7203 learned higher average relative actions, whereas seed 7202 learned substantially lower relative actions.
+
+Training logs showed improved rolling episode rewards for seeds 7201 and 7203 but deteriorating rewards and 188 shortened training episodes for seed 7202.
+
+No policy passed the prespecified population competence criteria. Two of three policies outperformed the constant nominal-basal comparator. The advancement decision was negative.
+
+The patient-relative representation supplied privileged static simulator-derived information. Its zero-to-two multiplier range also restricted the maximum physical action compared with the original absolute representation. These differences limit attribution of outcomes exclusively to PPO learning or physiological calibration.
+
+Both diagnostic archives passed integrity checks. Eight processed-output hashes and twelve raw trajectory/episode hashes matched. Glucose-range metrics and applied-action means were independently recalculated with AI assistance.
+
+No EXP-7G test-cohort evaluation was conducted.
+
+The experiment demonstrates that patient-specific calibration changes the simulated glucose-regulation trade-off but does not reliably recover competent population-trained PPO control under the tested formulation.
+
+Proposed project decision: terminate further baseline recovery and retain all original frozen held-out results. Remaining work will prioritise failure-mechanism analysis, figure generation, reproducibility and scientific reporting.
