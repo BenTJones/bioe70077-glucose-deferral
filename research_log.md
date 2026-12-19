@@ -5014,3 +5014,29 @@ No EXP-7G test-cohort evaluation was conducted.
 The experiment demonstrates that patient-specific calibration changes the simulated glucose-regulation trade-off but does not reliably recover competent population-trained PPO control under the tested formulation.
 
 Proposed project decision: terminate further baseline recovery and retain all original frozen held-out results. Remaining work will prioritise failure-mechanism analysis, figure generation, reproducibility and scientific reporting.
+
+### EXP-7H — Final training-budget sensitivity experiment (19 December 2026)
+
+Previous baseline recovery experiments investigated temporal representation, credit assignment, nonlinear action mapping, action authority and patient-specific calibration. None restored consistent population-control competence under the tested training budgets.
+
+A remaining alternative explanation is insufficient training duration. EXP-7H will investigate whether an eightfold increase in environment interactions improves the performance of the previously evaluated EXP-7F F1 configuration.
+
+F1 was selected using exploratory development results because it reduced validation hypoglycaemia across the three matched training seeds, improved mean logged training reward and retained full validation episode completion without additional privileged patient information.
+
+Three policies will be trained from scratch using seeds 7201, 7202 and 7203. Each policy will receive 2015232 environment transitions, corresponding to 984 complete PPO rollouts.
+
+The original F1 configurations and completed 251904-transition runs constitute the historical matched controls. Architecture, action transformation, initialisation, reward, PPO hyperparameters, observations, patient and scenario partitions and validation procedures remain unchanged.
+
+The total additional training budget is 6045696 transitions.
+
+Final checkpoints will be evaluated using the existing adult validation patients and scenarios. The original competence criteria and both mapping-specific and common-random learning comparisons will be retained.
+
+This is an exploratory training-budget sensitivity experiment, not a new confirmatory held-out experiment. Selection of F1 was informed by previous development outcomes.
+
+No additional recovery configurations or training-budget increases are planned after EXP-7H. If the candidates fail competence, baseline recovery will close without new test-cohort evaluation.
+
+The original frozen deferral investigation remains unchanged.
+
+Configuration verification and source audit: [PENDING].
+
+Training and validation results: [PENDING RUN: EXP-7H].

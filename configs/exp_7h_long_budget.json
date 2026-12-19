@@ -1,0 +1,9 @@
+{
+    "experiment_id": "EXP-7H",
+    "source_spec": "configs/exp_7f_action_space.json",
+    "source_condition": "F1",
+    "training_seeds": [7201, 7202, 7203],
+    "budget_multiplier": 8,
+    "config_directory": "configs/exp_7h_members",
+    "output_directory": "results/raw/EXP-7H"
+}

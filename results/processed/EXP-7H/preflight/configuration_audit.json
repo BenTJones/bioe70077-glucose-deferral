@@ -1,0 +1,46 @@
+{
+    "experiment_id": "EXP-7H",
+    "specification_sha256": "41c4753065e8b71b737ca4af4553ff725f970189b6379ad0a70efe644ea2a94d",
+    "candidate_config_sha256": {
+        "F1_LONG_7201": "6310021c4f52d6f491f3597251ae642b713cfae51c4236b274c371a0b794971d",
+        "F1_LONG_7202": "19b7c40bae5f462d787fa336bf3293bde8a1d94876ce986d42e3897f0ed554d2",
+        "F1_LONG_7203": "9fb81fc6ea854bf88edfed061817ce65bd37218c5dfc6a3d41a338cf1ab82a32"
+    },
+    "historical_controls": {
+        "F1_LONG_7201": {
+            "training_seed": 7201,
+            "source_config": "configs\\exp_7f_members\\F1_LSTM_7201.json",
+            "source_config_sha256": "458e84ecab672454598dd075b737fa4f6b32d5d58b9eb3c48352c2435d66b4e6",
+            "source_run": "results\\raw\\EXP-7F\\F1_LSTM_7201\\20261218T012148594920Z",
+            "source_training_commit": "446c270dc81a3694ef27720e847a04ca6a587ed2",
+            "source_checkpoint_sha256": "ac2ca56e1742194f13fbdbf3b81d6f150b3eb5284af30e45650fdc5cccfa3b78",
+            "source_initial_checkpoint_sha256": "8b6b53a78050d2a314a6c3b2e956a521e06cd5a1242ca226a37c3e852a24da6f",
+            "source_transitions": 251904,
+            "extended_transitions": 2015232
+        },
+        "F1_LONG_7202": {
+            "training_seed": 7202,
+            "source_config": "configs\\exp_7f_members\\F1_LSTM_7202.json",
+            "source_config_sha256": "4983e7ceea445ae543c27a186a043b898e3ee91ee2098ae241dee0367a0c16dd",
+            "source_run": "results\\raw\\EXP-7F\\F1_LSTM_7202\\20261218T003313542694Z",
+            "source_training_commit": "446c270dc81a3694ef27720e847a04ca6a587ed2",
+            "source_checkpoint_sha256": "5967629e67b0f8e9fbbf7008ce2079ffea8b94e7ca964f4f855ef648acadbd39",
+            "source_initial_checkpoint_sha256": "ab752652a05bf3ca0c8bb051b05d6d8cf4b5e023693dfd20905da8c5c9de3e62",
+            "source_transitions": 251904,
+            "extended_transitions": 2015232
+        },
+        "F1_LONG_7203": {
+            "training_seed": 7203,
+            "source_config": "configs\\exp_7f_members\\F1_LSTM_7203.json",
+            "source_config_sha256": "d0564fc15d6c404684343962bba9080ac0097f48826ac0e61298637d83c8ea6b",
+            "source_run": "results\\raw\\EXP-7F\\F1_LSTM_7203\\20261218T025950002804Z",
+            "source_training_commit": "446c270dc81a3694ef27720e847a04ca6a587ed2",
+            "source_checkpoint_sha256": "7002e334022e227d52c19884f85af27b0b32176f1fa97b0a73b32952ce53f28c",
+            "source_initial_checkpoint_sha256": "3bc08db79520d5de533fe17854e336b3acd02221c550361014200d7f48ee7c98",
+            "source_transitions": 251904,
+            "extended_transitions": 2015232
+        }
+    },
+    "candidate_count": 3,
+    "total_training_transitions": 6045696
+}
