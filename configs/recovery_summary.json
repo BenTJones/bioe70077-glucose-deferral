@@ -1,0 +1,29 @@
+{
+    "experiment_id": "RECOVERY-SUMMARY",
+    "sources": {
+        "EXP-7B": "results/raw/EXP-7B/evaluation/20261216T160556002168Z",
+        "EXP-7D": "results/processed/EXP-7D/population_summary/20261217T133052928527Z",
+        "EXP-7E": "results/processed/EXP-7E/gae_comparison/20261217T224732057099Z",
+        "EXP-7F": "results/processed/EXP-7F/factorial_comparison/20261218T140248810426Z",
+        "EXP-7G": "results/processed/EXP-7G/patient_relative_comparison/20261218T234424535617Z",
+        "EXP-7H": "results/processed/EXP-7H/budget_comparison/20261220T231621852945Z"
+    },
+    "validation_patients": [
+        "adult#004",
+        "adult#005"
+    ],
+    "validation_episode_seeds": [
+        200000,
+        200001,
+        200002,
+        200003,
+        200004,
+        200005,
+        200006,
+        200007,
+        200008,
+        200009
+    ],
+    "expected_horizon": 480,
+    "output_directory": "results/processed/RECOVERY-SUMMARY"
+}
