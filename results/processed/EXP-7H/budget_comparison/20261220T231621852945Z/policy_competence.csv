@@ -1,0 +1,7 @@
+condition,training_seed,mean_tir_pct,mean_tbr70_pct,worst_patient_tbr70_pct,mean_tbr54_pct,terminations,mean_completion_pct,initial_mean_tir_pct,random_mean_tir_pct,pass_tir,pass_pooled_tbr,pass_patient_tbr,pass_terminations,pass_completion,pass_improvement,passed,common_random_tir,pass_common_improvement,passed_common
+short,7201,59.895833333333336,28.416666666666664,56.83333333333333,19.96875,0,100.0,62.239583333333336,50.385416666666664,False,False,False,True,True,False,False,62.46875,False,False
+long,7201,58.437499999999986,19.447916666666664,38.89583333333333,11.833333333333334,0,100.0,62.239583333333336,50.385416666666664,False,False,False,True,True,False,False,62.46875,False,False
+short,7202,61.65625,27.5625,55.125,19.34375,0,100.0,62.28125,50.385416666666664,False,False,False,True,True,False,False,62.46875,False,False
+long,7202,60.40625,22.749999999999996,45.5,14.854166666666668,0,100.0,62.28125,50.385416666666664,False,False,False,True,True,False,False,62.46875,False,False
+short,7203,63.36458333333335,22.541666666666664,45.08333333333333,14.854166666666666,0,100.0,62.27083333333333,50.385416666666664,False,False,False,True,True,True,False,62.46875,True,False
+long,7203,65.59374999999999,30.895833333333332,61.791666666666664,22.65625,0,100.0,62.27083333333333,50.385416666666664,False,False,False,True,True,True,False,62.46875,True,False

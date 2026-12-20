@@ -871,3 +871,15 @@
   EXP-3 results: [PENDING RUN].
 
   All experiments are restricted to virtual-patient simulation.
+
+### Amendment — Closure of exploratory baseline recovery (20 December 2026)
+
+EXP-7H completed the final planned extended-budget sensitivity investigation. None of the three policies satisfied the existing competence criteria.
+
+No further controller training, architecture searches, reward modifications, checkpoint selection or hyperparameter optimisation will be undertaken.
+
+The original frozen held-out deferral results remain unchanged. Recovery experiments will be reported separately as exploratory investigations motivated by the observed baseline limitations.
+
+Remaining computational work is restricted to reproducibility checks, statistical analysis, descriptive failure diagnostics, evidence consolidation and generation of publication figures and tables.
+
+No additional held-out evaluations of recovery candidates will be conducted. Competence thresholds and original primary estimands remain unchanged.

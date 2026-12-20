@@ -5040,3 +5040,81 @@ The original frozen deferral investigation remains unchanged.
 Configuration verification and source audit: [PENDING].
 
 Training and validation results: [PENDING RUN: EXP-7H].
+
+### EXP-7H — Extended-budget training completion (20 December 2026)
+
+All three predetermined F1 extended-budget PPO policies completed their prescribed 2015232 environment transitions.
+
+Training run identifiers and runtimes:
+
+- Seed 7201: `20261219T150719019551Z`, 23347.330987 seconds.
+- Seed 7202: `20261219T150724700246Z`, 23275.127632 seconds.
+- Seed 7203: `20261219T213636487398Z`, 19772.013248 seconds.
+
+Total additional training transitions: 6045696.
+
+Aggregate training runtime: 66394.471867 seconds (18.44291 worker-hours).
+
+All three training summaries reported `final_model.zip` as the final checkpoint.
+
+The extended training budget was exactly eight times that of the historical EXP-7F F1 controls.
+
+Checkpoint integrity, saved configuration equivalence and training provenance audit: [PENDING].
+
+Validation performance and final competence decision: [PENDING RUN: EXP-7H].
+
+No additional training configurations or hyperparameter changes were introduced.
+### EXP-7H — Extended-budget sensitivity results (20 December 2026)
+
+Analysis revision: `d96c36b`.
+
+Processed results: `results/processed/EXP-7H/budget_comparison/20261220T231621852945Z`.
+
+All three extended-budget F1 policies completed 2015232 training transitions, representing an eightfold increase over the matched historical EXP-7F F1 controls. Total additional training transitions were 6045696, with approximately 18.44 aggregate worker-hours.
+
+The training provenance audit passed for all three seeds. Nine new analysis regression tests passed. Cross-condition source inspection identified patient-relative calibration changes introduced during EXP-7G, which remain inactive under the absolute-action F1 configuration.
+
+Mean validation outcomes across the three training seeds:
+
+- TIR: 61.638889% to 61.479167% (−0.159722 percentage points).
+- TBR70: 26.173611% to 24.364583% (−1.809028 percentage points).
+- TBR54: 18.055556% to 16.447917% (−1.607639 percentage points).
+- Physiological terminations: zero in both conditions.
+- Episode completion: 100% in both conditions.
+
+No training seed simultaneously improved TIR and reduced TBR70.
+
+All three extended-budget policies failed the predetermined competence criteria. Worst-patient TBR70 was 38.895833%, 45.500000% and 61.791667% for seeds 7201, 7202 and 7203, respectively.
+
+Patient-specific failure persisted: all observed hypoglycaemia among the extended-budget final-policy validation episodes occurred in adult#004.
+
+Final rolling training rewards deteriorated relative to the short-budget endpoints for all three seeds. Learned Gaussian exploration standard deviations decreased substantially, while deterministic within-episode action variability increased.
+
+The extended training budget did not resolve population-level controller incompetence under the investigated formulation.
+
+Advancement decision: False. Competent policies: 0/3.
+
+Decision: terminate baseline recovery and retain the original frozen held-out investigation as the primary experimental study. Report subsequent recovery experiments as exploratory failure analysis. Do not select a recovered checkpoint for held-out evaluation.
+
+Independent raw-result and processed-output integrity audit: [PENDING].
+### EXP-7H — Independent result integrity verification
+
+The full regression suite passed following implementation of the extended-budget analysis.
+
+Both EXP-7H archives passed ZIP integrity verification. All 12 processed-output SHA-256 hashes and all 18 extended-budget raw-file SHA-256 hashes matched the recorded analysis provenance.
+
+Independent recalculation from 115200 raw evaluation decisions across 240 episodes reproduced the recorded TIR, TBR70, TBR54 and mean applied insulin rates to floating-point precision.
+
+No duplicate decision records or episode-length discrepancies were identified. Raw extended-budget episode records matched the corresponding processed records.
+
+All 12594 completed training episode records contained only the six prescribed training patients and scenario seeds within the training bank.
+
+All 240 short-to-long evaluation episode pairs matched on patient identity, scenario seed, initial glucose and component random seeds. Initial PPO, random and reference controller episode-level TIR values were identical across budget conditions.
+
+Across 28800 extended-budget final-policy evaluation decisions, requested basal insulin rates ranged from 0.029853746 to 0.053007243 U/min. No requested actions reached either action-space boundary.
+
+These results provide further evidence against direct final-policy action saturation as the primary explanation for the observed baseline failure.
+
+Independent extended-budget result integrity verification: passed.
+
+Limitations: historical raw trajectories, the original preflight specification hashes and checkpoint execution were not independently reverified in this audit. The full regression suite outcome was reported by the researcher.
