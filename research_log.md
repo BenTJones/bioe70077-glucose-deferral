@@ -5162,3 +5162,242 @@ These findings are exploratory and descriptive. Closed-loop action–glucose ass
 Recovery training and simulator evaluation are closed. Remaining computational work consists of publication figure and table generation, output verification, and the final reproducibility audit.
 
 Independent verification of the final committed mechanism-analysis output hashes remains pending.
+
+### 2026-12-21 — Final recovery mechanism integrity and statistical verification
+
+#### Objective
+
+Verify the integrity, provenance, statistical structure and numerical
+consistency of the completed exploratory recovery analysis before
+publication figure and table generation.
+
+No additional policy training, simulator evaluation, threshold calibration,
+checkpoint selection or held-out population evaluation was performed.
+
+#### Verified analysis sources
+
+Final mechanism analysis:
+
+`results/processed/RECOVERY-MECHANISMS/20261221T005607530988Z`
+
+Recorded mechanism implementation commit:
+
+`96fed9f7cf2f9d0efe69f428e2e69cadba8439ae`
+
+Mechanism provenance SHA-256:
+
+`4f9a7898a0608341fc7a1d23d8ece01c600b225e56c3ed6435519dfd165b545e`
+
+Recovery summary:
+
+`results/processed/RECOVERY-SUMMARY/20261220T235939678855Z`
+
+Recorded recovery summary implementation commit:
+
+`7135e96cd275162326150aefdc9b0834b31ed801`
+
+Recovery evidence register SHA-256:
+
+`730e75eae0d66fa35145539804229f51404a40728d8998997e8a0ceb4b9a3f56`
+
+#### Verification implementation
+
+Added two offline verification scripts:
+
+- `scripts/verify_recovery_mechanisms.py`
+- `scripts/verify_recovery_statistics.py`
+
+The integrity verifier checks the pinned analysis provenance,
+configuration hashes, recovery evidence register, registered output
+hashes and the mechanism implementation against its recorded commit.
+
+The statistical verifier checks policy uniqueness, validation grids,
+scenario pairing, partition disjointness, observed and bounded glucose
+metrics, equal-episode aggregation, termination accounting, competence
+classification, patient-specific action summaries, insulin delivery
+ratios, PPO rollout sequences and learning-window aggregation.
+
+Execution:
+
+`python -m scripts.verify_recovery_mechanisms`
+
+`python -m scripts.verify_recovery_statistics`
+
+Both scripts completed successfully.
+
+#### Integrity results
+
+- Mechanism output hashes verified: 8/8.
+- Recovery summary output hashes verified: 11/11.
+- Mechanism and recovery summary configuration hashes verified.
+- Recovery evidence register hash verified.
+- Mechanism analysis script and configuration unchanged relative
+  to the recorded mechanism implementation commit.
+- All eight numerical CSV outputs were byte-identical between
+  the earlier mechanism run `20261221T003521248525Z` and the
+  final post-correction run `20261221T005607530988Z`.
+
+The final post-correction run is adopted as the publication source.
+
+#### Verified computational expenditure
+
+| Experiment | Unique policies | Transitions | Worker-hours |
+|---|---:|---:|---:|
+| EXP-7B | 2 | 503808 | 2.910527 |
+| EXP-7D | 10 | 2519040 | 14.286500 |
+| EXP-7E | 3 | 755712 | 9.285659 |
+| EXP-7F | 9 | 2267136 | 7.242028 |
+| EXP-7G | 3 | 755712 | 8.481959 |
+| EXP-7H | 3 | 6045696 | 18.442909 |
+| Total | 30 | 12847104 | 60.649583 |
+
+Worker-hours represent summed recorded training process runtimes.
+Concurrent execution means that these values must be distinguished
+from elapsed wall-clock time and CPU core-hours.
+
+All 30 policy identifiers, training-run paths and registered final
+checkpoint hashes were unique.
+
+#### Validation structure
+
+- Validation patients: adult#004 and adult#005.
+- Scenario seeds per patient: 10.
+- Episodes per policy: 20.
+- Total validation episodes: 600.
+- Maximum possible decisions: 288000.
+- Observed decisions: 284763.
+- Missing decisions: 3237.
+- Aggregate completion: 98.876042%.
+- Prematurely terminated episodes: 14.
+
+The full policy-patient-scenario Cartesian product was verified.
+Recorded initial BG and component seeds were consistent across paired
+validation scenarios.
+
+Patient and scenario manifests were disjoint across training,
+validation and test partitions.
+
+Observed TIR, TBR70, TBR54, TAR180 and TAR250 were recalculated
+from saved episode counts. Range partition identities, severe-event
+subset relationships and missing-horizon sensitivity bounds passed.
+
+Policy-level outcomes were verified using equal episode weighting.
+Worst-patient TBR70 and termination accounting were independently
+recalculated from the episode records.
+
+#### Competence breakdown
+
+| Criterion | Policies passing |
+|---|---:|
+| TIR >= 70% | 1/30 |
+| TBR70 <= 10% | 3/30 |
+| Worst-patient TBR70 <= 20% | 3/30 |
+| Zero terminations | 28/30 |
+| Full completion | 28/30 |
+| Higher TIR than initial checkpoint | 10/30 |
+| Higher TIR than mapping-specific random controller | 18/30 |
+| Both pooled glucose thresholds | 0/30 |
+| Complete mapping-specific competence criteria | 0/30 |
+
+No policy simultaneously met the pooled TIR and TBR70 thresholds,
+even before applying the additional competence requirements.
+
+Only ten policies improved observed validation TIR relative to their
+initial policy. This outcome motivates discussion of the relationship
+between the discounted training objective and the evaluation metrics.
+It does not independently demonstrate unsuccessful reward optimisation.
+
+The competence criteria are experimental definitions for this study
+and do not establish clinical safety.
+
+#### Action and learning diagnostics
+
+The 60 patient-policy summary records were verified against the
+600 episode-level action diagnostic records.
+
+Checks included valid episode counts, action coefficient of variation,
+CGM-action slope scaling, applied insulin rate agreement, paired
+PPO/reference rate ratios and termination accounting.
+
+No validation episode had exactly identical minimum and maximum
+applied insulin rates. Near-constant behaviour must therefore be
+distinguished from exactly constant output.
+
+All 27 absolute-mapping policies exhibited nonzero observed TBR70
+in adult#004 and a mean episode-level PPO/reference insulin delivery
+rate ratio above one.
+
+The observed ratio range was 1.309234 to 3.013581.
+
+All three patient-relative policies exhibited zero observed TBR70
+in both validation adults. However, seed 7202 terminated prematurely
+in all ten adult#004 scenarios, with mean completion of 37.604167%
+and a mean PPO/reference delivery ratio of 0.104904.
+
+These findings are descriptive. The reference controller uses
+privileged information and its delivery rate does not directly
+measure physiological insulin requirements. Paired closed-loop
+trajectories can differ in experienced states and observed durations.
+
+The complete recorded PPO training progress consisted of 6273
+rollout iterations across 30 unique policies.
+
+- Standard training budget: 123 iterations per policy.
+- Extended training budget: 984 iterations per policy.
+
+Recorded timestep sequences and first/last 20-row learning summaries
+were verified.
+
+#### Remaining limitations and next steps
+
+These checks establish integrity and internal numerical consistency
+of the processed recovery evidence.
+
+Independent verification of the original raw trajectory files,
+training logs and checkpoint bytes remains part of the final
+reproducibility audit.
+
+The historical absence of contemporaneous EXP-7B processed-output
+hashes remains documented.
+
+The recovery investigation remains exploratory. No recovery policy
+will be advanced to held-out population evaluation.
+
+Next steps are regression testing of the verification implementation,
+publication figure and table generation, final archive verification
+and computational freeze.
+
+### 2026-12-21 — Recovery verification regression testing
+
+Implemented `tests/test_recovery_verification.py` to test the
+integrity and statistical verification utilities.
+
+Thirty additional regression tests cover:
+
+- SHA-256 integrity and deliberate file modification.
+- Missing and incomplete output registers.
+- Floating-point tolerance and undefined numerical values.
+- Duplicate and missing experimental identifiers.
+- Glucose-range accounting and sensitivity bounds.
+- Equal-episode versus decision-weighted aggregation.
+- Worst-patient outcomes and termination accounting.
+- Recovery competence classification.
+
+Synthetic observations with independently specified mathematical
+outcomes were used to test valid and deliberately corrupted inputs.
+
+Targeted verification suite: 30/30 tests passed.
+
+The complete regression suite was executed twice:
+
+- 407 tests passed in 20.092 seconds.
+- 407 tests passed in 35.879 seconds.
+
+The processed recovery-mechanism verification stage is complete.
+
+Remaining computational work consists of publication figure and table
+generation, raw evidence verification, repository organisation and
+the final computational freeze.
+
+No experimental design, training configuration, checkpoint,
+evaluation policy or decision threshold was changed.
