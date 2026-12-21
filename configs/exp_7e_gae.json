@@ -1,0 +1,12 @@
+{
+    "experiment_id": "EXP-7E",
+    "source_spec": "configs/exp_7d_population.json",
+    "training_seeds": [
+        7201,
+        7202,
+        7203
+    ],
+    "gae_lambda": 0.97,
+    "config_directory": "configs/exp_7e_members",
+    "output_directory": "results/raw/EXP-7E"
+}
