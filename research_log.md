@@ -5118,3 +5118,25 @@ These results provide further evidence against direct final-policy action satura
 Independent extended-budget result integrity verification: passed.
 
 Limitations: historical raw trajectories, the original preflight specification hashes and checkpoint execution were not independently reverified in this audit. The full regression suite outcome was reported by the researcher.
+
+## 2026-12-21 — Recovery experiment consolidation completed
+
+**Analysis:** RECOVERY-SUMMARY
+
+**Analysis commit:** `7135e96cd275162326150aefdc9b0834b31ed801`
+
+**Output directory:** `results/processed/RECOVERY-SUMMARY/20261220T235939678855Z`
+
+The recovery experiments EXP-7B, EXP-7D, EXP-7E, EXP-7F, EXP-7G and EXP-7H were consolidated into a common numerical evidence register. Historical controls were deduplicated using training-run identities and checkpoint hashes. Initial and final checkpoint integrity, training budgets, training provenance, patient–scenario pairing and reused evaluation outcomes were checked.
+
+The consolidation identified 30 unique trained policies, 12,847,104 training transitions and 60.649583 training worker-hours. The unique final-policy validation dataset contains 600 episodes. Twenty-three matched intervention contrasts were calculated.
+
+All 13 consolidation unit tests and the full regression suite passed. Independent inspection of the exported archive confirmed ZIP integrity, all 11 registered output hashes and the absence of duplicate policy–patient–scenario records in the unique validation dataset.
+
+None of the 30 recovery policies satisfied the complete competence criteria. Increasing the training budget eightfold reduced mean observed TBR70 by 1.809028 percentage points but reduced mean TIR by 0.159722 percentage points relative to the matched short-budget controls.
+
+Patient-relative action calibration eliminated observed hypoglycaemia but reduced mean TIR by 15.874220 percentage points and resulted in ten premature terminations. These outcomes do not demonstrate successful controller recovery.
+
+EXP-7B lacks a historical processed-output hash register; this limitation is retained in the source audit. No retrospective historical hash verification is claimed.
+
+The recovery investigation is treated as exploratory development analysis. No recovery policy is advanced to held-out population testing. Subsequent work will focus on descriptive failure-mechanism analysis, reproducibility, publication figures and manuscript preparation.
