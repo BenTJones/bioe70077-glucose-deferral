@@ -1,0 +1,12 @@
+{
+  "experiment_id": "RECOVERY-MECHANISMS",
+  "recovery_config": "configs/recovery_summary.json",
+  "recovery_summary": "results/processed/RECOVERY-SUMMARY/20261220T235939678855Z",
+  "output_directory": "results/processed/RECOVERY-MECHANISMS",
+  "expected_policies": 30,
+  "expected_horizon": 480,
+  "low_cgm_threshold": 70.0,
+  "high_cgm_threshold": 180.0,
+  "boundary_fraction": 0.01,
+  "learning_window": 20
+}
