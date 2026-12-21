@@ -642,16 +642,39 @@ def analyse_learning(policy, spec):
 
     directory = root / policy["policy_id"]
 
-    paths = list(directory.rglob("progress.csv"))
+    if policy["experiment"] == "EXP-7B":
 
-    if len(paths) != 1:
-        raise RuntimeError(
-            f"Expected one progress file: {directory}"
+        filenames = {
+            "R0": "r0_progress.csv",
+            "R1": "r1_progress.csv",
+        }
+
+        condition = policy["condition"]
+
+        if condition not in filenames:
+            raise RuntimeError(
+                f"Unknown EXP-7B condition: {condition}"
+            )
+
+        progress_path = (
+            directory / "logs" / filenames[condition]
         )
 
-    progress_path = paths[0]
+    else:
+
+        progress_path = (
+            directory / "logs" / "progress.csv"
+        )
 
     monitor_path = directory / "training.monitor.csv"
+
+    for path in [progress_path, monitor_path]:
+
+        if not path.is_file():
+            raise RuntimeError(
+                f"Missing training log: {path}"
+            )
+
 
     progress = pd.read_csv(progress_path)
 
@@ -664,7 +687,7 @@ def analyse_learning(policy, spec):
         directory / "experiment_config.json"
     )
 
-    n_steps = int(config["ppo"]["n_steps"])
+    n_steps = int(config["training"]["ppo"]["n_steps"])
 
     transitions = int(policy["actual_timesteps"])
 
