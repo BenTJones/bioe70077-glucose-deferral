@@ -559,7 +559,7 @@ def analyse_policy(
         reference_episodes,
     )
 
-    directory = root / policy["training_run"]
+    directory = root / policy["policy_id"]
 
     environment = load_json(
         directory / "environment_config.json"
@@ -640,7 +640,7 @@ def analyse_policy(
 
 def analyse_learning(policy, spec):
 
-    directory = root / policy["training_run"]
+    directory = root / policy["policy_id"]
 
     paths = list(directory.rglob("progress.csv"))
 
