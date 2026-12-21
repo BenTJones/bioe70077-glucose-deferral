@@ -5140,3 +5140,25 @@ Patient-relative action calibration eliminated observed hypoglycaemia but reduce
 EXP-7B lacks a historical processed-output hash register; this limitation is retained in the source audit. No retrospective historical hash verification is claimed.
 
 The recovery investigation is treated as exploratory development analysis. No recovery policy is advanced to held-out population testing. Subsequent work will focus on descriptive failure-mechanism analysis, reproducibility, publication figures and manuscript preparation.
+
+### 2026-12-21 — Recovery mechanism analysis completed
+
+Completed the consolidated action-dynamics and learning-dynamics analysis across the 30 unique recovery policies from EXP-7B and EXP-7D–H.
+
+The analysis uses the original evaluation trajectories and training logs identified through the recovery provenance register. Historical controls are deduplicated, and no additional simulator evaluations or policy training were performed.
+
+The learning-analysis integration check successfully processed all 30 policies and 6,273 recorded rollout iterations. All 17 targeted mechanism-analysis regression tests passed.
+
+The first successful end-to-end mechanism-analysis run was saved to `results/processed/RECOVERY-MECHANISMS/20261221T003521248525Z`, containing 600 unique validation episodes and 284,763 observed decisions.
+
+Integration corrections addressed trajectory-count exception handling, canonical training-run path resolution, historical EXP-7B progress filenames and the nested PPO configuration structure. The final correction was committed and pushed as `96fed9f`.
+
+The diagnostics identify heterogeneous controller failure modes, including near-constant insulin delivery, negative CGM–action associations, insufficient modulation despite strong positive correlations, and patient-dependent dosing discrepancies relative to the privileged reference controller.
+
+All 27 absolute-mapping recovery policies exhibited observed hypoglycaemia in adult004 and higher mean episode-level insulin delivery ratios relative to the paired reference. Patient-relative mappings eliminated observed hypoglycaemia but did not recover adequate regulation.
+
+These findings are exploratory and descriptive. Closed-loop action–glucose associations are not causal estimates, reference insulin delivery is not a direct measurement of physiological requirements, and incomplete episodes constrain interpretation.
+
+Recovery training and simulator evaluation are closed. Remaining computational work consists of publication figure and table generation, output verification, and the final reproducibility audit.
+
+Independent verification of the final committed mechanism-analysis output hashes remains pending.
