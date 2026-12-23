@@ -1,0 +1,22 @@
+Setting,Pendulum,Glucose
+Algorithm,PPO,PPO
+Environment,Pendulum-v1,SimGlucose
+Training policies,3,25
+Training seeds,"101, 201, 301",1001--1025
+Requested transitions,100000,250000
+Actual transitions,102400,251904
+Rollout steps,1024,2048
+Epochs,10,10
+Discount factor,0.9,0.99
+GAE lambda,0.95,0.95
+Learning rate,0.001,0.0003
+Clip range,0.2,0.2
+Device,cpu,cpu
+CPU threads,2,1
+Observation history,Not applicable,20
+Actor layers,Zoo configuration,"[64, 64]"
+Critic layers,Zoo configuration,"[64, 64]"
+Activation,Zoo configuration,tanh
+Reward,Environment reward,negative_risk_terminal
+Sensor,Not applicable,Dexcom
+Pump,Not applicable,Insulet

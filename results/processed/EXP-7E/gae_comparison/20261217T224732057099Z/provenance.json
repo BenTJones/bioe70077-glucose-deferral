@@ -1,0 +1,88 @@
+{
+    "config_sha256": "8f5592f3a2acf6c5d66b1a3778a210a728c84ccff932307bf0a395323c4faaee",
+    "source_config_sha256": "98b793a698a151ab2d5b800b705febfad095a7b73a5f1814adc34b15586f59cb",
+    "analysis_commit": "d16ac68f24652c5c42441abbbf6fa11c3cc3c5cb",
+    "sources": [
+        {
+            "condition": "lambda_095",
+            "training_seed": 7201,
+            "training_run": "results\\raw\\EXP-7D\\LSTM_7201\\20261216T222813322002Z",
+            "evaluation_run": "results\\raw\\EXP-7D\\LSTM_7201\\20261216T222813322002Z\\evaluation\\20261217T124308384977Z",
+            "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "db85cc06ed245d5a30a717fc4b76ee68964fcaee6731e0b55accb09bca8586e9",
+            "initial_checkpoint_sha256": "3d3f868e1e0a612584064c7305c50164371ca5b0ec9f816f75309a809b868e2c",
+            "episodes_sha256": "bd663f2a19d6a29ea232d3fed223de005fc5a3efdc2eb7ac17993738bdc3342f",
+            "steps_sha256": "73098f0a96a4cf84f870dcfbc13f9429caaf6d511be1a4398c87ce49c50bd4f6"
+        },
+        {
+            "condition": "lambda_097",
+            "training_seed": 7201,
+            "training_run": "results\\raw\\EXP-7E\\LSTM_7201\\20261217T134436986257Z",
+            "evaluation_run": "results\\raw\\EXP-7E\\LSTM_7201\\20261217T134436986257Z\\evaluation\\20261217T174150805638Z",
+            "training_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "6a36948bfe6e53795f2d4a18c8c015aafc9eef173c2059c9ede1cf45ec539791",
+            "initial_checkpoint_sha256": "a90117cfcdb99dbc797949a1f601321e37a4cb1d91a4fec16e892a65dda1e278",
+            "episodes_sha256": "c5472970927bb1ce5ced613c638d8e345763c0856901185b2afd1b619778d2c4",
+            "steps_sha256": "b69e86101b0b66d5916e9d870631192381e1600d461e38d2e84cddedd4429a31"
+        },
+        {
+            "condition": "lambda_095",
+            "training_seed": 7202,
+            "training_run": "results\\raw\\EXP-7D\\LSTM_7202\\20261217T011721855574Z",
+            "evaluation_run": "results\\raw\\EXP-7D\\LSTM_7202\\20261217T011721855574Z\\evaluation\\20261217T124832827744Z",
+            "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "92c2fb081bf832dbc3705c235a6e48f1d43281fbfdf1a8e1ffb5b79887936ca8",
+            "initial_checkpoint_sha256": "f4a9ecab34214218e6cc4ea92518d9446a84c20661f5dbb3143a338c2544f574",
+            "episodes_sha256": "8bf9343db9a0904eb654660c39d4fcca2fe263351158457013280da4774481d4",
+            "steps_sha256": "014bee8824284f634ea2051151bd2b3e91a9c9d23b6681784e303280ac0ef39a"
+        },
+        {
+            "condition": "lambda_097",
+            "training_seed": 7202,
+            "training_run": "results\\raw\\EXP-7E\\LSTM_7202\\20261217T134440907299Z",
+            "evaluation_run": "results\\raw\\EXP-7E\\LSTM_7202\\20261217T134440907299Z\\evaluation\\20261217T174214146525Z",
+            "training_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "da04b345e91c3fb6e2d2d10ae9e314edaec877d062a8f3210ddfef625932be94",
+            "initial_checkpoint_sha256": "bb3211635f7cce3546353b94210beffc97e4e32c006f19ffbe9f90d59b981cac",
+            "episodes_sha256": "2c56fd0e9595ae4bd772320d4b6f089f4bcbd5e088e377420d8abf663f695738",
+            "steps_sha256": "7eced3e3159ef42cb33598947c975a8667985324e0981cbfff9b4ff52b8d756a"
+        },
+        {
+            "condition": "lambda_095",
+            "training_seed": 7203,
+            "training_run": "results\\raw\\EXP-7D\\LSTM_7203\\20261217T011733248006Z",
+            "evaluation_run": "results\\raw\\EXP-7D\\LSTM_7203\\20261217T011733248006Z\\evaluation\\20261217T125354585447Z",
+            "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "eb73d1f6d36a7a66ec2505181ab4918da90105983b5d5d59d9f396c9ceae0c95",
+            "initial_checkpoint_sha256": "987cce75bc3459f6d7a8f1bd699a4a9471c79fec7e6588ac7d29e639b25719cc",
+            "episodes_sha256": "421bf3dcf1070616a4211b73196d247cc58f7491c3d09c1ef4b401d0ac84cac9",
+            "steps_sha256": "79c58c5f7ff6b995614e2e29a7f298670db82aa118ba839a71f6d71133d68c70"
+        },
+        {
+            "condition": "lambda_097",
+            "training_seed": 7203,
+            "training_run": "results\\raw\\EXP-7E\\LSTM_7203\\20261217T134452752823Z",
+            "evaluation_run": "results\\raw\\EXP-7E\\LSTM_7203\\20261217T134452752823Z\\evaluation\\20261217T174218341340Z",
+            "training_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+            "checkpoint_sha256": "1f5b72a76843d42393a0f59775326e586828a26c813720384fe1eed80a70b185",
+            "initial_checkpoint_sha256": "8862c77f5aa4e94941b8a0cf52b088ff942431e770fa76dbce4d7e8f89a69051",
+            "episodes_sha256": "d2cdc416031886f8132851daa937b697e8b8d9363fac0d429d67b1fe60fbf75c",
+            "steps_sha256": "fa314f5449fc8dde6a6239137b067edd4438f326a9b9822752f02ad608c9f7af"
+        }
+    ],
+    "output_sha256": {
+        "paired_contrasts.csv": "ee3d45c2aa23228d784eabb8a4ee9b28d8423a9a56682515989698c3003baa80",
+        "policy_competence.csv": "eed47cc1ded07fab0d0a242cafe3071281f8fdb84425f39212dfa03edfc46585",
+        "episodes.csv": "b89541ccd681bebe897287691c73cfdffa2d37c02b5efff5e3d7852aa76803ab",
+        "patient_summary.csv": "94919221a5717c86b03a8ecc5322e8fa9ae22f04499760a4dbdc043dcc17a4a2",
+        "action_statistics.csv": "45b9d69d02cbc7e9d4c6a446d844ec5776d59f8c815f9195d929b565029a56e5",
+        "action_summary.csv": "ee1a15244a561706cdf4e098e248be7cae5321e2d70137f2ed3f80d94fe8cf9c",
+        "decision.json": "78834645d90b4904d13d6fdab82d10bf54ebb15cbc435fdcc46b79d0436c4de5"
+    }
+}

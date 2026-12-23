@@ -1,0 +1,5 @@
+stage,policies,transitions,worker_hours
+Pendulum,3,307200,0.0702126615
+Main glucose,25,6297600,21.0720577307
+Recovery,30,12847104,60.6495825686
+Total,58,19451904,81.7918529608

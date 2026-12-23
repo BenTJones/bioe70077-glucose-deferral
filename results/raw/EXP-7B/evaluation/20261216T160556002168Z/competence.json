@@ -1,0 +1,38 @@
+[
+    {
+        "candidate": "R0",
+        "patient_name": "adult#001",
+        "episodes": 10,
+        "mean_tir_pct": 98.33333333333334,
+        "mean_tbr70_pct": 1.125,
+        "terminations": 0,
+        "initial_mean_tir_pct": 92.91666666666666,
+        "random_mean_tir_pct": 91.91666666666667,
+        "checks": {
+            "tir": true,
+            "tbr70": true,
+            "terminations": true,
+            "completion": true,
+            "improvement": true
+        },
+        "passed": true
+    },
+    {
+        "candidate": "R1",
+        "patient_name": "adult#001",
+        "episodes": 10,
+        "mean_tir_pct": 96.5,
+        "mean_tbr70_pct": 0.3333333333333333,
+        "terminations": 0,
+        "initial_mean_tir_pct": 92.83333333333334,
+        "random_mean_tir_pct": 91.91666666666667,
+        "checks": {
+            "tir": true,
+            "tbr70": true,
+            "terminations": true,
+            "completion": true,
+            "improvement": true
+        },
+        "passed": true
+    }
+]

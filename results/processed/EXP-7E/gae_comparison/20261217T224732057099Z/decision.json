@@ -1,0 +1,11 @@
+{
+    "checks": {
+        "all_seeds_reduce_tbr70": true,
+        "mean_tir_improves": false,
+        "no_additional_terminations": true
+    },
+    "advance": false,
+    "mean_delta_tir": -0.024305555555557135,
+    "mean_delta_tbr70": -4.354166666666665,
+    "candidate_passed_policies": 0
+}

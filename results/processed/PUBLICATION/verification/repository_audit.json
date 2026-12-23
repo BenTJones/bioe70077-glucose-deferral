@@ -1,0 +1,57 @@
+{
+    "git_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+    "tracked_files": 1000,
+    "untracked_files": 687,
+    "tracked_bytes": 88616378,
+    "untracked_bytes": 30034939,
+    "large_files": [],
+    "oversized_files": [],
+    "literature_files": [
+        {
+            "path": "literature/literature_table.md",
+            "bytes": 0
+        }
+    ],
+    "checkpoint_candidates": [],
+    "raw_trajectory_candidates": [
+        {
+            "path": "results/raw/EXP-0/reward_terminal_B/20261211T194825882625Z/evaluation/20261211T205738268931Z/steps.csv",
+            "bytes": 8477308
+        },
+        {
+            "path": "results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/evaluation/20261211T204857687731Z/steps.csv",
+            "bytes": 8414594
+        },
+        {
+            "path": "results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/evaluation/20261211T020544768431Z/steps.csv",
+            "bytes": 8347142
+        },
+        {
+            "path": "results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/evaluation/20261211T195935089033Z/steps.csv",
+            "bytes": 8313130
+        },
+        {
+            "path": "results/raw/EXP-0/glucose_pilot/20261210T224031983835Z/evaluation/20261211T000523802562Z/steps.csv",
+            "bytes": 8290125
+        },
+        {
+            "path": "results/raw/EXP-0/glucose_pilot/20261210T215710814380Z/evaluation/20261210T222859547285Z/steps.csv",
+            "bytes": 8260741
+        },
+        {
+            "path": "results/raw/EXP-0/action_audit/20261210T152226547962Z/steps.csv",
+            "bytes": 2294563
+        }
+    ],
+    "patient_parameter_candidates": [],
+    "private_paper_candidates": [],
+    "ignored_tracked_files": [
+        "results/raw/EXP-0/action_audit/20261210T152226547962Z/steps.csv",
+        "results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/evaluation/20261211T020544768431Z/steps.csv",
+        "results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/evaluation/20261211T195935089033Z/steps.csv",
+        "results/raw/EXP-0/glucose_pilot/20261210T215710814380Z/evaluation/20261210T222859547285Z/steps.csv",
+        "results/raw/EXP-0/glucose_pilot/20261210T224031983835Z/evaluation/20261211T000523802562Z/steps.csv",
+        "results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/evaluation/20261211T204857687731Z/steps.csv",
+        "results/raw/EXP-0/reward_terminal_B/20261211T194825882625Z/evaluation/20261211T205738268931Z/steps.csv"
+    ]
+}

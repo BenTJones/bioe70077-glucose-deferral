@@ -1,0 +1,96 @@
+{
+    "verified_utc": "2026-12-22T14:20:34.996275+00:00",
+    "expected_figures": 11,
+    "passed": 11,
+    "failed": 0,
+    "results": [
+        {
+            "figure": "fig01_learning_curves",
+            "status": "passed",
+            "inputs_verified": 30,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "4ff703cbc9165d545d13a596ded48d38e24d6667206883edff13c5143a3c376f"
+        },
+        {
+            "figure": "fig02_primary_results",
+            "status": "passed",
+            "inputs_verified": 2,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "e3f882f91cd05d92b0009a8f35fbf49eac16cbd89a9f37c222dd9dc5a886644a"
+        },
+        {
+            "figure": "fig03_disagreement_informativeness",
+            "status": "passed",
+            "inputs_verified": 1,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "08be833a73749a7bbaae48b92e161d1988edfc685763e5a04a27f0a1f942963c"
+        },
+        {
+            "figure": "fig04_recovery_outcomes",
+            "status": "passed",
+            "inputs_verified": 2,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "73413a3011dea88842fd785bc95043f974023021d1369a5a6e7902f4938d3cf7"
+        },
+        {
+            "figure": "fig05_learning_and_responsiveness",
+            "status": "passed",
+            "inputs_verified": 2,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "06eccad36165ee0db06b909b2ac017dc467667a9b9fd6e9dc02851294a4009d2"
+        },
+        {
+            "figure": "fig06_critic_diagnostics",
+            "status": "passed",
+            "inputs_verified": 26,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "b29464290fd79fb67a206bc5e33d83a40515aa262d6305bac4fe8082ae189d82"
+        },
+        {
+            "figure": "fig07_aggregate_performance",
+            "status": "passed",
+            "inputs_verified": 1,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "48c5eb3eb0946d8e8d1591d76b8051ccddd658ef29912999064d26e68e42267f"
+        },
+        {
+            "figure": "fig08_rate_sensitivity",
+            "status": "passed",
+            "inputs_verified": 1,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "55f6c35bb059210bdc15d6acb0e3f1c570c3519857ccf376bc4a4b56b3a18fc3"
+        },
+        {
+            "figure": "figS01_trajectories_adult",
+            "status": "passed",
+            "inputs_verified": 1,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "d4f224ff295555cd8409add54d76d6c467939a59aa9483bd215e545f3d4dd205"
+        },
+        {
+            "figure": "figS01_trajectories_adolescent",
+            "status": "passed",
+            "inputs_verified": 1,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "c561d7e21e0e4c2d39744dcf2275b03903be0d0ce6f95604f953fcdbefe7db2c"
+        },
+        {
+            "figure": "figS01_trajectories_child",
+            "status": "passed",
+            "inputs_verified": 1,
+            "outputs_verified": 3,
+            "generation_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+            "provenance_sha256": "c0b021b03d21c2f9f7e6e5684e577281329b61f3139719df6f795ce74de38f39"
+        }
+    ]
+}

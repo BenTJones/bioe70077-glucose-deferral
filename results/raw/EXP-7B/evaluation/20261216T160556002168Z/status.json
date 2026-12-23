@@ -1,0 +1,15 @@
+{
+    "status": "completed",
+    "episodes": 180,
+    "runtime_seconds": 899.9021829999983,
+    "output_sha256": {
+        "competence.json": "a673ae0a671bde28bd62f069af8b307803161406ebff3a3d69fa69ccb3ef7e58",
+        "config.json": "b58e543f3e4108d7b6a82e194ccd0c59926d0e9964e07e15e03413eba63c4b6c",
+        "environment_config.json": "c59fdf301374af69eea116ea8d2b05f033b430cccce7bfff3cd69a132a715178",
+        "episodes.csv": "5b77de8fd9004415ea23bbe4d6321b97f0a7f26689b2e746ae1b856ff39c716a",
+        "paired_contrasts.csv": "51b781c2dd8d14492fc91bf038b137c8278636252fcb518629df61b5a8ef240f",
+        "provenance.json": "cd3c1846a6f89abb54dbf5bf3e7c8c08c50f7507610acb804e5eeeaac7d961f3",
+        "steps.csv": "afd6083ec25775270c7aca0e42fe415b25e7f50278142d1140a50389f3067a22",
+        "summary.csv": "711beb9c68e12cfacbc178a18d1129925cb28c7bc226de68124787a32227bda7"
+    }
+}

@@ -1,0 +1,478 @@
+{
+    "experiment_id": "RECOVERY-SUMMARY",
+    "config_sha256": "d2f34ac5753e2487817a8feef50560f17726cb212e20c9e3f842cddcd17f048d",
+    "analysis_commit": "7135e96cd275162326150aefdc9b0834b31ed801",
+    "git_status": "?? configs/exp_7e_gae.json\n?? configs/exp_7e_members/\n?? results/processed/EXP-7D/\n?? results/processed/EXP-7E/\n?? results/processed/EXP-7F/\n?? results/processed/RECOVERY-SUMMARY/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/20261211T215848661721Z/diagnostic_config.json\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/20261211T222119065184Z/diagnostic_config.json\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/20261211T222129238710Z/diagnostic_config.json\n?? results/raw/EXP-1/launcher/\n?? results/raw/EXP-3/launcher/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/environment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/experiment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/initial_policy.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/logs/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/status.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/summary.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/training.monitor.csv\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/environment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/experiment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/initial_policy.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/logs/\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/status.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/summary.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/training.monitor.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/competence.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/environment_config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/episodes.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/paired_contrasts.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/status.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/summary.csv\n?? results/raw/EXP-7D/\n?? results/raw/EXP-7E/\n?? results/raw/EXP-7F/\n?? results/raw/EXP-7G/\n?? results/raw/EXP-7H/",
+    "sources": [
+        {
+            "experiment": "EXP-7B",
+            "directory": "results/raw/EXP-7B/evaluation/20261216T160556002168Z",
+            "episode_count": 180,
+            "decision_count": 86400,
+            "patients": [
+                "adult#001",
+                "adult#004",
+                "adult#005"
+            ],
+            "controllers": [
+                "R0_final",
+                "R0_initial",
+                "R1_final",
+                "R1_initial",
+                "random",
+                "reference"
+            ],
+            "episode_sha256": "5b77de8fd9004415ea23bbe4d6321b97f0a7f26689b2e746ae1b856ff39c716a",
+            "provenance_sha256": "cd3c1846a6f89abb54dbf5bf3e7c8c08c50f7507610acb804e5eeeaac7d961f3",
+            "hash_verification": {
+                "status": "no_recorded_output_hashes",
+                "verified_files": 0
+            },
+            "checkpoint_records": [],
+            "source_record_count": 0
+        },
+        {
+            "experiment": "EXP-7D",
+            "directory": "results/processed/EXP-7D/population_summary/20261217T133052928527Z",
+            "episode_count": 800,
+            "decision_count": 384000,
+            "patients": [
+                "adult#004",
+                "adult#005"
+            ],
+            "controllers": [
+                "initial_ppo",
+                "ppo",
+                "random",
+                "reference"
+            ],
+            "episode_sha256": "1d79e03053d29e89bed257cd5b3a5f44a3fddf24eb8688e61c865c9e4379ce8f",
+            "provenance_sha256": "3fa64b0f6beb9324cf9c510101a9f017b271370553309f6b02bbc9fa2f5c7f2b",
+            "hash_verification": {
+                "status": "passed",
+                "verified_files": 5
+            },
+            "checkpoint_records": [
+                {
+                    "condition": null,
+                    "architecture": "MLP",
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7201\\20261216T222811912809Z",
+                    "checkpoint_sha256": "ea6801e2cd1bebc6dfd48aeb45ea031f24c7400137c4dd9a254fea908f824e03"
+                },
+                {
+                    "condition": null,
+                    "architecture": "MLP",
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7202\\20261216T222835859911Z",
+                    "checkpoint_sha256": "12659d074d1cf2b37fab44069e34422439e616cc4ca993e3ec8f6c7323b83ad6"
+                },
+                {
+                    "condition": null,
+                    "architecture": "MLP",
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7203\\20261217T012053051365Z",
+                    "checkpoint_sha256": "71e340f0f52d52bcecb025171542c8e6098a96cd2c10461d733e39d42e95fe83"
+                },
+                {
+                    "condition": null,
+                    "architecture": "MLP",
+                    "training_seed": 7204,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7204\\20261217T021024318554Z",
+                    "checkpoint_sha256": "84a9ef3dabd64b82041974d47f343032c23e2bbbe6bdd9ffeec863c9d0c65fdd"
+                },
+                {
+                    "condition": null,
+                    "architecture": "MLP",
+                    "training_seed": 7205,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7205\\20261217T021055416005Z",
+                    "checkpoint_sha256": "9059e88cf644642f208c51b3d072f08b3a4dcb8335cf1d1eda01dc85ed3fab20"
+                },
+                {
+                    "condition": null,
+                    "architecture": "LSTM",
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7201\\20261216T222813322002Z",
+                    "checkpoint_sha256": "db85cc06ed245d5a30a717fc4b76ee68964fcaee6731e0b55accb09bca8586e9"
+                },
+                {
+                    "condition": null,
+                    "architecture": "LSTM",
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7202\\20261217T011721855574Z",
+                    "checkpoint_sha256": "92c2fb081bf832dbc3705c235a6e48f1d43281fbfdf1a8e1ffb5b79887936ca8"
+                },
+                {
+                    "condition": null,
+                    "architecture": "LSTM",
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7203\\20261217T011733248006Z",
+                    "checkpoint_sha256": "eb73d1f6d36a7a66ec2505181ab4918da90105983b5d5d59d9f396c9ceae0c95"
+                },
+                {
+                    "condition": null,
+                    "architecture": "LSTM",
+                    "training_seed": 7204,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7204\\20261217T020942528009Z",
+                    "checkpoint_sha256": "938e3a339d8688a9ffa2b479457de511374d01c1cba10730fed94c0464e8ed13"
+                },
+                {
+                    "condition": null,
+                    "architecture": "LSTM",
+                    "training_seed": 7205,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7205\\20261217T025951675898Z",
+                    "checkpoint_sha256": "654c4b6b274209f9dd0ea1796a698c04082fde53d46cb09e5b3c02c816776b5d"
+                }
+            ],
+            "source_record_count": 10
+        },
+        {
+            "experiment": "EXP-7E",
+            "directory": "results/processed/EXP-7E/gae_comparison/20261217T224732057099Z",
+            "episode_count": 480,
+            "decision_count": 230400,
+            "patients": [
+                "adult#004",
+                "adult#005"
+            ],
+            "controllers": [
+                "initial_ppo",
+                "ppo",
+                "random",
+                "reference"
+            ],
+            "episode_sha256": "b89541ccd681bebe897287691c73cfdffa2d37c02b5efff5e3d7852aa76803ab",
+            "provenance_sha256": "98c14602bba2cc24c885c46bcdde079cfbf8c3cb59740a11dfab24809f7f698d",
+            "hash_verification": {
+                "status": "passed",
+                "verified_files": 7
+            },
+            "checkpoint_records": [
+                {
+                    "condition": "lambda_095",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7201\\20261216T222813322002Z",
+                    "checkpoint_sha256": "db85cc06ed245d5a30a717fc4b76ee68964fcaee6731e0b55accb09bca8586e9"
+                },
+                {
+                    "condition": "lambda_097",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7E\\LSTM_7201\\20261217T134436986257Z",
+                    "checkpoint_sha256": "6a36948bfe6e53795f2d4a18c8c015aafc9eef173c2059c9ede1cf45ec539791"
+                },
+                {
+                    "condition": "lambda_095",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7202\\20261217T011721855574Z",
+                    "checkpoint_sha256": "92c2fb081bf832dbc3705c235a6e48f1d43281fbfdf1a8e1ffb5b79887936ca8"
+                },
+                {
+                    "condition": "lambda_097",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7E\\LSTM_7202\\20261217T134440907299Z",
+                    "checkpoint_sha256": "da04b345e91c3fb6e2d2d10ae9e314edaec877d062a8f3210ddfef625932be94"
+                },
+                {
+                    "condition": "lambda_095",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7203\\20261217T011733248006Z",
+                    "checkpoint_sha256": "eb73d1f6d36a7a66ec2505181ab4918da90105983b5d5d59d9f396c9ceae0c95"
+                },
+                {
+                    "condition": "lambda_097",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7E\\LSTM_7203\\20261217T134452752823Z",
+                    "checkpoint_sha256": "1f5b72a76843d42393a0f59775326e586828a26c813720384fe1eed80a70b185"
+                }
+            ],
+            "source_record_count": 6
+        },
+        {
+            "experiment": "EXP-7F",
+            "directory": "results/processed/EXP-7F/factorial_comparison/20261218T140248810426Z",
+            "episode_count": 960,
+            "decision_count": 437236,
+            "patients": [
+                "adult#004",
+                "adult#005"
+            ],
+            "controllers": [
+                "initial_ppo",
+                "ppo",
+                "random",
+                "reference"
+            ],
+            "episode_sha256": "43dfa77e2e5d1a5b2725d2fc29f11c56691ad46cff9cad3ee30296be5c8258ff",
+            "provenance_sha256": "b76f91ddd31bf9077c4493685ae71258ad6047ebbfc11247802e1e5ab4aee14b",
+            "hash_verification": {
+                "status": "passed",
+                "verified_files": 8
+            },
+            "checkpoint_records": [
+                {
+                    "condition": "F0",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7201\\20261216T222813322002Z",
+                    "checkpoint_sha256": "db85cc06ed245d5a30a717fc4b76ee68964fcaee6731e0b55accb09bca8586e9"
+                },
+                {
+                    "condition": "F0",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7202\\20261217T011721855574Z",
+                    "checkpoint_sha256": "92c2fb081bf832dbc3705c235a6e48f1d43281fbfdf1a8e1ffb5b79887936ca8"
+                },
+                {
+                    "condition": "F0",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7203\\20261217T011733248006Z",
+                    "checkpoint_sha256": "eb73d1f6d36a7a66ec2505181ab4918da90105983b5d5d59d9f396c9ceae0c95"
+                },
+                {
+                    "condition": "F1",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7F\\F1_LSTM_7201\\20261218T012148594920Z",
+                    "checkpoint_sha256": "ac2ca56e1742194f13fbdbf3b81d6f150b3eb5284af30e45650fdc5cccfa3b78"
+                },
+                {
+                    "condition": "F2",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7F\\F2_LSTM_7201\\20261217T234504897807Z",
+                    "checkpoint_sha256": "f260299832fb9ff5f1e9787c4b31ba349d2d2ef79fa0d07cf804570dc3326906"
+                },
+                {
+                    "condition": "F3",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7F\\F3_LSTM_7201\\20261217T234453887479Z",
+                    "checkpoint_sha256": "fe2ccf18bc55df54d5d9e70a73335384831858e8b85b95f3f9b37212f346e3ef"
+                },
+                {
+                    "condition": "F1",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7F\\F1_LSTM_7202\\20261218T003313542694Z",
+                    "checkpoint_sha256": "5967629e67b0f8e9fbbf7008ce2079ffea8b94e7ca964f4f855ef648acadbd39"
+                },
+                {
+                    "condition": "F2",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7F\\F2_LSTM_7202\\20261218T021359012125Z",
+                    "checkpoint_sha256": "7ddc12dce12f09d62d488a585651b9bf12407569496f354491e70cf03517fdde"
+                },
+                {
+                    "condition": "F3",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7F\\F3_LSTM_7202\\20261218T021028647632Z",
+                    "checkpoint_sha256": "97bbc960f1b9cde3f8fd3f6bdc3e808db4a94ad35b7116486321188a952066ff"
+                },
+                {
+                    "condition": "F1",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7F\\F1_LSTM_7203\\20261218T025950002804Z",
+                    "checkpoint_sha256": "7002e334022e227d52c19884f85af27b0b32176f1fa97b0a73b32952ce53f28c"
+                },
+                {
+                    "condition": "F2",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7F\\F2_LSTM_7203\\20261218T012224933282Z",
+                    "checkpoint_sha256": "98d964bad7563b48306242a4e4d1487356048a35c58978824aa443cee7372d15"
+                },
+                {
+                    "condition": "F3",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7F\\F3_LSTM_7203\\20261218T003315076765Z",
+                    "checkpoint_sha256": "62e0c04914e4b200f397ad73c000bbf836ea4a369f987c9ee5b9ef8cba87a7af"
+                }
+            ],
+            "source_record_count": 12
+        },
+        {
+            "experiment": "EXP-7G",
+            "directory": "results/processed/EXP-7G/patient_relative_comparison/20261218T234424535617Z",
+            "episode_count": 480,
+            "decision_count": 227405,
+            "patients": [
+                "adult#004",
+                "adult#005"
+            ],
+            "controllers": [
+                "initial_ppo",
+                "ppo",
+                "random",
+                "reference"
+            ],
+            "episode_sha256": "168d61bf1fe45e582c4ad728199fd8d7b0fff44734b917a3b76acf5072ce2400",
+            "provenance_sha256": "b6a1ceb2e84d8a7a8ad24e5f9e725a4547e98121d012e3f62b42af20323518d6",
+            "hash_verification": {
+                "status": "passed",
+                "verified_files": 8
+            },
+            "checkpoint_records": [
+                {
+                    "condition": "absolute",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7201\\20261216T222811912809Z",
+                    "checkpoint_sha256": "ea6801e2cd1bebc6dfd48aeb45ea031f24c7400137c4dd9a254fea908f824e03"
+                },
+                {
+                    "condition": "relative",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7G\\PR_MLP_7201\\20261218T153813149610Z",
+                    "checkpoint_sha256": "92c9fca7a89be8dded1acd996ed668c51db2a86e9d9cb4d03b56414555bb30b6"
+                },
+                {
+                    "condition": "absolute",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7202\\20261216T222835859911Z",
+                    "checkpoint_sha256": "12659d074d1cf2b37fab44069e34422439e616cc4ca993e3ec8f6c7323b83ad6"
+                },
+                {
+                    "condition": "relative",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7G\\PR_MLP_7202\\20261218T153824286677Z",
+                    "checkpoint_sha256": "f63e002d69768861b49c86180ad1ff38b28e5016a6022064e6bcb989882b19e3"
+                },
+                {
+                    "condition": "absolute",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7D\\MLP_7203\\20261217T012053051365Z",
+                    "checkpoint_sha256": "71e340f0f52d52bcecb025171542c8e6098a96cd2c10461d733e39d42e95fe83"
+                },
+                {
+                    "condition": "relative",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7G\\PR_MLP_7203\\20261218T183639726448Z",
+                    "checkpoint_sha256": "51b0965ceb6df349ebb43fc2f92d97a9b32a6d1dbfcbfaf03658839c6ec6562e"
+                }
+            ],
+            "source_record_count": 6
+        },
+        {
+            "experiment": "EXP-7H",
+            "directory": "results/processed/EXP-7H/budget_comparison/20261220T231621852945Z",
+            "episode_count": 480,
+            "decision_count": 230400,
+            "patients": [
+                "adult#004",
+                "adult#005"
+            ],
+            "controllers": [
+                "initial_ppo",
+                "ppo",
+                "random",
+                "reference"
+            ],
+            "episode_sha256": "b7bd42f7c9d5b501152ed6261dab337c780c5bc5af2edcf9d1f911a3d7f04402",
+            "provenance_sha256": "43310722b315e85bcdcdb951b05b3467ce8b622be67db31daf22d3dfc821cacc",
+            "hash_verification": {
+                "status": "passed",
+                "verified_files": 12
+            },
+            "checkpoint_records": [
+                {
+                    "condition": "common_random_source",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7201\\20261216T222813322002Z",
+                    "checkpoint_sha256": "db85cc06ed245d5a30a717fc4b76ee68964fcaee6731e0b55accb09bca8586e9"
+                },
+                {
+                    "condition": "short",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7F\\F1_LSTM_7201\\20261218T012148594920Z",
+                    "checkpoint_sha256": "ac2ca56e1742194f13fbdbf3b81d6f150b3eb5284af30e45650fdc5cccfa3b78"
+                },
+                {
+                    "condition": "long",
+                    "architecture": null,
+                    "training_seed": 7201,
+                    "training_run": "results\\raw\\EXP-7H\\F1_LONG_7201\\20261219T150719019551Z",
+                    "checkpoint_sha256": "a478aa63ffa817e681e35aa8d85f60befb0a073af7423feea9e9868ba191e61c"
+                },
+                {
+                    "condition": "common_random_source",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7202\\20261217T011721855574Z",
+                    "checkpoint_sha256": "92c2fb081bf832dbc3705c235a6e48f1d43281fbfdf1a8e1ffb5b79887936ca8"
+                },
+                {
+                    "condition": "short",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7F\\F1_LSTM_7202\\20261218T003313542694Z",
+                    "checkpoint_sha256": "5967629e67b0f8e9fbbf7008ce2079ffea8b94e7ca964f4f855ef648acadbd39"
+                },
+                {
+                    "condition": "long",
+                    "architecture": null,
+                    "training_seed": 7202,
+                    "training_run": "results\\raw\\EXP-7H\\F1_LONG_7202\\20261219T150724700246Z",
+                    "checkpoint_sha256": "b6420b710131c5630e0baedd933505c3917ae70df2989b53b69fb96420eaede9"
+                },
+                {
+                    "condition": "common_random_source",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7D\\LSTM_7203\\20261217T011733248006Z",
+                    "checkpoint_sha256": "eb73d1f6d36a7a66ec2505181ab4918da90105983b5d5d59d9f396c9ceae0c95"
+                },
+                {
+                    "condition": "short",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7F\\F1_LSTM_7203\\20261218T025950002804Z",
+                    "checkpoint_sha256": "7002e334022e227d52c19884f85af27b0b32176f1fa97b0a73b32952ce53f28c"
+                },
+                {
+                    "condition": "long",
+                    "architecture": null,
+                    "training_seed": 7203,
+                    "training_run": "results\\raw\\EXP-7H\\F1_LONG_7203\\20261219T213636487398Z",
+                    "checkpoint_sha256": "4acb96d9294189d80ce30f78f1f3635f998237a02925913f35c11fa64ff2a74e"
+                }
+            ],
+            "source_record_count": 9
+        }
+    ],
+    "unique_training_runs": 30,
+    "unique_validation_episodes": 600,
+    "total_training_transitions": 12847104,
+    "total_worker_hours": 60.64958256863896,
+    "output_sha256": {
+        "recovery_training_registry.csv": "8b1a52c4c47b1bc08d7c3d4a299993faeb023542a42a5c6c991ccea935a3c5a7",
+        "recovery_policy_results.csv": "d4a4e4a7c622443787623bbb1f7738459ddf2cee60e3f38f8219feb27895fde1",
+        "recovery_policy_appearances.csv": "7b56a40e6e58b14f8194a32f817bcb423b8c96bdf8d0db46a13505dbe0ba9045",
+        "recovery_condition_summary.csv": "e31b24ef9d6fd6d68a70e8983e5279650bb75a40abf69e5932441cc43e6b8a67",
+        "recovery_patient_summary.csv": "efe74bbe320ecfd8dd7d913a4c4fcdd53b0c2fb19d17f160bb7d9c1634340f87",
+        "recovery_paired_contrasts.csv": "6ef2608754d97e08c7899d2bac75c7ea28ee773a14c42d0e5348daba845e68f8",
+        "recovery_effect_summary.csv": "18526ccdeece79ad217da8a8782f0e664a31dcdeca0afbdb9890c7098f8aa7ad",
+        "recovery_factorial_effects.csv": "4bfc5dae676ed9d6c8d9241276c40a3c3b8dc165c1c5113edc5a09968b4e9e49",
+        "recovery_compute_summary.csv": "88cdc27632af92cb3749285ad8542154e47450dc816804447845774b1c407ab9",
+        "recovery_unique_validation_episodes.csv": "55cbe4058c1747dce68c0f8356d3ed95901d096e88276a0647eb584c621e7522",
+        "recovery_nominal_summary.csv": "f43b47c684a509b7a0bf7d5f1bd760b215c94434ba7ae8c929ccffb543966640"
+    }
+}

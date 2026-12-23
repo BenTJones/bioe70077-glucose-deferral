@@ -1,0 +1,4 @@
+cohort,n_ensembles,delta_tbr70_pp,sd_tbr70_pp,delta_deferral_pp,ci_lower,ci_upper,within_rate_tolerance,wins
+adult,5,3.271439331,3.184053229,-3.962390618,,,2,1
+adolescent,5,1.489636675,2.559317196,3.750397978,-0.9529484364,3.878480497,2,1
+child,5,-0.4628956668,4.639793993,11.16019604,-4.646949436,2.826771736,0,2

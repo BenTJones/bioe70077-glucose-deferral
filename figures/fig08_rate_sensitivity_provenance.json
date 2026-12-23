@@ -1,0 +1,24 @@
+{
+    "figure": "fig08_rate_sensitivity",
+    "generated_utc": "2026-12-22T12:58:35.486759+00:00",
+    "git_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+    "git_status": "?? configs/publication.json\n?? figures/\n?? final_regression_tests.txt\n?? publication.json\n?? recovery_verification_regression.txt\n?? results/processed/EXP-7D/\n?? results/processed/EXP-7E/\n?? results/processed/EXP-7F/\n?? results/processed/PUBLICATION/\n?? results/processed/RECOVERY-MECHANISMS/\n?? results/processed/RECOVERY-SUMMARY/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/20261211T215848661721Z/diagnostic_config.json\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/20261211T222119065184Z/diagnostic_config.json\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/20261211T222129238710Z/diagnostic_config.json\n?? results/raw/EXP-1/launcher/\n?? results/raw/EXP-3/launcher/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/environment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/experiment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/initial_policy.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/logs/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/status.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/summary.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/training.monitor.csv\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/environment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/experiment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/initial_policy.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/logs/\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/status.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/summary.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/training.monitor.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/competence.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/environment_config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/episodes.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/paired_contrasts.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/status.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/summary.csv\n?? results/raw/EXP-7D/\n?? results/raw/EXP-7E/\n?? results/raw/EXP-7F/\n?? results/raw/EXP-7G/\n?? results/raw/EXP-7H/\n?? scripts/export_handover_bundle.py\n?? scripts/plot_aggregate_performance.py\n?? scripts/plot_failure_trajectories.py\n?? scripts/plot_primary_results.py\n?? scripts/plot_rate_sensitivity.py\n?? scripts/plot_recovery_and_informativeness.py\n?? scripts/plot_training_diagnostics.py\n?? scripts/prepare_publication_sources.py\n?? scripts/prepare_training_sources.py\n?? scripts/publication_utils.py",
+    "source_manifest": "results/processed/PUBLICATION/manifests/20261221T193932595533Z/publication_sources.json",
+    "source_manifest_sha256": "5270f0f923941202dd071d31863b4af2aa5bbe4c09b50f449e9c7672d91b7efb",
+    "configuration_sha256": "6950c7adec985da7a5b03768d17c0e1b2961f5c6ec31663f3510df72aaa3dd8f",
+    "plot_script": "scripts/plot_rate_sensitivity.py",
+    "plot_script_sha256": "3b967848d1f8c6704021e43c5816351dd8e7b493b39e26371302ae2e48fed308",
+    "utilities_sha256": "df06091391163b594a07c746b04cdb379daf154ceedda86a6cc9b864beeb1500",
+    "python_version": "3.11.9",
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.3",
+    "matplotlib_version": "3.11.2",
+    "input_sha256": {
+        "results/processed/EXP-4/rate_matching/20261215T155626380054Z/all_matches.csv": "522b24e86c02454b0dc91d6690e278debde0c8034422ed9340129e78f7f43a89"
+    },
+    "output_sha256": {
+        "fig08_rate_sensitivity.pdf": "1857727244363eab9ce9b8516c6e8afcee936ae71b249d25357d26f02dcc7d92",
+        "fig08_rate_sensitivity.svg": "116cb5102e5a2dc339ee75f9e2755b731faf89fc86e2c3ba9d5ccae17123e82a",
+        "fig08_rate_sensitivity.png": "31f7ccabd663b1b5162b56585752248d0ef2b5d6d391732b0a5a9ad01ff940b0"
+    }
+}

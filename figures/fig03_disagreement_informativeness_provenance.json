@@ -1,0 +1,24 @@
+{
+    "figure": "fig03_disagreement_informativeness",
+    "generated_utc": "2026-12-21T22:26:14.786050+00:00",
+    "git_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+    "git_status": "?? configs/publication.json\n?? figures/\n?? final_regression_tests.txt\n?? recovery_verification_regression.txt\n?? results/processed/EXP-7D/\n?? results/processed/EXP-7E/\n?? results/processed/EXP-7F/\n?? results/processed/PUBLICATION/\n?? results/processed/RECOVERY-MECHANISMS/\n?? results/processed/RECOVERY-SUMMARY/\n?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/20261211T215848661721Z/diagnostic_config.json\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/20261211T222119065184Z/diagnostic_config.json\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/20261211T222129238710Z/diagnostic_config.json\n?? results/raw/EXP-1/launcher/\n?? results/raw/EXP-3/launcher/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/environment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/experiment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/initial_policy.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/logs/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/status.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/summary.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/training.monitor.csv\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/environment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/experiment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/initial_policy.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/logs/\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/status.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/summary.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/training.monitor.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/competence.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/environment_config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/episodes.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/paired_contrasts.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/status.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/summary.csv\n?? results/raw/EXP-7D/\n?? results/raw/EXP-7E/\n?? results/raw/EXP-7F/\n?? results/raw/EXP-7G/\n?? results/raw/EXP-7H/\n?? scripts/export_handover_bundle.py\n?? scripts/plot_primary_results.py\n?? scripts/plot_recovery_and_informativeness.py\n?? scripts/prepare_publication_sources.py\n?? scripts/publication_utils.py",
+    "source_manifest": "results/processed/PUBLICATION/manifests/20261221T193932595533Z/publication_sources.json",
+    "source_manifest_sha256": "5270f0f923941202dd071d31863b4af2aa5bbe4c09b50f449e9c7672d91b7efb",
+    "configuration_sha256": "6950c7adec985da7a5b03768d17c0e1b2961f5c6ec31663f3510df72aaa3dd8f",
+    "plot_script": "scripts/plot_recovery_and_informativeness.py",
+    "plot_script_sha256": "13c5dc087f66b4b767133f9d01376f1b7ebb0f742e2b6985b063fb7dec445175",
+    "utilities_sha256": "df06091391163b594a07c746b04cdb379daf154ceedda86a6cc9b864beeb1500",
+    "python_version": "3.11.9",
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.3",
+    "matplotlib_version": "3.11.2",
+    "input_sha256": {
+        "results/processed/EXP-4/disagreement/20261215T205651516660Z/ensemble_summary.csv": "4ec4b6d6392374290bf73cfb6a0057e05b42dfc912cb5af0d4194a8517195eb4"
+    },
+    "output_sha256": {
+        "fig03_disagreement_informativeness.pdf": "4caa746a0820fe203747c6c856ca95388d0d1bdcb00cc6f2894ae5ae0af527f9",
+        "fig03_disagreement_informativeness.svg": "49271490e3d7b37254d781b723a7487f8dba9abf9ed92b7327da6bb4aa1f7a32",
+        "fig03_disagreement_informativeness.png": "f3baa68498a904acb5961d90a5093bed30d208eb09ceb47a563d7e14e7e04add"
+    }
+}

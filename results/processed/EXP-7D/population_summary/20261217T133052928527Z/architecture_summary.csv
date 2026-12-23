@@ -1,0 +1,3 @@
+architecture,policies,passed_policies,mean_tir_pct,sd_tir_pct,mean_tbr70_pct,sd_tbr70_pct,terminations
+LSTM,5,0,60.91875,1.4675933684569755,33.94375,4.385717279878831,0
+MLP,5,0,64.85625,4.017697665485799,28.93541666666667,7.68788602802234,0

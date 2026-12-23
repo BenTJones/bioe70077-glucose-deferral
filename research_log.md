@@ -5401,3 +5401,391 @@ the final computational freeze.
 
 No experimental design, training configuration, checkpoint,
 evaluation policy or decision threshold was changed.
+
+---
+
+## 22 December 2026 — Publication figures and numerical evidence verification
+
+### Purpose
+
+Consolidate publication evidence following closure of the main
+held-out investigation and exploratory recovery experiments.
+
+No additional policy training, simulator evaluation, checkpoint
+selection or threshold optimisation was undertaken.
+
+### Publication source verification
+
+The existing publication configuration and pinned source
+manifest were verified successfully.
+
+All 62 registered publication source files passed the recorded
+file-size and SHA-256 checks.
+
+The supplementary Pendulum learning-curve registry was retained
+separately from the original publication manifest.
+
+### Main checkpoint verification
+
+The 25 final EXP-1 PPO checkpoints were checked against the
+registered checkpoint index.
+
+All 25 checkpoint hashes matched their registered values.
+
+Verified design:
+
+- Five ensembles.
+- Five members per ensemble.
+- Training seeds 1001–1025.
+- One designated single-policy comparator per ensemble.
+- 250,000 requested transitions per policy.
+- 251,904 actual transitions per policy.
+- 6,297,600 total training transitions.
+- 21.072058 cumulative main-training worker-hours.
+
+The verification report was saved under:
+
+results/processed/PUBLICATION/verification/main_checkpoint_verification.json
+
+### Publication figure verification
+
+All eight main figures and three supplementary trajectory
+figures passed provenance verification.
+
+The checks covered recorded source inputs, plotting scripts,
+publication utilities, configuration, source manifest and
+PDF, SVG and PNG exports.
+
+A total of 11 figure records and 33 exported figure files
+passed verification.
+
+The verification report was saved under:
+
+results/processed/PUBLICATION/verification/figure_verification.json
+
+### Numerical publication tables
+
+The publication evidence table generator was executed
+successfully.
+
+An initial provenance-writing error was identified because
+the SHA-256 utility expected a pathlib.Path object rather
+than a string.
+
+The script path was corrected using Path(__file__).resolve(),
+and the generator was rerun successfully.
+
+The correction affected provenance recording only.
+No experimental results or statistical estimands were changed.
+
+The primary paired contrasts were independently recalculated
+from the ensemble-level summaries and checked against the
+archived processed results.
+
+The exploratory recovery effect means were recalculated from
+paired training-seed comparisons.
+
+The glucose outcome partition identity was verified for the
+reported recovery differences:
+
+delta TIR + delta TBR70 + delta TAR180 = 0.
+
+### Primary paired results
+
+| Cohort | Delta TBR70 (pp) | Between-ensemble SD (pp) | Delta deferral (pp) | Within tolerance | Wins |
+|---|---:|---:|---:|---:|---:|
+| Adult | 3.271439 | 3.184053 | -3.962391 | 2/5 | 1/5 |
+| Adolescent | 1.489637 | 2.559317 | 3.750398 | 2/5 | 1/5 |
+| Child | -0.462896 | 4.639794 | 11.160196 | 0/5 | 2/5 |
+
+Differences are disagreement-guided deferral minus random
+deferral. Negative TBR70 differences favour disagreement.
+
+The intervention-rate mismatch and premature termination
+limitations remain unchanged.
+
+### Exploratory recovery interpretation
+
+The relative action parameterisation in EXP-7G reduced
+observed TBR70 by 31.597222 percentage points relative to
+the absolute action configuration.
+
+This was accompanied by an increase in TAR180 of 47.471442
+percentage points and a reduction in TIR of 15.874220
+percentage points.
+
+The reduction in hypoglycaemic exposure therefore did not
+establish improved overall glucose regulation.
+
+### Remaining tasks
+
+- Complete benchmark reproduction and settings tables.
+- Complete consolidated computational expenditure reporting.
+- Verify the final dependency environment.
+- Execute the final regression suite.
+- Complete repository and supplementary material preparation.
+- Review licensing and third-party acknowledgements.
+- Verify clean reconstruction and archive integrity.
+- Record the final computational freeze revision.
+
+The computational freeze has not yet been declared.
+
+---
+
+## 22 December 2026 — Benchmark reproduction tables and final regression
+
+### Benchmark reproduction
+
+The reproduction table generator completed successfully.
+
+The registered EXP-R evaluation files were independently
+checked against their recorded hashes.
+
+All three PPO training seeds and the random baseline were
+evaluated using the same 750 initial-state seeds.
+
+Each evaluation episode contained 200 environment steps.
+
+| Policy | Mean return | Episode SD |
+|---|---:|---:|
+| Zoo reference | -172.225000 | 104.159000 |
+| Random | -1221.495788 | 280.766076 |
+| PPO 101 | -172.982266 | 113.163638 |
+| PPO 201 | -184.392809 | 141.092703 |
+| PPO 301 | -172.675476 | 109.536584 |
+
+The aggregate mean across independently trained PPO
+policies was -176.683517.
+
+The between-training-seed sample SD was 6.678204.
+
+The relative absolute discrepancy from the published
+Zoo mean was 2.588774%.
+
+The mean paired improvement over the random baseline
+was 1044.812271 return units.
+
+The published episode-level SD and reproduced
+between-training-seed SD describe different sources
+of variation.
+
+Successful Pendulum reproduction does not establish
+competent glucose control.
+
+### Consolidated training expenditure
+
+| Stage | Policies | Transitions | Worker-hours |
+|---|---:|---:|---:|
+| Pendulum | 3 | 307200 | 0.070213 |
+| Main glucose | 25 | 6297600 | 21.072058 |
+| Recovery | 30 | 12847104 | 60.649583 |
+| Total | 58 | 19451904 | 81.791853 |
+
+These totals cover the consolidated experimental
+training runs and exclude development pilots and
+separate evaluation workloads.
+
+Worker-hours represent cumulative recorded training
+runtime, not elapsed calendar time.
+
+### Experimental environment
+
+- CPU: Intel Core i7-13700H
+- Python: 3.11.9
+- PyTorch: 2.3.1+cpu
+- Stable-Baselines3: 2.3.2
+- Gymnasium: 0.29.1
+- SimGlucose: 0.2.11
+- Zoo revision:
+  e06914e9835b8f3233b18d59943b1464b89ddb90
+- Main training revision:
+  1048c789ff019f890f27c28e5fba896af1fe0677
+
+Patient manifest verification confirmed:
+
+- Six training patients.
+- Two validation patients.
+- Twenty-two held-out patients.
+- Thirty unique patients across partitions.
+
+Patient and scenario partition disjointness checks passed.
+
+### Final regression testing
+
+Command:
+
+python -m unittest discover -s tests -v
+
+Results:
+
+- Tests executed: 407
+- Runtime: 25.414 seconds
+- Exit code: 0
+- Result: OK
+
+The installed Python version was verified as 3.11.9.
+
+The dependency compatibility check returned:
+
+No broken requirements found.
+
+The initial dependency comparison found no changed
+application dependencies. The only omitted entries
+were pip and setuptools, which are excluded by
+default pip freeze behaviour on Python 3.11.
+
+Full dependency comparison using pip freeze --all
+remains pending confirmation.
+
+### Generated artefacts
+
+results/processed/PUBLICATION/reproduction_tables/
+
+- T1_settings.csv
+- T1_settings.tex
+- T2a_benchmark.csv
+- T2a_benchmark.tex
+- T4_compute.csv
+- T4_compute.tex
+- T4b_environment.csv
+- T4b_environment.tex
+- reproduction_table_provenance.json
+
+### Status
+
+Experimental training and evaluation remain closed.
+
+Publication figures and numerical evidence have been
+generated successfully.
+
+Remaining work concerns repository preparation,
+licensing, documentation, archival integrity and
+independent environment reconstruction.
+
+The final computational freeze has not yet been declared.
+---
+
+## 22 December 2026 — Experimental and numerical closure
+
+### Status
+
+The experimental programme and planned numerical analysis
+are complete.
+
+No additional policy training, reward modification,
+hyperparameter tuning, checkpoint selection, threshold
+calibration or held-out simulator evaluations are planned.
+
+Subsequent work will focus on manuscript preparation,
+literature synthesis, reproducibility documentation and
+submission packaging.
+
+### Final evidence verification
+
+The registered publication source files passed SHA-256
+verification.
+
+The final raw-evidence audit confirmed:
+
+- 59 held-out evaluation jobs.
+- 12,980 held-out episode records.
+- 177 verified held-out raw evidence files.
+- 30 verified recovery policy checkpoints.
+- 21 verified numerical evidence table outputs.
+- Eight verified reproduction table outputs.
+
+The main checkpoint verification separately confirmed
+25 unique original PPO checkpoints.
+
+All 11 publication figures and their 33 exported files
+passed provenance verification.
+
+### Dependency verification
+
+The original dependency environment matched the recorded
+requirements-lock.txt using an order-independent comparison
+of pip freeze --all output.
+
+No broken package requirements were identified.
+
+### Independent environment reconstruction
+
+A separate Python 3.11.9 virtual environment was created
+using:
+
+    py -3.11 -m venv .venv-repro
+
+Dependencies were installed using:
+
+    .venv-repro\Scripts\python.exe -m pip install -r requirements.txt
+
+Installation completed successfully.
+
+The reconstructed environment passed dependency checks
+and imported the required RL, simulation and numerical
+packages.
+
+Verified package versions included:
+
+- PyTorch 2.3.1+cpu.
+- Stable-Baselines3 2.3.2.
+- Gymnasium 0.29.1.
+
+### Regression testing
+
+Original environment:
+
+- Tests executed: 407.
+- Tests passed: 407.
+- Runtime: 25.414 seconds.
+- Exit code: 0.
+
+Reconstructed environment:
+
+- Tests executed: 407.
+- Tests passed: 407.
+- Runtime: 48.543 seconds.
+- Exit code: 0.
+
+The reconstructed virtual environment used the existing
+experimental working tree. A separate clean repository
+checkout remains part of final submission verification.
+
+### Scientific conclusions and limitations
+
+The documented PPO benchmark was successfully reproduced
+within approximately 2.59% of the published mean.
+
+The subsequent glucose-control experiment demonstrated
+learning but failed the original baseline competence
+criteria.
+
+Disagreement-guided deferral did not establish a reliable
+advantage over random deferral under the investigated
+conditions.
+
+Realised intervention-rate mismatch, premature episode
+termination and inadequate baseline competence constrain
+the interpretation of the primary comparison.
+
+The exploratory recovery experiments remain separate
+from the original held-out investigation.
+
+No recovery condition satisfied all established
+competence criteria.
+
+All results concern simulated virtual patients.
+No clinical safety or effectiveness claims are made.
+
+### Remaining submission tasks
+
+- Literature synthesis and manuscript preparation.
+- Final README and attribution review.
+- Experimental archive distribution.
+- Supplementary submission packaging.
+- Independent clean-checkout verification.
+- Final submission commit and repository accessibility.
+- Generative AI and collaboration disclosures.
+
+Experimental and numerical analysis is closed.
+The final submission revision remains pending.

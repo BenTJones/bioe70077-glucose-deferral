@@ -1,21 +1,35 @@
+# Python environments and caches
 .venv/
+.venv-repro/
 __pycache__/
-paper/
-results/checkpoints/
-scratch/
-*.zip
-.vscode/
-# Large generated experiment trajectories
-/results/raw/**/steps.csv
-/results/raw/**/steps.csv.gz
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
 
-# Generated model checkpoints
+# Local editor configuration
+.vscode/
+
+# Private manuscript
+/paper/
+
+# Development and temporary files
+/scratch/
+/archives/
+*.tmp
+*.log.tmp
+
+# Local compressed archives
+*.zip
+
+# Model checkpoints
+/results/checkpoints/
 /results/**/checkpoints/
-/results/**/*.zip
 /results/**/*.pt
 /results/**/*.pth
 
-# TensorBoard and temporary output
+# Large generated trajectories
+/results/raw/**/steps.csv
+/results/raw/**/steps.csv.gz
+
+# TensorBoard output
 /results/**/events.out.tfevents.*
-/results/**/*.tmp
-/results/**/*.log.tmp

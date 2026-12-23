@@ -1,0 +1,9 @@
+{
+    "checks": {
+        "same_parameter_count": true,
+        "matched_medians": true,
+        "matched_exploration_scale": true,
+        "bounded_clipping_probability": true
+    },
+    "passed": true
+}

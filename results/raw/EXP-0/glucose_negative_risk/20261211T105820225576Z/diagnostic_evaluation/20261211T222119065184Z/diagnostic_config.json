@@ -1,0 +1,59 @@
+{
+    "experiment_id": "EXP-0-ID",
+    "purpose": "Within-training-population diagnostic",
+    "partition": "train",
+    "patients": [
+        "adult#001",
+        "adult#002",
+        "adult#006",
+        "adult#007",
+        "adult#009",
+        "adult#010"
+    ],
+    "episode_seeds": [
+        100001,
+        100003,
+        100011,
+        100012,
+        100013,
+        100014,
+        100015,
+        100016,
+        100018,
+        100019
+    ],
+    "gymnasium_seed": 42,
+    "random_policy_seed": 9101,
+    "selection_rule": "First ten training-bank seeds absent from all three completed-episode training monitors",
+    "excluded_unique_seeds": 3412,
+    "available_candidate_seeds": 6588,
+    "training_monitor_audit": {
+        "negative_risk_250k": {
+            "recorded_episodes": 524,
+            "unique_episode_seeds": 506,
+            "short_episodes": 0
+        },
+        "negative_risk_2m": {
+            "recorded_episodes": 4168,
+            "unique_episode_seeds": 3412,
+            "short_episodes": 1
+        },
+        "corrected_reward_A": {
+            "recorded_episodes": 524,
+            "unique_episode_seeds": 506,
+            "short_episodes": 0
+        }
+    },
+    "runs": {
+        "negative_risk_250k": "results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z",
+        "negative_risk_2m": "results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z",
+        "corrected_reward_A": "results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z"
+    },
+    "controllers": [
+        "ppo",
+        "initial_ppo",
+        "random",
+        "reference",
+        "zero"
+    ]
+}

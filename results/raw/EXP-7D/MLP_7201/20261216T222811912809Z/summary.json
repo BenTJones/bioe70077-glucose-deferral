@@ -1,0 +1,10 @@
+{
+    "run_id": "20261216T222811912809Z",
+    "seed": 7201,
+    "requested_timesteps": 251904,
+    "actual_timesteps": 251904,
+    "training_runtime_seconds": 10140.988436000014,
+    "total_runtime_seconds": 10143.511336900003,
+    "training_steps_per_second": 24.84018215677607,
+    "final_checkpoint": "final_model.zip"
+}

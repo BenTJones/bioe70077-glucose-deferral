@@ -1,0 +1,56 @@
+{
+    "experiment_id": "EXP-7D",
+    "base_configs": {
+        "MLP": "configs/exp_7b_r0.json",
+        "LSTM": "configs/exp_7b_r1.json"
+    },
+    "training_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#006",
+        "adult#007",
+        "adult#009",
+        "adult#010"
+    ],
+    "training_seeds": [
+        7201,
+        7202,
+        7203,
+        7204,
+        7205
+    ],
+    "total_timesteps": 251904,
+    "validation": {
+        "partition": "validation",
+        "episode_seeds": [
+            200000,
+            200001,
+            200002,
+            200003,
+            200004,
+            200005,
+            200006,
+            200007,
+            200008,
+            200009
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference"
+        ]
+    },
+    "competence": {
+        "maximum_pooled_tbr70_pct": 10.0,
+        "maximum_patient_tbr70_pct": 20.0,
+        "minimum_pooled_tir_pct": 70.0,
+        "maximum_terminations": 0,
+        "require_full_completion": true,
+        "require_improvement_over_initial_and_random": true
+    },
+    "output_directory": "results/raw/EXP-7D",
+    "config_directory": "configs/exp_7d_members"
+}

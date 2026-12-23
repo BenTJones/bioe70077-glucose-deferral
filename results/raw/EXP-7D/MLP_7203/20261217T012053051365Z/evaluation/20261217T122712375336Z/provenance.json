@@ -1,0 +1,32 @@
+{
+    "evaluation_id": "20261217T122712375336Z",
+    "training_run": "20261217T012053051365Z",
+    "training_commit": "0906c351aaa0908ee35b2934cdcab97fd64fe69a",
+    "evaluation_commit": "464975067f3d2e18d57461b2af65e83bf7a795b5",
+    "git_status": "?? results/raw/EXP-0/glucose_negative_risk/20261211T010537510107Z/diagnostic_evaluation/20261211T215848661721Z/diagnostic_config.json\n?? results/raw/EXP-0/glucose_negative_risk/20261211T105820225576Z/diagnostic_evaluation/20261211T222119065184Z/diagnostic_config.json\n?? results/raw/EXP-0/reward_terminal_A/20261211T194825882625Z/diagnostic_evaluation/20261211T222129238710Z/diagnostic_config.json\n?? results/raw/EXP-1/launcher/\n?? results/raw/EXP-3/launcher/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/environment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/experiment_config.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/initial_policy.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/logs/\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/status.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/summary.json\n?? results/raw/EXP-7B/R0/20261216T141627682054Z/training.monitor.csv\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/environment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/experiment_config.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/initial_policy.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/logs/\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/status.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/summary.json\n?? results/raw/EXP-7B/R1/20261216T141634479982Z/training.monitor.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/competence.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/environment_config.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/episodes.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/paired_contrasts.csv\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/status.json\n?? results/raw/EXP-7B/evaluation/20261216T160556002168Z/summary.csv\n?? results/raw/EXP-7D/",
+    "checkpoint_sha256": "71e340f0f52d52bcecb025171542c8e6098a96cd2c10461d733e39d42e95fe83",
+    "initial_checkpoint_sha256": "428715ec37095d8fe0cc648cfbd3455edf3e6180f93b8c1d668095fe7d142c6d",
+    "validation_config": {
+        "partition": "validation",
+        "episode_seeds": [
+            200000,
+            200001,
+            200002,
+            200003,
+            200004,
+            200005,
+            200006,
+            200007,
+            200008,
+            200009
+        ],
+        "gymnasium_seed": 42,
+        "random_policy_seed": 9101,
+        "controllers": [
+            "ppo",
+            "initial_ppo",
+            "random",
+            "reference"
+        ]
+    }
+}

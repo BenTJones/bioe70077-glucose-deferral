@@ -1,0 +1,183 @@
+{
+    "experiment_id": "EXP-1",
+    "purpose": "Publication training diagnostics",
+    "created_utc": "2026-12-22T12:35:41.073010+00:00",
+    "git_commit": "46052af4faf797d3e8fbbff5b50a8a9f69c753a2",
+    "policies": {
+        "E01_M01": {
+            "path": "results/raw/EXP-1/E01_M01/20261213T155516974900Z/logs/progress.csv",
+            "bytes": 24975,
+            "sha256": "75167952fb5320875e440be27824ab5e16c21b571b3465dc241fe9f78eaf99bc",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E01_M02": {
+            "path": "results/raw/EXP-1/E01_M02/20261213T155516973464Z/logs/progress.csv",
+            "bytes": 25084,
+            "sha256": "afd92300d97785e553bca691352dd8a3c6c1d63634570705d014dfc39668ea6e",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E01_M03": {
+            "path": "results/raw/EXP-1/E01_M03/20261213T155516964905Z/logs/progress.csv",
+            "bytes": 24885,
+            "sha256": "fafe9f77d47e1eff10475cc130c3c0962d7c15acff4bd98c66dfac27c20e657b",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E01_M04": {
+            "path": "results/raw/EXP-1/E01_M04/20261213T164604272532Z/logs/progress.csv",
+            "bytes": 25101,
+            "sha256": "8c38a694135a1581f9dfce09c0935190f840f71670a08a5ff202483d51fa1415",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E01_M05": {
+            "path": "results/raw/EXP-1/E01_M05/20261213T164624295304Z/logs/progress.csv",
+            "bytes": 24989,
+            "sha256": "68a0e262b946b15537a55af19588fe754c80c4e0a2041e61976c1578d8067ffd",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E02_M01": {
+            "path": "results/raw/EXP-1/E02_M01/20261213T164640507730Z/logs/progress.csv",
+            "bytes": 24961,
+            "sha256": "619f3f309b1ef5fccd99e9ca542bf551793f6c3f5079b1424d9d11501b6de59b",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E02_M02": {
+            "path": "results/raw/EXP-1/E02_M02/20261213T173709415019Z/logs/progress.csv",
+            "bytes": 25155,
+            "sha256": "fc09f7851e5079856362fb5c26d1459356d9b521c79073f2671946f0db154388",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E02_M03": {
+            "path": "results/raw/EXP-1/E02_M03/20261213T173757333171Z/logs/progress.csv",
+            "bytes": 25140,
+            "sha256": "637e5fb8fcb1c29ec038a377edd75746c719d4d462d00c0583bdfe2a699eef87",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E02_M04": {
+            "path": "results/raw/EXP-1/E02_M04/20261213T173759766052Z/logs/progress.csv",
+            "bytes": 25112,
+            "sha256": "216d5f3d99a8403beff9ed3e377037b3bdeead910488b97e164a0ec8c4141e09",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E02_M05": {
+            "path": "results/raw/EXP-1/E02_M05/20261213T182848382920Z/logs/progress.csv",
+            "bytes": 25019,
+            "sha256": "d4e84ff70666a8d26eed96742fb25df13c49e4469156bca24d3614cafd93a4ed",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E03_M01": {
+            "path": "results/raw/EXP-1/E03_M01/20261213T182848382305Z/logs/progress.csv",
+            "bytes": 24969,
+            "sha256": "de6f06e97742fda9b235bf55029ce7c98de5b6b25ff8b451f69b9f27d8d7cc48",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E03_M02": {
+            "path": "results/raw/EXP-1/E03_M02/20261213T182901508534Z/logs/progress.csv",
+            "bytes": 24967,
+            "sha256": "e4e76cad5022ed0e4798b73eb0fefbc00a539a1cd5a4691e5c80b3526393ebfc",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E03_M03": {
+            "path": "results/raw/EXP-1/E03_M03/20261213T191958756016Z/logs/progress.csv",
+            "bytes": 25074,
+            "sha256": "a000e6b18177ab45814d61ed17148831cb8cc22753914867ac7bffbaf9628bad",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E03_M04": {
+            "path": "results/raw/EXP-1/E03_M04/20261213T192016986276Z/logs/progress.csv",
+            "bytes": 25071,
+            "sha256": "7ab681d483586c734be2394bfcf7ddc9131d7e7bbcdb251a64216ffa555d7b30",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E03_M05": {
+            "path": "results/raw/EXP-1/E03_M05/20261213T192045087081Z/logs/progress.csv",
+            "bytes": 25181,
+            "sha256": "12237f27bd9e8792805a6df2c9d7b0df59ef237a196843f7f3604fb89d8f1f63",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E04_M01": {
+            "path": "results/raw/EXP-1/E04_M01/20261213T201058341876Z/logs/progress.csv",
+            "bytes": 25063,
+            "sha256": "596c6a83031f37a0b6e7bae1d497054214fcc1dbc9c577496982160194f398b0",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E04_M02": {
+            "path": "results/raw/EXP-1/E04_M02/20261213T201114327148Z/logs/progress.csv",
+            "bytes": 25055,
+            "sha256": "44e5f9634127c089cc74067621ade36c9cf656a71c927dd937f53d451d1e1573",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E04_M03": {
+            "path": "results/raw/EXP-1/E04_M03/20261213T201210512575Z/logs/progress.csv",
+            "bytes": 25060,
+            "sha256": "d7e13ef90340ee47a2eec7d84c73ae46a8c3edbc006d74fe3447c5e837d4bfa2",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E04_M04": {
+            "path": "results/raw/EXP-1/E04_M04/20261213T210136092907Z/logs/progress.csv",
+            "bytes": 24916,
+            "sha256": "d1d52fd92e76617fbde67574f0bdc8e249a7490fa6dc934b337bc289b452cc44",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E04_M05": {
+            "path": "results/raw/EXP-1/E04_M05/20261213T210229806277Z/logs/progress.csv",
+            "bytes": 25036,
+            "sha256": "247cc3696ca7c3985ae6b193874021b6aa8874ab660d5935d0e78e1ffe13c5ab",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E05_M01": {
+            "path": "results/raw/EXP-1/E05_M01/20261213T210306307499Z/logs/progress.csv",
+            "bytes": 24950,
+            "sha256": "01cf68f33d66f5034cd7a7f654b72199f022248df8b8931d4db95519956abe44",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E05_M02": {
+            "path": "results/raw/EXP-1/E05_M02/20261213T215313508249Z/logs/progress.csv",
+            "bytes": 25133,
+            "sha256": "6ea07d2e0bac3970f67dd64f760ad1273eba8a16d258385f60533210db435bde",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E05_M03": {
+            "path": "results/raw/EXP-1/E05_M03/20261213T215335404811Z/logs/progress.csv",
+            "bytes": 24854,
+            "sha256": "9070ac25d56746bef551f0c8e4d97c1a6f1ef6162fe357cb0d230c91d25bf233",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E05_M04": {
+            "path": "results/raw/EXP-1/E05_M04/20261213T215403957735Z/logs/progress.csv",
+            "bytes": 25025,
+            "sha256": "9f09ec09d3ab0f6e352837fce8a1aa0845802cd478bbd94663232d0d8390719e",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        },
+        "E05_M05": {
+            "path": "results/raw/EXP-1/E05_M05/20261213T224507194943Z/logs/progress.csv",
+            "bytes": 25167,
+            "sha256": "7d3ab5e6a7655b429f0a10866f1a98432e40406f0a0e7024345a52f22c8a7875",
+            "rows": 123,
+            "final_logged_timestep": 251904
+        }
+    }
+}
