@@ -46,7 +46,7 @@ Current sensor glucose ranked new low-glucose events better than disagreement in
 | Check models, analyse archived trajectories and regenerate plots | Git checkout, dependencies and external evidence | Sections 5–7 |
 | Inspect how the policies were trained and evaluated | Configurations, manifests and original run records | Sections 8–11 |
 
-The recorded experimental snapshot is [59f50f0](https://github.com/BenTJones/bioe70077-glucose-deferral/tree/59f50f0547253e0bc938b95bcaa1028a53cdb615). The final submission revision is **[PENDING: release tag matching the paper and supplementary ZIP]**. Use the revision named in the paper when checking the submission. Documentation and table-generation code may postdate the experimental snapshot.
+The recorded experimental snapshot is [59f50f0](https://github.com/BenTJones/bioe70077-glucose-deferral/tree/59f50f0547253e0bc938b95bcaa1028a53cdb615). The final submission revision is **[submission-v1.0](https://github.com/BenTJones/bioe70077-glucose-deferral/tree/submission-v1.0)**. Use the revision named in the paper when checking the submission. Documentation and table-generation code may postdate the experimental snapshot.
 
 ### Repository contents
 
@@ -109,8 +109,8 @@ On 22 December 2026, 407 tests passed in the original environment (25.414 s) and
 
 | Item | Location |
 |---|---|
-| External experimental archive | **[PENDING: working download URL, archive filename and size]** |
-| SHA-256 verification | **[PENDING: published archive digest and file-manifest link]** |
+| External experimental archive | **[Ben_Jones_experimental_evidence.zip](https://github.com/BenTJones/bioe70077-glucose-deferral/releases/download/evidence-v1/Ben_Jones_experimental_evidence.zip) (1,227,008,862 bytes)** |
+| SHA-256 verification | **[File manifest](https://github.com/BenTJones/bioe70077-glucose-deferral/releases/download/evidence-v1/Ben_Jones_experimental_evidence.json) · [SHA-256 file](https://github.com/BenTJones/bioe70077-glucose-deferral/releases/download/evidence-v1/Ben_Jones_experimental_evidence.sha256) · SHA-256: `7ad64ab55cea7a4e4f9a07137b30c0e71f12acfc0dd19f43af58575f99116872`** |
 
 The full local raw-results directory measured 2,148.56 MiB before compression. The experimental snapshot tracked 1,230 of its 2,617 files. Git also excluded the top-level `results/checkpoints/` tree. File counts describe the working copy and do not specify which files a particular analysis needs.
 
