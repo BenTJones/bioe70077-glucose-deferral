@@ -1,397 +1,159 @@
-# Disagreement-guided policy deferral under population shift
+# Can PPO policy disagreement guide deferral in glucose control under population shift?
 
-Imperial College London
-BIOE70077 — Reinforcement Learning for Bioengineers
-Academic year 2026–27
+Ben Jones · Imperial College London · BIOE70077 Reinforcement Learning for Bioengineers · 2026–27
 
-## 1. Coursework task
+[Repository](https://github.com/BenTJones/bioe70077-glucose-deferral) · [Protocol](protocol.md) · [Research log](research_log.md) · [Third-party notices](NOTICE_third_party.md)
 
-This project investigates whether disagreement between
-independently trained Proximal Policy Optimisation (PPO)
-controllers improves the allocation of interventions by a
-reference controller during simulated glucose regulation
-under virtual-population shift.
+**Research simulation only.** All patients are virtual. The results do not establish clinical safety or effectiveness.
 
-The primary comparison evaluates disagreement-guided
-deferral against random deferral using the same underlying
-PPO ensemble and reference controller.
+[Quick check](#4-quick-check-without-training-or-checkpoints) · [Restore data](#5-restore-external-evidence) · [Figures and tables](#7-regenerate-the-manuscript-figures-and-tables) · [Training](#10-original-benchmark-and-main-experiment-commands) · [Limitations](#limits-on-interpretation)
 
-The primary outcome is the paired difference in observed
-time below 70 mg/dL, expressed in percentage points.
+## 1. Research question and findings
 
-The study uses simulated virtual patients exclusively.
-It does not establish clinical safety, effectiveness or
-suitability for medical deployment.
+Five independently trained policies each recommend an insulin dose. Their mean is the default action. When the recommendations differ substantially, a gate can transfer the next three-minute decision to a basal–bolus controller. Does choosing these moments improve glucose control compared with requesting help at random?
 
-## 2. Source method and upstream implementations
+I trained on six adults, calibrated on two different adults and evaluated on 22 unseen patients. The primary comparison used identical trained ensembles and the same backup. Only the intervention rule changed. The nominal intervention target was 10% of decisions.
 
-The inherited reinforcement learning algorithm is PPO.
+The primary outcome was **observed time below 70 mg/dL (TBR70)**. Negative differences favour disagreement. All differences are in percentage points (pp).
 
-Schulman, J., Wolski, F., Dhariwal, P., Radford, A. and
-Klimov, O. (2017).
-Proximal Policy Optimization Algorithms.
-https://arxiv.org/abs/1707.06347
+| Held-out cohort | Patients | Disagreement minus random TBR70 | 95% bootstrap interval | Difference in deferral rate | Ensembles within ±2 pp of random rate |
+|---|---:|---:|---:|---:|---:|
+| Adult | 2 | +3.27 | Descriptive only | −3.96 | 2/5 |
+| Adolescent | 10 | +1.49 | [−0.95, +3.88] | +3.75 | 2/5 |
+| Child | 10 | −0.46 | [−4.65, +2.83] | +11.16 | 0/5 |
 
-Stable-Baselines3, version 2.3.2:
-https://github.com/DLR-RM/stable-baselines3
+**Disagreement showed no reliable advantage over random deferral.** In adolescents, disagreement reduced observed TBR70 by 0.76 pp relative to the ungated ensemble, yet random deferral achieved lower TBR70 while intervening less frequently. In children, both gates observed less than 40% of scheduled time on average. The small difference in recorded TBR70 cannot establish which controller would perform better over a full day.
 
-RL Baselines3 Zoo, version 2.3.0:
-https://github.com/DLR-RM/rl-baselines3-zoo
+Current sensor glucose ranked new low-glucose events better than disagreement in 14 of 15 ensemble–cohort comparisons. These comparisons share five ensembles. Predicting an event and identifying an opportunity to prevent it are different tasks.
 
-Experimental Zoo revision:
-e06914e9835b8f3233b18d59943b1464b89ddb90
+## 2. Start here
 
-Published benchmark:
-https://github.com/DLR-RM/rl-baselines3-zoo/blob/e06914e9835b8f3233b18d59943b1464b89ddb90/benchmark.md
+| Goal | Required material | Instructions |
+|---|---|---|
+| Inspect the primary comparison | Tracked CSVs and figures | [Primary differences](results/processed/EXP-4/primary/20261215T150439276023Z/paired_contrasts.csv) · [Controller outcomes](results/processed/EXP-4/primary/20261215T150439276023Z/cohort_summary.csv) · [Main figure](figures/fig02_primary_results.pdf) |
+| Recalculate the headline differences | Python and tracked episode records | Sections 3–4 |
+| Check models, analyse archived trajectories and regenerate plots | Git checkout, dependencies and external evidence | Sections 5–7 |
+| Inspect how the policies were trained and evaluated | Configurations, manifests and original run records | Sections 8–11 |
 
-SimGlucose, version 0.2.11:
-https://github.com/jxx123/simglucose
+The recorded experimental snapshot is [59f50f0](https://github.com/BenTJones/bioe70077-glucose-deferral/tree/59f50f0547253e0bc938b95bcaa1028a53cdb615). The final submission revision is **[PENDING: release tag matching the paper and supplementary ZIP]**. Use the revision named in the paper when checking the submission. Documentation and table-generation code may postdate the experimental snapshot.
 
-Experimental SimGlucose revision:
-a6f6777586c860457a2a1e6cce6d0bd3fd33d1cc
+### Repository contents
 
-Gymnasium, version 0.29.1:
-https://github.com/Farama-Foundation/Gymnasium
+| Path | Purpose |
+|---|---|
+| [src/](src/) | Environment, policies, gates, rollout and measurement code |
+| [configs/](configs/) and [manifests/](manifests/) | Experiment settings, patient allocation, scenario banks and seeds |
+| [scripts/](scripts/) and [tests/](tests/) | Training, evaluation, analysis, plotting, audits and regression tests |
+| [results/raw/](results/raw/) | Run-specific configurations, logs, summaries and episode records. Some files are external. |
+| [results/processed/](results/processed/) | Evaluation indices, derived results, statistical comparisons and provenance |
+| [figures/](figures/) | PDF, SVG and PNG exports and per-figure provenance JSON |
+| [results/processed/PUBLICATION/](results/processed/PUBLICATION/) | Publication manifests, tables and verification reports |
+| [requirements.txt](requirements.txt) and [requirements-lock.txt](requirements-lock.txt) | Installer entry point and recorded dependency versions |
 
-## 3. Inherited and original work
+## 3. Installation
 
-Inherited components include:
+The recorded platform was Windows 11 x64, Intel Core i7-13700H, 16 GB RAM, Python 3.11.9 and CPU-only PyTorch 2.3.1. Use Git and the Windows Python launcher. Commands below are for **Windows Command Prompt**, run from the repository root unless stated otherwise. Stop if a command fails.
 
-- Stable-Baselines3 PPO implementation.
-- RL Baselines3 Zoo benchmark and training configuration.
-- Gymnasium environment interfaces.
-- SimGlucose physiological simulation, virtual patients,
-  sensor, pump and basal-bolus reference controller.
-- Supporting open-source numerical and plotting libraries.
+From a new parent directory, clone the repository. Some analyses record Git metadata or compare historical revisions, so use a full clone for those steps.
 
-The project's original engineering and experimental work
-includes:
+```cmd
+git clone https://github.com/BenTJones/bioe70077-glucose-deferral.git
+cd bioe70077-glucose-deferral
+git rev-parse HEAD
+git status --short
+```
 
-- A Gymnasium-compatible glucose-control environment adapter.
-- Observation-history construction.
-- Learned action transformation.
-- Reward and premature-termination handling.
-- Independent PPO ensemble construction.
-- Disagreement, random and observable-risk deferral.
-- Validation-based intervention calibration.
-- Patient and scenario partitioning.
-- Paired population-shift evaluation.
-- Realised intervention-rate sensitivity analysis.
-- Disagreement informativeness analysis.
-- Exploratory baseline recovery experiments.
-- Controller behaviour and learning diagnostics.
-- Statistical analysis, verification and figure generation.
-
-The inherited PPO implementation was not modified.
-
-## 4. Repository structure
-
-- configs/ — experiment and publication configurations.
-- manifests/ — patient, scenario and training seed assignments.
-- src/ — original environment, controller and analysis code.
-- scripts/ — training, evaluation, analysis and reporting.
-- tests/ — automated regression tests.
-- results/raw/ — original experimental results and logs.
-- results/processed/ — derived numerical results and provenance.
-- figures/ — generated publication figures.
-- licences/ — retained upstream licence notices.
-- protocol.md — experimental design and amendments.
-- research_log.md — chronological research record.
-- NOTICE_third_party.md — attribution and dependency information.
-- requirements-lock.txt — recorded dependency environment.
-
-## 5. Software environment
-
-Original system:
-
-- Windows 11, 64-bit.
-- Intel Core i7-13700H.
-- Python 3.11.9.
-- PyTorch 2.3.1+cpu.
-- Stable-Baselines3 2.3.2.
-- Gymnasium 0.29.1.
-- RL Baselines3 Zoo 2.3.0.
-- SimGlucose 0.2.11.
-
-The complete dependency snapshot is recorded in
-requirements-lock.txt.
-
-Run all commands from the repository root.
-
-Windows Command Prompt installation:
+Select the submission tag named in the paper before installing. If using the supplementary ZIP for file inspection, start in the extracted folder containing this README. A ZIP alone does not supply Git history.
 
 ```cmd
 py -3.11 -m venv .venv
-.venv\Scripts\activate.bat
+call .venv\Scripts\activate.bat
+python --version
 python -m pip install -r requirements.txt
 python -m pip check
+python -c "import torch, gymnasium, stable_baselines3, simglucose, rl_zoo3, pandas, numpy; print(torch.__version__, gymnasium.__version__, stable_baselines3.__version__)"
 ```
 
-Git is required for the pinned source dependencies.
+Expected version output for the three printed packages is `2.3.1+cpu 0.29.1 2.3.2`. The installer includes the CPU wheel index and the lock file. Git is needed for the pinned Zoo and SimGlucose dependencies. The simulator supplies its parameter files through the installed package.
 
-### Installation verification
+## 4. Quick check without training or checkpoints
 
-The recorded dependency environment was independently
-installed into a new Python 3.11.9 virtual environment
-on 22 December 2026.
-
-The installation command was:
-
-    python -m pip install -r requirements.txt
-
-The installation completed successfully.
-
-The dependency compatibility check reported no broken
-requirements.
-
-Imports of PyTorch, Gymnasium, Stable-Baselines3,
-SimGlucose, RL Baselines3 Zoo, pandas and NumPy
-were successful.
-
-The complete regression suite was subsequently executed
-using the reconstructed environment.
-
-- Tests executed: 407
-- Tests passed: 407
-- Runtime: 48.543 seconds
-- Exit code: 0
-
-The reconstructed environment used PyTorch 2.3.1+cpu,
-Stable-Baselines3 2.3.2 and Gymnasium 0.29.1.
-
-This verification was performed in a fresh virtual
-environment within the existing experimental checkout.
-Independent reconstruction from the final repository
-snapshot is reported separately.
-
-The benchmark training wrapper also requires a local Zoo
-checkout at the experimental revision.
+Run this command from the root to recompute the three primary differences from the archived episode rows. It pairs one C episode with one F episode for each ensemble, patient and scenario, then averages the paired differences. The design has equal numbers of scenarios for every patient and ensemble. The command checks the expected row count and pairing before reporting results.
 
 ```cmd
-git clone https://github.com/DLR-RM/rl-baselines3-zoo.git scratch\rl-baselines3-zoo
-git -C scratch\rl-baselines3-zoo checkout e06914e9835b8f3233b18d59943b1464b89ddb90
+python -c "import pandas as pd; d=pd.read_csv('results/processed/EXP-4/primary/20261215T150439276023Z/primary_episodes.csv'); assert len(d)==5720; x=d[d.controller.isin(['C','F'])].pivot(index=['cohort','ensemble_id','patient_name','episode_seed'],columns='controller',values='tbr_70_pct'); assert len(x)==1100 and x.notna().all().all(); print((x.C-x.F).groupby(level='cohort').mean().round(2))"
 ```
 
-## 6. Data and model availability
+Expected output is adolescent `1.49`, adult `3.27` and child `-0.46`. This check uses recorded episodes and does not estimate confidence intervals. For uncertainty and missing-time bounds, see Section 6.
 
-SimGlucose is installed from the pinned upstream source.
-
-The virtual-patient parameter files are accessed through
-the installed simulator. They are not independently
-redistributed in this repository.
-
-The submission includes experimental configurations,
-episode-level numerical results, analysis outputs,
-provenance and verification records.
-
-Large trajectory files and trained model checkpoints are
-retained separately.
-
-Full experimental archive:
-[PENDING — insert accessible archive URL.]
-
-Archive checksum:
-[PENDING — insert archive SHA-256.]
-
-Extract archived experimental files into their original
-repository-relative paths before running commands that
-require them.
-
-The archive preserves the original experiment and run
-identifiers.
-
-## 7. Benchmark reproduction — EXP-R
-
-The benchmark reproduces the documented PPO result on
-Pendulum-v1.
-
-Configuration:
-
-configs/exp_r_pendulum.json
-
-Training seeds: 101, 201 and 301.
-
-Requested transitions per policy: 100,000.
-
-Actual transitions per policy: 102,400.
-
-Evaluation episodes per policy: 750.
-
-Training:
+Run the regression suite from the activated environment.
 
 ```cmd
-python -m scripts.train_pendulum --config configs\exp_r_pendulum.json
+python -m unittest discover -s tests -v
 ```
 
-Evaluation and analysis:
+On 22 December 2026, 407 tests passed in the original environment (25.414 s) and in a newly installed environment (48.543 s). Both used the existing experimental working tree. See [the recorded test output](results/processed/PUBLICATION/verification/clean_environment_tests.txt). These timings do not establish that a fresh clone contains every required file. If a data-dependent check fails, record the missing path and verify the restoration in Section 5.
+
+## 5. Restore external evidence
+
+| Item | Location |
+|---|---|
+| External experimental archive | **[PENDING: working download URL, archive filename and size]** |
+| SHA-256 verification | **[PENDING: published archive digest and file-manifest link]** |
+
+The full local raw-results directory measured 2,148.56 MiB before compression. The experimental snapshot tracked 1,230 of its 2,617 files. Git also excluded the top-level `results/checkpoints/` tree. File counts describe the working copy and do not specify which files a particular analysis needs.
+
+1. Download the evidence for the same revision as the paper. Use the actual downloaded filename in the command below.
+2. Compare the output with the published SHA-256 digest before extraction. Stop on any difference.
+3. Extract into a separate folder first. Preserve the paths beneath `results/` and the original run identifiers. Merge the missing files into a disposable clone. Do not create `results/results/` or replace files that differ without investigating.
+4. Check for `results/checkpoints/EXP-R/` and the nested glucose run files under `results/raw/`. These include model ZIPs, checkpoint subdirectories and `steps.csv` or `steps.csv.gz` trajectories. Restoring just the top-level checkpoint folder is insufficient.
 
 ```cmd
-python -m scripts.evaluate_pendulum --run-dir results\raw\EXP-R\<RUN_ID>
-python -m scripts.analyse_pendulum --run-dir results\raw\EXP-R\<RUN_ID>
+set /p "ARCHIVE=Full path to downloaded archive without quotes: "
+certutil -hashfile "%ARCHIVE%" SHA256
 ```
 
-Replace <RUN_ID> with the generated training run directory.
-
-The archived experiment identifier is:
-
-20261205T173151765392Z
-
-The published mean return was -172.225.
-
-The reproduced mean across three training seeds was
--176.684, with a between-seed sample SD of 6.678.
-
-The relative absolute discrepancy was approximately 2.59%.
-
-The published episode-level SD and reproduced
-between-training-seed SD measure different quantities.
-
-## 8. Main glucose-control experiment
-
-The main experiment used five disjoint ensembles of five
-independently trained PPO members.
-
-Training seeds: 1001–1025.
-
-Each member received 250,000 requested transitions and
-251,904 actual transitions.
-
-Main configurations:
-
-- configs/exp_1_environment.json
-- configs/exp_1_ensemble_training.json
-- configs/exp_2a_validation_scores.json
-- configs/exp_2b_gate_calibration.json
-- configs/exp_3_heldout.json
-
-The learned controller used an observation history of
-20 decisions, a two-layer 64-unit tanh network, an
-actor-critic PPO implementation and a terminal-corrected
-negative-risk reward.
-
-Main PPO settings:
-
-- Learning rate: 0.0003.
-- Rollout length: 2,048.
-- Batch size: 64.
-- Epochs: 10.
-- Discount factor: 0.99.
-- GAE lambda: 0.95.
-- Clip range: 0.2.
-
-The complete configuration files are authoritative.
-
-Patient partition:
-
-- Six training adults.
-- Two validation adults.
-- Two held-out adults.
-- Ten held-out adolescents.
-- Ten held-out children.
-
-Separate scenario seed ranges were used for training,
-validation and testing.
-
-Episode horizon: 1,440 minutes, corresponding to 480
-controller decisions.
-
-Controller systems:
-
-- A: Predesignated single PPO member.
-- B: Ungated ensemble mean.
-- C: Disagreement-guided deferral.
-- D: Privileged basal-bolus reference.
-- F: Random deferral.
-- G: Observable-risk-guided deferral.
-
-The intervention threshold and comparator parameters were
-calibrated using validation data.
-
-Original training sequence:
+Run verification before regenerating anything. The scripts may write updated reports, so keep the original reports in a separate copy.
 
 ```cmd
-python -m scripts.train_ensemble prepare
-python -m scripts.train_ensemble run --workers 2
-python -m scripts.train_ensemble verify
+python -m scripts.check_main_checkpoints
+python -m scripts.check_figure_files
+python -m scripts.audit_final_evidence
 ```
 
-Validation and calibration:
+Compare with the [recorded verification reports](results/processed/PUBLICATION/verification/). The closure audit recorded 25 main checkpoints, 30 recovery checkpoints, 59 held-out jobs, 12,980 held-out episodes, 177 held-out evidence files and 33 figure exports. A checksum confirms file identity. It does not establish that a scientific conclusion is valid.
+
+## 6. Analyse the archived runs
+
+Use a working copy with the original run structure and evidence restored. No optimisation, recalibration or new held-out simulation is needed for these commands.
 
 ```cmd
-python -m scripts.collect_validation_scores --config configs\exp_2a_validation_scores.json
-python -m scripts.calibrate_gates --config configs\exp_2b_gate_calibration.json
-```
-
-Held-out evaluation sequence:
-
-```cmd
-python -m scripts.evaluate_heldout prepare
-python -m scripts.evaluate_heldout preflight
-python -m scripts.evaluate_heldout smoke
-python -m scripts.evaluate_heldout run --workers 3
-python -m scripts.evaluate_heldout verify
-```
-
-These are the experimental workflow commands. The original
-pipeline contains frozen run references and integrity checks.
-
-Use a separate working copy for independent retraining.
-Existing frozen experiment outputs must be preserved.
-
-[PENDING — document the tested procedure for creating
-fresh calibration and evaluation references in a separate
-checkout.]
-
-## 9. Analysis from archived experimental results
-
-The main held-out analysis and rate-matching analysis use
-the archived evaluation configuration and evaluation index.
-
-```cmd
+python -m scripts.analyse_pendulum --run-dir results\raw\EXP-R\20261205T173151765392Z
 python -m scripts.analyse_heldout
 python -m scripts.analyse_rate_matching
 python -m scripts.analyse_disagreement --config configs\exp_4c_disagreement.json
 python -m scripts.analyse_failure_mechanisms --config configs\exp_4d_failure.json
 python -m scripts.analyse_failure_trajectories --config configs\exp_4d_temporal.json
-```
-
-New analysis runs create their own output directories.
-
-Publication generation uses the archived, registered
-analysis identifiers in configs/publication.json.
-
-## 10. Exploratory recovery experiments
-
-The original glucose-control baseline failed the
-prespecified competence criteria.
-
-The recovery experiments investigated alternative
-architectures, GAE settings, action parameterisations
-and training budgets.
-
-These investigations were performed separately from
-the original held-out comparison.
-
-The recovery register contains 30 unique final policies,
-600 validation episodes and 284,763 observed decisions.
-
-Recovery analysis:
-
-```cmd
 python -m scripts.analyse_recovery_summary --config configs\recovery_summary.json
 python -m scripts.analyse_recovery_mechanisms --config configs\recovery_mechanisms.json
 ```
 
-The recovery configurations and source run references
-are recorded in configs/ and research_log.md.
+The held-out analyses use [the frozen design](configs/exp_3_heldout.json) and [evaluation index](results/processed/EXP-3/evaluation_index.json). Recovery inputs are listed in [the recovery register](configs/recovery_summary.json). Keep the registered outputs when comparing with newly generated analyses. A new timestamp does not automatically change the inputs in [publication.json](configs/publication.json).
 
-[PENDING — add the verified training and evaluation
-command matrix for EXP-7B through EXP-7H.]
+| Analysis | Registered results beneath `results/processed/` |
+|---|---|
+| Main outcomes, patient contrasts and sensitivity bounds | [EXP-4/primary/20261215T150439276023Z/](results/processed/EXP-4/primary/20261215T150439276023Z/) |
+| Intervention-rate interpolation | [EXP-4/rate_matching/20261215T155626380054Z/](results/processed/EXP-4/rate_matching/20261215T155626380054Z/) |
+| Event prediction and incomplete windows | [EXP-4/disagreement/20261215T205651516660Z/](results/processed/EXP-4/disagreement/20261215T205651516660Z/) |
+| Recovery condition summaries | [RECOVERY-SUMMARY/20261220T235939678855Z/](results/processed/RECOVERY-SUMMARY/20261220T235939678855Z/) |
 
-## 11. Regenerating figures
+For the two shifted cohorts the primary analysis resamples patients and ensembles independently, retaining paired scenarios (10,000 replicates, seed 730077). The 95% percentile intervals are conditional on the ten scenarios. Separately, extreme bounds count every missing interval as below range or none as below range. Rate sensitivity uses interpolation within the measured range for each ensemble. No ensemble is excluded from the primary contrast for missing the rate tolerance.
 
-Use the original registered experimental evidence and
-publication manifests.
+For event prediction, `scripts/analyse_disagreement.py` uses ungated trajectories. A positive event is any simulated blood glucose below 70 mg/dL during the next ten three-minute intervals. Incident windows require preceding simulated glucose of at least 70 mg/dL. Incomplete windows are excluded and counted. Hidden glucose supplies retrospective labels and eligibility. The gate sees sensor readings. Average precision differences are reported with paired variation across five ensembles.
+
+## 7. Regenerate the manuscript figures and tables
+
+Use the registered analysis IDs in `configs/publication.json`. The source records are in `results/processed/PUBLICATION/manifests/`. In a copy with those manifests and their input data restored, run the following commands from the repository root. Preserve the distributed exports and provenance before running scripts that write to the same filenames.
 
 ```cmd
 python -m scripts.plot_training_diagnostics
@@ -400,136 +162,261 @@ python -m scripts.plot_recovery_and_informativeness
 python -m scripts.plot_aggregate_performance
 python -m scripts.plot_rate_sensitivity
 python -m scripts.plot_failure_trajectories
+python -m scripts.check_figure_files
 ```
 
-The scripts generate PDF, SVG and PNG figures with
-associated provenance records.
+The original asset numbers are stable identifiers. The manuscript uses a different order. Each stem has a PDF, SVG, PNG and `_provenance.json` record. Use the PDF exports for typesetting.
 
-Figure numbering:
+| Manuscript | Source PDF | Evidence shown |
+|---|---|---|
+| Fig. 1 | [fig01_learning_curves](figures/fig01_learning_curves.pdf) | Pendulum and glucose training |
+| Fig. 2 | [fig02_primary_results](figures/fig02_primary_results.pdf) | TBR70, intervention frequency and completion |
+| Fig. 3 | [fig08_rate_sensitivity](figures/fig08_rate_sensitivity.pdf) | Interpolation at comparable intervention rates |
+| Fig. 4 | [fig03_disagreement_informativeness](figures/fig03_disagreement_informativeness.pdf) | Event ranking on ungated trajectories |
+| Fig. 5 | [fig04_recovery_outcomes](figures/fig04_recovery_outcomes.pdf) | Exploratory validation outcomes |
+| Fig. 6 | [fig05_learning_and_responsiveness](figures/fig05_learning_and_responsiveness.pdf) | Training budget and insulin response |
 
-1. Learning curves.
-2. Primary paired outcomes.
-3. Disagreement informativeness.
-4. Recovery outcomes.
-5. Learning and responsiveness.
-6. Critic diagnostics.
-7. Aggregate performance and paired improvement.
-8. Intervention-rate sensitivity.
+Additional assets are `fig06_critic_diagnostics`, `fig07_aggregate_performance` and `figS01_trajectories_*` for adults, adolescents and children. Each figure's provenance record identifies its original inputs. The corresponding preparation scripts are `prepare_benchmark_curves.py`, `prepare_training_sources.py` and `prepare_publication_sources.py` under `scripts/`. Compare registered sources before switching to a new analysis ID.
 
-Supplementary trajectories are provided for each cohort.
-
-## 12. Regenerating numerical tables
+### Tables
 
 ```cmd
 python -m scripts.build_evidence_tables
 python -m scripts.build_reproduction_tables
+python scripts\regenerate_tables.py > "%TEMP%\BIOE70077_tables_III_VI.tex"
 ```
 
-Outputs:
+The first two commands generate the original [evidence tables](results/processed/PUBLICATION/tables/) and [benchmark and settings tables](results/processed/PUBLICATION/reproduction_tables/). Their file numbers refer to the publication pipeline. The third command uses the companion script [regenerate_tables.py](scripts/regenerate_tables.py). It formats the revised manuscript's numerical tables directly from the registered CSVs, writing LaTeX to the temporary directory and diagnostic counts to the terminal.
 
-- results/processed/PUBLICATION/tables/
-- results/processed/PUBLICATION/reproduction_tables/
+| Manuscript | Source and calculation |
+|---|---|
+| I | Literature comparison assembled from the cited studies. No experimental run is involved. |
+| II | PPO configuration comparison. Check `T1_settings.csv`, the pinned Zoo `hyperparams/ppo.yml` and `configs/exp_1_members/E01_M01.json`. |
+| III | Primary `cohort_summary.csv`, `ensemble_summary.csv` and `primary_episodes.csv`. Sample SD describes five training replicates. |
+| IV | `paired_contrasts.csv` and paired differences from `ensemble_summary.csv`. The intervals and missing-time bounds describe distinct uncertainties. |
+| V | Incident rows of the EXP-4 disagreement `cohort_summary.csv`. |
+| VI | Validation rows of `recovery_condition_summary.csv`. Historical controls are reused. A single seed has no between-seed SD. |
 
-CSV files retain numerical results for inspection.
-LaTeX fragments provide manuscript table inputs.
+The table script also checks the 5,720 primary episode rows and counts the 155,892 deferrals that changed delivered insulin. Averaging C minus F across scenarios and ensembles within patient gives lower observed TBR70 for C in 0/2 adults, 1/10 adolescents and 8/10 children.
 
-## 13. Verification
+## 8. Sources and original contribution
 
-Regression tests:
+The reinforcement learning method is [Schulman et al., Proximal Policy Optimization Algorithms (2017)](https://arxiv.org/abs/1707.06347). I used the [Stable-Baselines3 implementation described by Raffin et al. (2021)](https://jmlr.org/papers/v22/20-1364.html).
+
+| Component | Experimental version and source | Role |
+|---|---|---|
+| Stable-Baselines3 | [2.3.2](https://github.com/DLR-RM/stable-baselines3/tree/v2.3.2) | Unmodified PPO implementation |
+| RL Baselines3 Zoo | [2.3.0, e06914e9835b8f3233b18d59943b1464b89ddb90](https://github.com/DLR-RM/rl-baselines3-zoo/tree/e06914e9835b8f3233b18d59943b1464b89ddb90) | Pendulum training settings and [published benchmark](https://github.com/DLR-RM/rl-baselines3-zoo/blob/e06914e9835b8f3233b18d59943b1464b89ddb90/benchmark.md) |
+| Gymnasium | [0.29.1](https://github.com/Farama-Foundation/Gymnasium/tree/v0.29.1) | Environment API and Pendulum-v1 |
+| SimGlucose | [0.2.11, a6f6777586c860457a2a1e6cce6d0bd3fd33d1cc](https://github.com/jxx123/simglucose/tree/a6f6777586c860457a2a1e6cce6d0bd3fd33d1cc) | Physiology, virtual patients, meals, sensor, pump and basal–bolus reference |
+| RL4T1D | [ea9e1723b1d0961474887af3de2f683c941881bd](https://github.com/RL4H/RL4T1D/tree/ea9e1723b1d0961474887af3de2f683c941881bd) | Methodological reference for the fixed-history LSTM. PPO execution remained in SB3. |
+
+I built the environment adapter, observation and action transformations, terminal reward, experimental partitions, ensemble and intervention rules, calibration and evaluation pipeline. I also designed the paired comparisons, rate and missing-time sensitivity analyses, failure diagnostics, exploratory recovery studies and reporting workflow. The main contribution is the controlled comparison of **when** a fixed ensemble transfers control under population shift.
+
+See [licences/](licences/) and [NOTICE_third_party.md](NOTICE_third_party.md). The notice distinguishes the initial licence audit from the experimental pins above. The virtual-patient and device parameter CSVs are accessed through SimGlucose and are not separately distributed here. No additional rights over third-party data or code are asserted.
+
+## 9. Experimental design
+
+### Partitioning and environment
+
+| Partition | Virtual patients | Scenario seeds |
+|---|---|---|
+| Training | Adults 001, 002, 006, 007, 009, 010 | 100000–109999 |
+| Validation | Adults 004, 005 | Bank 200000–200099, main comparisons 200000–200009 |
+| Held out | Adults 003, 008, adolescents 001–010 and children 001–010 | Bank 300000–300099, main comparisons 300000–300009 |
+
+Adult 001 was reserved for development and training. The remaining adults were shuffled with Python seed 70077. See [patient splits](manifests/patient_splits.json), [scenario splits](manifests/scenario_splits.json) and [ensemble seeds](manifests/ensemble_seeds.json). The comparison pairs the same patient and scenario across controllers. Threshold selection used validation intervention rates. Test outcomes did not select thresholds, checkpoints or members.
+
+The [main environment](configs/exp_1_environment.json) uses a simulated Dexcom sensor and Insulet pump. A day contains 480 three-minute decisions. Each main policy sees 21 sensor readings, 20 prior delivered rates and 20 validity flags. Scaling is fixed. Patient identity, clock time and meal announcements are excluded. The normalised action maps to 0–0.1 U/min basal delivery. The reward penalises sensor-derived risk and charges the remaining discounted maximum costs at physiological failure. The policies observe sensor glucose, while evaluation measures simulated blood glucose.
+
+### Controllers and budgets
+
+| ID | Controller |
+|---|---|
+| A | Predesignated first member of each ensemble |
+| B | Mean action of five policies |
+| C | B with deferral above a sample-SD threshold on policy actions |
+| D | Simulator basal–bolus reference alone |
+| F | B with random deferral |
+| G | B with deferral at low current sensor glucose |
+
+B, C, F and G share the same trained members. C, F and G use the same backup. A requires one fifth of an ensemble's training. D has patient and meal information and bolus authority unavailable to the learned policies. It ran once per patient–scenario pair.
+
+Five disjoint ensembles used seeds 1001–1025. Main PPO settings were two 64-unit tanh layers for each network, learning rate 0.0003, 2,048 steps per rollout, batch size 64, 10 epochs, discount 0.99, GAE parameter 0.95 and clipping coefficient 0.2. The request for 250,000 steps completed 123 rollouts or 251,904 transitions per policy.
+
+EXP-2 used nominal 5%, 10% and 20% targets. The 45 target selections correspond to 43 distinct settings because two ensembles reused a G setting. The complete frozen sweep used 15 C, 15 F and 18 G candidates plus five A, five B and one D. Each of 59 jobs covered 22 patients and ten scenarios. The 10% primary subset contains 26 jobs.
+
+## 10. Original benchmark and main experiment commands
+
+**The commands below document the training workflow.** Run them only in a separate research checkout. The supplied snapshot already contains configurations, indices and completed records. Several commands intentionally refuse to overwrite these, and training can require a clean Git state. For checking reported results use Sections 4–7.
+
+<details>
+<summary>Expand benchmark, development and held-out workflow commands</summary>
+
+### EXP-R · Pendulum-v1
+
+The benchmark wrapper requires a local checkout of the Zoo source in addition to the installed package.
 
 ```cmd
-python -m unittest discover -s tests -v
+git clone https://github.com/DLR-RM/rl-baselines3-zoo.git scratch\rl-baselines3-zoo
+git -C scratch\rl-baselines3-zoo checkout e06914e9835b8f3233b18d59943b1464b89ddb90
+python -m scripts.train_pendulum --config configs\exp_r_pendulum.json
 ```
 
-Archived evidence verification:
+For a new run, enter the newly generated training directory relative to the repository root, including the timestamp. The archived identifier is `20261205T173151765392Z`.
 
 ```cmd
-python -m scripts.check_main_checkpoints
-python -m scripts.check_figure_files
-python -m scripts.audit_final_evidence
+set /p "PENDULUM_RUN=New Pendulum training directory: "
+python -m scripts.evaluate_pendulum --run-dir "%PENDULUM_RUN%"
+python -m scripts.analyse_pendulum --run-dir "%PENDULUM_RUN%"
 ```
 
-The original regression execution recorded 407 passing
-tests in 25.414 seconds.
+Training seeds were 101, 201 and 301. Four environments and 1,024 steps per rollout yielded 102,400 actual transitions for a request of 100,000. Each final policy ran deterministically for 750 episodes on reset seeds 10000–10749. Random action seeds started at 20000. The published agent achieved −172.225 mean return (episode SD 104.159). The three training seeds averaged −176.684 (between-seed sample SD 6.678), a 2.59% absolute discrepancy relative to the magnitude of the reference. These SDs measure different sources of variation.
 
-Verification of checkpoints and raw trajectories requires
-the full experimental archive.
+### EXP-0 and EXP-5B · Development and diagnostics
 
-SHA-256 verification establishes agreement with recorded
-file digests. It does not independently establish the
-scientific validity of the experimental design.
+Individual glucose runs use the following training and evaluation entry points. An example development configuration is shown. Set the directory to the actual new run printed by the trainer.
 
-## 14. Computational expenditure
+```cmd
+python -m scripts.train_glucose --config configs\exp_0_reward_terminal_A.json
+set /p "GLUCOSE_RUN=New glucose training directory: "
+python -m scripts.evaluate_glucose --run-dir "%GLUCOSE_RUN%"
+```
 
-| Stage | Policies | Transitions | Worker-hours |
+The development variants are in `configs/exp_0_*.json`. EXP-5B used the three configurations in `configs/exp_5b_action_range/`. The research log records selection decisions and post-hoc diagnostics. The main policies missed the original competence criterion. The decision to proceed with fixed imperfect policies is recorded in the protocol.
+
+### EXP-1 through EXP-3 · Ensemble, calibration and evaluation
+
+The following is the original stage order. Preparation creates designs and must be skipped where those designs already exist. Independent re-execution needs a separate set of run paths and provenance records.
+
+```cmd
+python -m scripts.train_ensemble prepare
+python -m scripts.train_ensemble run --workers 2
+python -m scripts.train_ensemble verify
+python -m scripts.collect_validation_scores --config configs\exp_2a_validation_scores.json
+python -m scripts.calibrate_gates --config configs\exp_2b_gate_calibration.json
+python -m scripts.evaluate_heldout prepare
+python -m scripts.evaluate_heldout preflight
+python -m scripts.evaluate_heldout smoke
+python -m scripts.evaluate_heldout run --workers 3
+python -m scripts.evaluate_heldout verify
+```
+
+**Frozen run dependencies.** The snapshot is designed to verify registered experiments. A fresh end-to-end retraining sequence has not been independently verified. In particular, running the above block consecutively on a fresh clone can stop at the existing-design or source checks.
+
+1. EXP-1 preparation uses the recorded EXP-0 terminal-A source. The main design is `configs/exp_1_ensemble_training.json`. EXP-2A reads `results/processed/EXP-1/checkpoint_index.json`. A new training study needs its own verified index.
+2. The original EXP-2A source ends in `score_collection/20261214T133831811935Z`. Both `configs/exp_2b_gate_calibration.json` (`source_run`) and the path check in `scripts/calibrate_gates.py` bind that run.
+3. In `scripts/evaluate_heldout.py`, `SCORE_SOURCE` identifies that score run and `SOURCE` identifies `gate_calibration/20261214T145137767591Z`. An independent study must bind both to its own verified outputs and regenerate the held-out design before evaluation. Changing a JSON path alone is insufficient.
+4. Keep original provenance and integrity checks intact. Do not mix new checkpoints with archived thresholds or substitute new files under old identifiers. Use the new study's own evaluation index for analysis. The recorded [EXP-3 configuration](configs/exp_3_heldout.json) is authoritative for the submitted comparison.
+
+</details>
+
+## 11. Exploratory recovery experiments
+
+Recovery used training and adult validation data only. There were 30 unique policies and 600 validation episodes. No condition passed every advancement criterion. None replaced a policy in the held-out comparison.
+
+| Stage | Question | New policies and seeds | Comparator |
+|---|---|---|---|
+| 7B | Does a fixed-history LSTM help after single-adult training? | 2, seed 7101 | MLP versus LSTM |
+| 7D | Does the result transfer to population training? | 10, seeds 7201–7205 | Five matched MLP and LSTM pairs |
+| 7E | Does extending credit assignment help? | 3, seeds 7201–7203 | GAE λ 0.97 versus 7D LSTM at 0.95 |
+| 7F | Does changing the action mapping or ceiling help? | 9, seeds 7201–7203 | F1–F3 versus the reused 7D LSTM (F0) |
+| 7G | Does scaling by a patient's basal rate help? | 3, seeds 7201–7203 | Relative versus 7D absolute MLP |
+| 7H | Does a longer budget help? | 3, seeds 7201–7203 | 2,015,232 transitions versus 251,904 for F1 |
+
+The following commands describe the original stages for independent research. They are unnecessary for the archived analysis. Use separate outputs and preserve the matched historical controls. The loops use a single percent sign in interactive CMD. Double it in a batch file. Check every run before starting the next stage.
+
+<details>
+<summary>Expand the recovery commands for EXP-7B through EXP-7H</summary>
+
+### 7B and 7D
+
+```cmd
+python -m scripts.prep_recovery_feasibility --config configs\exp_7b_feasibility.json --stage prepare
+python -m scripts.prep_recovery_feasibility --config configs\exp_7b_feasibility.json --stage preflight
+python -m scripts.train_glucose --config configs\exp_7b_r0.json
+python -m scripts.train_glucose --config configs\exp_7b_r1.json
+python -m scripts.eval_recovery_feasibility --config configs\exp_7b_feasibility.json
+python -m scripts.prep_recovery_population --config configs\exp_7d_population.json
+for %F in (configs\exp_7d_members\*.json) do python -m scripts.train_glucose --config "%F"
+python -m scripts.eval_recovery_population --config configs\exp_7d_population.json --stage audit
+python -m scripts.eval_recovery_population --config configs\exp_7d_population.json --stage evaluate
+python -m scripts.eval_recovery_population --config configs\exp_7d_population.json --stage summarise
+```
+
+### 7E
+
+```cmd
+python -m scripts.prep_recovery_gae --config configs\exp_7e_gae.json
+for %F in (configs\exp_7e_members\*.json) do python -m scripts.train_glucose --config "%F"
+```
+
+Run the two lines below once for each new 7E training directory beneath `results/raw/EXP-7E/LSTM_7201/`, `LSTM_7202/` and `LSTM_7203/`. Supply the complete repository-relative path including the run timestamp.
+
+```cmd
+set /p "GAE_RUN=New 7E training directory: "
+python -m scripts.evaluate_glucose --run-dir "%GAE_RUN%"
+```
+
+After all three validation runs finish, run `python -m scripts.analyse_recovery_gae --config configs\exp_7e_gae.json`.
+
+### 7F and 7G
+
+```cmd
+python -m scripts.prep_recovery_action_space --config configs\exp_7f_action_space.json
+python -m scripts.preflight_recovery_action_space --config configs\exp_7f_action_space.json
+for %F in (configs\exp_7f_members\*.json) do python -m scripts.train_glucose --config "%F"
+python -m scripts.eval_recovery_action_space --config configs\exp_7f_action_space.json --stage audit
+python -m scripts.eval_recovery_action_space --config configs\exp_7f_action_space.json --stage evaluate
+python -m scripts.eval_recovery_action_space --config configs\exp_7f_action_space.json --stage summarise
+python -m scripts.prep_recovery_patient_relative --config configs\exp_7g_patient_relative.json
+for %F in (configs\exp_7g_members\*.json) do python -m scripts.train_glucose --config "%F"
+python -m scripts.eval_recovery_patient_relative --config configs\exp_7g_patient_relative.json --stage audit
+python -m scripts.eval_recovery_patient_relative --config configs\exp_7g_patient_relative.json --stage evaluate
+python -m scripts.eval_recovery_patient_relative --config configs\exp_7g_patient_relative.json --stage summarise
+```
+
+### 7H
+
+```cmd
+python -m scripts.prep_recovery_long_budget --config configs\exp_7h_long_budget.json
+for %F in (configs\exp_7h_members\*.json) do python -m scripts.train_glucose --config "%F"
+python -m scripts.eval_recovery_long_budget --config configs\exp_7h_long_budget.json --stage audit
+```
+
+The 7H wrapper has audit and summary stages. Validate each new long-budget run individually with the following two lines, once per seed under `results/raw/EXP-7H/F1_LONG_7201/` through `F1_LONG_7203/`.
+
+```cmd
+set /p "LONG_RUN=New 7H training directory: "
+python -m scripts.evaluate_glucose --run-dir "%LONG_RUN%"
+```
+
+After all three validations, run `python -m scripts.eval_recovery_long_budget --config configs\exp_7h_long_budget.json --stage summarise`. The archived recovery summaries reference specific source runs. An independent study must register its own source identifiers before aggregating new results.
+
+</details>
+
+## 12. Compute and interpretation
+
+| Training stage | Policies | Transitions | Worker-hours |
 |---|---:|---:|---:|
-| Pendulum | 3 | 307200 | 0.070 |
-| Main glucose | 25 | 6297600 | 21.072 |
-| Recovery | 30 | 12847104 | 60.650 |
-| Total | 58 | 19451904 | 81.792 |
+| Pendulum | 3 | 307,200 | 0.070 |
+| Main glucose | 25 | 6,297,600 | 21.072 |
+| Recovery | 30 | 12,847,104 | 60.650 |
+| **Total** | **58** | **19,451,904** | **81.792** |
 
-Worker-hours are cumulative recorded training durations.
+Worker-hours sum per-process training durations on the hardware in Section 3. Concurrent workers can reduce elapsed time. The totals exclude development pilots, the separate action-range diagnostic and evaluation. No runtime estimate for an independent complete reproduction has been measured.
 
-Development pilots and separate evaluation workloads
-are excluded from these consolidated totals.
+### Limits on interpretation
 
-Actual elapsed time depends on available hardware,
-parallelism and simulator throughput.
+- The baseline failed the original competence criterion. The comparison cannot establish whether deferral would benefit an already competent controller.
+- Shared policy errors can yield low disagreement. The score is not a calibrated probability of harm.
+- The backup has privileged inputs. A nominal 10% target did not equalise realised intervention rates. Interpolation does not recreate the trajectories of an exactly budgeted policy.
+- Physiological termination leaves later glucose unobserved. Compare TBR70 with completion, termination, time in range, high glucose and insulin exposure.
+- Five ensembles and two held-out adults limit precision. Overlapping prediction windows are dependent. Recovery repeatedly used the same validation patients.
+- EXP-7B lacks a contemporaneous register of processed-file hashes. A later distribution checksum verifies the archived copy only.
 
-## 15. Limitations
+## 13. Acknowledgements and collaboration
 
-- The main glucose policies did not satisfy the original
-  competence criteria.
-- The reference controller has privileged access to
-  simulator information.
-- Ensemble disagreement is an uncertainty proxy.
-- Realised intervention rates differed across controllers.
-- Interpolated rate matching is restricted to measured
-  common support.
-- Premature termination limits interpretation of
-  observed-time glucose outcomes.
-- Five independent ensemble replicates limit statistical
-  precision.
-- Recovery studies are exploratory and separate from the
-  original held-out evaluation.
-- All results concern virtual patients and simulation.
+I used ChatGPT ([OpenAI](https://chatgpt.com/), **Sol 6.2 and Astra 6.3**) for planning, understanding extra reinforcement learning theory, code implementation, debugging, statistical analysis, visualisation and writing assistance. The experimental results come from the project runs.
 
-## 16. Licence and attribution
-
-See NOTICE_third_party.md and licences/ for upstream
-licence information.
-
-Inherited implementations remain subject to their
-respective licences.
-
-No separate redistribution rights are claimed for
-upstream virtual-patient parameter files.
-
-## 17. Generative AI acknowledgement
-
-I used ChatGPT [insert actual model/version]
-(OpenAI, https://chatgpt.com/) to assist with experimental
-planning, understanding reinforcement learning methods,
-Python implementation, debugging, statistical analysis,
-visualisation, reproducibility checks and preparation
-of written material.
-
-[Identify additional tools, agents, plugins or MCP servers
-used, their providers, sources and specific roles.]
-
-I confirm that the submitted work is my own and that
-every reported result comes from my own logged runs.
-
-## 18. Collaboration statement
-
-[Insert an accurate statement describing any collaboration
-or confirming independent work where applicable.]
-
-## 19. Submission revision
-
-
-Repository:
-https://github.com/BenTJones/bioe70077-glucose-deferral
-
-Submission commit:
-[PENDING — final submission revision.]
+I confirm that the submitted work is my own and that every reported result comes from my own logged runs.
