@@ -15,10 +15,10 @@ EVIDENCE = ROOT / "archives/evidence_20270101T151501961232Z/Ben_Jones_experiment
 SHA = "7ad64ab55cea7a4e4f9a07137b30c0e71f12acfc0dd19f43af58575f99116872"
 DIRS = ("src/", "tests/", "scripts/", "configs/", "manifests/", "licences/",
         "figures/", "results/raw/", "results/processed/")
-FILES = {"README.md", "NOTICE_third_party.md", "requirements-lock.txt", "requirements.txt",
+FILES = {"README.md","RESEARCH_SUMMARY.md", "NOTICE_third_party.md", "requirements-lock.txt", "requirements.txt",
          "protocol.md", "research_log.md", "constraints-rl.txt", "constraints-zoo.txt",
          "final_regression_tests.txt", "recovery_verification_regression.txt",
-         ".gitignore", ".gitattributes", "LICENSE", "LICENSE.md", "LICENSE.txt"}
+         ".gitignore", ".gitattributes", "LICENSE", "LICENSE.md", "LICENSE.txt",}
 REQUIRED = ("README.md", "NOTICE_third_party.md", "requirements.txt", "requirements-lock.txt",
             "protocol.md", "research_log.md", "scripts/regenerate_tables.py",
             "configs/publication.json", "figures/fig02_primary_results.pdf",

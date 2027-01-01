@@ -8,6 +8,17 @@ Ben Jones · Imperial College London · BIOE70077 Reinforcement Learning for Bio
 
 [Quick check](#4-quick-check-without-training-or-checkpoints) · [Restore data](#5-restore-external-evidence) · [Figures and tables](#7-regenerate-the-manuscript-figures-and-tables) · [Training](#10-original-benchmark-and-main-experiment-commands) · [Limitations](#limits-on-interpretation)
 
+## Research documentation
+
+- [Research summary](RESEARCH_SUMMARY.md) — concise chronological
+  account of the experimental decisions, principal findings,
+  protocol amendments and supporting evidence.
+- [Experimental protocol](protocol.md) — study design, evaluation
+  procedures and documented amendments.
+- [Full research log](research_log.md) — contemporaneous record
+  of development, experiments, unsuccessful approaches,
+  verification and corrections.
+
 ## 1. Research question and findings
 
 Five independently trained policies each recommend an insulin dose. Their mean is the default action. When the recommendations differ substantially, a gate can transfer the next three-minute decision to a basal–bolus controller. Does choosing these moments improve glucose control compared with requesting help at random?

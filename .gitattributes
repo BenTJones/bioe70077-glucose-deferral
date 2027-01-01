@@ -1644,3 +1644,4 @@
 /tests/test_scenario_seeds.py text eol=crlf
 /tests/test_simglucose_env.py text eol=crlf
 /tests/test_validation_scores.py text eol=lf
+/research_log.md text eol=lf
